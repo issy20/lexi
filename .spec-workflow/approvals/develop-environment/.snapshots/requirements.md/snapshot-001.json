@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1770800703164_yzfyp17sx",
+  "approvalId": "approval_1770800703157_hlo6k262j",
+  "approvalTitle": "Requirements for Develop Environment",
+  "version": 1,
+  "timestamp": "2026-02-11T09:05:03.164Z",
+  "trigger": "initial",
+  "status": "pending",
+  "content": "# Requirements Document\n\n## Introduction\n\nThis specification defines the requirements for setting up the initial development environment for the `lexi` CLI application. This includes initializing the Go module, establishing the project directory structure, and configuring the basic Cobra application framework to support future feature development.\n\n## Alignment with Product Vision\n\nThis foundation supports the \"CLI First\" and \"Speed\" principles outlined in `product.md` by establishing a lightweight, structured Go codebase. It prepares the architecture defined in `structure.md` to ensure scalability and maintainability.\n\n## Requirements\n\n### Requirement 1: Project Structure and Initialization\n\n**User Story:** As a developer, I want a standard Go project structure so that I can organize code logically and follow Go best practices.\n\n#### Acceptance Criteria\n\n1. WHEN the environment is set up, THEN a `go.mod` file SHALL exist with the module name `github.com/issy20/lexi` (or appropriate name).\n2. THEN the following directory structure SHALL exist:\n   - `cmd/` (for Cobra commands)\n   - `internal/` (for private application logic)\n   - `internal/models/`\n   - `internal/search/`\n   - `internal/formatter/`\n   - `internal/pager/`\n   - `data/` (for JSON data)\n   - `pkg/` (optional, for shared code)\n3. THEN a `main.go` file SHALL exist as the entry point.\n\n### Requirement 2: Cobra Framework Setup\n\n**User Story:** As a developer, I want the Cobra framework integrated so that I can easily add and manage CLI commands.\n\n#### Acceptance Criteria\n\n1. WHEN `go run main.go` is executed, THEN the root command help message SHALL be displayed.\n2. THEN the `cobra-cli` tool (or manual setup) SHALL be used to generate the initial `root` command in `cmd/root.go`.\n3. THEN the application SHALL compile without errors using `go build`.\n\n### Requirement 3: Data File Initialization\n\n**User Story:** As a developer, I want a place to store command data so that the application has content to serve.\n\n#### Acceptance Criteria\n\n1. THEN a `data/commands.json` file SHALL exist.\n2. THEN the file SHALL contain a valid JSON structure (can be an empty array `[]` or a sample command) adhering to the schema defined in `SPECIFICATION.md`.\n\n## Non-Functional Requirements\n\n### Code Architecture and Modularity\n- **Standard Layout**: Follow the Standard Go Project Layout as defined in `structure.md`.\n- **Dependency Management**: Use `go mod` for managing dependencies (specifically `spf13/cobra`).\n\n### Usability\n- **Developer Experience**: The project must be buildable immediately after setup with standard `go build` commands.\n",
+  "fileStats": {
+    "size": 2623,
+    "lines": 58,
+    "lastModified": "2026-02-11T09:04:42.177Z"
+  },
+  "comments": []
+}

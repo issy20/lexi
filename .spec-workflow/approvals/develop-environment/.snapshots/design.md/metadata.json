@@ -1,0 +1,22 @@
+{
+  "filePath": ".spec-workflow/specs/develop-environment/design.md",
+  "currentVersion": 2,
+  "snapshots": [
+    {
+      "version": 1,
+      "filename": "snapshot-001.json",
+      "timestamp": "2026-02-11T09:15:26.882Z",
+      "trigger": "initial",
+      "approvalId": "approval_1770801326878_76b8kra03",
+      "approvalTitle": "開発環境構築の設計 (Design for Develop Environment)"
+    },
+    {
+      "version": 2,
+      "filename": "snapshot-002.json",
+      "timestamp": "2026-02-11T09:16:10.422Z",
+      "trigger": "approved",
+      "approvalId": "approval_1770801326878_76b8kra03",
+      "approvalTitle": "開発環境構築の設計 (Design for Develop Environment)"
+    }
+  ]
+}

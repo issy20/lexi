@@ -1,0 +1,22 @@
+{
+  "filePath": ".spec-workflow/steering/structure.md",
+  "currentVersion": 2,
+  "snapshots": [
+    {
+      "version": 1,
+      "filename": "snapshot-001.json",
+      "timestamp": "2026-02-11T07:12:26.327Z",
+      "trigger": "initial",
+      "approvalId": "approval_1770793946322_dc3b1k8vm",
+      "approvalTitle": "構造定義ドキュメント (structure.md) の作成"
+    },
+    {
+      "version": 2,
+      "filename": "snapshot-002.json",
+      "timestamp": "2026-02-11T08:24:04.791Z",
+      "trigger": "approved",
+      "approvalId": "approval_1770793946322_dc3b1k8vm",
+      "approvalTitle": "構造定義ドキュメント (structure.md) の作成"
+    }
+  ]
+}

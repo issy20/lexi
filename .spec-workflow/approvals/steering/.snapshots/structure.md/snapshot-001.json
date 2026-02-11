@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1770793946327_jplzw4054",
+  "approvalId": "approval_1770793946322_dc3b1k8vm",
+  "approvalTitle": "構造定義ドキュメント (structure.md) の作成",
+  "version": 1,
+  "timestamp": "2026-02-11T07:12:26.327Z",
+  "trigger": "initial",
+  "status": "pending",
+  "content": "# プロジェクト構造\n\n## ディレクトリ構成\n\nGo言語の標準的なレイアウトとCobraの慣習に従い、以下のような構成を想定します。\n\n```\nlexi/\n├── cmd/                # Cobraのコマンド定義 (エントリーポイント)\n│   ├── root.go         # ルートコマンド (lexi)\n│   ├── explain.go      # explainサブコマンド\n│   └── search.go       # searchサブコマンド\n├── internal/           # 外部に公開しないアプリケーションロジック\n│   ├── models/         # データ構造定義 (Command, Option, Example)\n│   ├── search/         # 検索ロジック (スコアリング、フィルタリング)\n│   ├── formatter/      # 出力整形、色付けロジック\n│   └── pager/          # ページャー制御ロジック\n├── data/               # データファイル\n│   └── commands.json   # コマンド情報のデータベース\n├── pkg/                # (必要に応じて) 再利用可能な汎用パッケージ\n├── main.go             # アプリケーションのメインエントリーポイント\n├── go.mod              # 依存関係管理\n└── go.sum              # 依存関係のチェックサム\n```\n\n## 命名規則\n\n### ファイル\n- **Goファイル**: `snake_case.go` (例: `root.go`, `command_service.go`)\n- **テストファイル**: `[filename]_test.go` (例: `search_test.go`)\n- **データファイル**: `snake_case.json` (例: `commands.json`)\n\n### コード\n- **パッケージ名**: 小文字のみ、アンダースコアなし (例: `models`, `formatter`)\n- **型/構造体**: `PascalCase` (例: `Command`, `SearchOption`)\n- **関数/メソッド**: `PascalCase` (パブリック), `camelCase` (プライベート)\n- **定数**: `UPPER_SNAKE_CASE` または `PascalCase` (Goの慣習による)\n- **変数**: `camelCase`\n\n## インポートパターン\n\n### インポート順序\n1. 標準ライブラリ\n2. サードパーティライブラリ (Cobraなど)\n3. 内部モジュール (プロジェクト内の相対・絶対インポート)\n\n```go\nimport (\n    \"fmt\"\n    \"os\"\n\n    \"github.com/spf13/cobra\"\n\n    \"github.com/shotaishiya/lexi/internal/models\"\n)\n```\n\n## コード構造パターン\n\n### モジュール/構造体の構成\n1. 型定義 (Struct/Interface)\n2. コンストラクタ関数 (`New...`)\n3. パブリックメソッド\n4. プライベートメソッド/ヘルパー関数\n\n### ファイル構成の原則\n- **単一責任の原則**: 1つのパッケージまたはファイルは、1つの明確な役割を持つこと。\n- **internalディレクトリの活用**: ライブラリとして公開する意図がないロジックは `internal/` に配置し、カプセル化を維持する。\n\n## コード構成の原則\n\n1. **Testability**: ロジック（検索アルゴリズム等）をI/O（ターミナル出力等）から分離し、ユニットテストを容易にする。\n2. **Consistency**: Cobraが生成するコード構造に従い、コマンドの追加が容易な状態を保つ。\n3. **Small Functions**: 1つの関数は20〜30行程度を目安とし、複雑なロジックは適切に分割する。\n\n## モジュールの境界\n\n- **Cmd vs Internal**: `cmd/` パッケージはフラグの解析と引数の受け渡しのみを行い、実際のビジネスロジックは `internal/` が担当する。\n- **Models**: `models` パッケージは他の多くのパッケージから参照されるため、依存関係を最小限にする。\n\n## ドキュメント基準\n- **Public API**: パブリックな関数や型には、Go Doc形式のコメントを必須とする。\n- **README**: 各主要ディレクトリにその役割を説明するREADMEを配置することを推奨。\n",
+  "fileStats": {
+    "size": 3858,
+    "lines": 84,
+    "lastModified": "2026-02-11T07:12:21.599Z"
+  },
+  "comments": []
+}

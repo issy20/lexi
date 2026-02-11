@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1770782775589_68uncj8z7",
+  "approvalId": "approval_1770782775579_oy9a84ot1",
+  "approvalTitle": "Create product.md steering document",
+  "version": 1,
+  "timestamp": "2026-02-11T04:06:15.589Z",
+  "trigger": "initial",
+  "status": "pending",
+  "content": "# Product Overview\n\n## Product Purpose\nThe `lexi` CLI application aims to assist Linux command learners by providing an easy-to-use reference and search tool. It bridges the gap between wanting to perform an action and knowing which command to use, while also providing deep-dive explanations for specific commands.\n\n## Target Users\n- **Linux Beginners**: Individuals who are new to the command line and need quick explanations of commands they encounter.\n- **Experienced Users**: Developers or SysAdmins who might forget specific flags or want to find a command based on a specific action (reverse search).\n\n## Key Features\n\n1. **Forward Lookup (`explain`)**: Provides detailed, formatted information about a specific Linux command, including its purpose, usage, options, and examples.\n2. **Reverse Lookup (`search`)**: Allows users to find commands by keywords, using a scoring system to prioritize the most relevant results.\n3. **Enhanced Readability**: Uses color, bold text, and indentation to make command documentation easy to scan in the terminal.\n4. **Smart Output Handling**: Automatically uses a pager (like `less`) for long output to ensure a comfortable reading experience.\n\n## Business Objectives\n- **Educational Value**: Empower users to learn Linux commands more efficiently without leaving the terminal.\n- **Utility**: Provide a faster alternative to `man` pages for common tasks.\n- **Community Tooling**: Build a lightweight, Go-based tool that can be easily distributed and extended.\n\n## Success Metrics\n- **Accuracy**: Search results accurately reflect the user's intent.\n- **Usability**: Users can find the information they need within seconds.\n- **Performance**: Commands return results instantly, even as the command database grows.\n\n## Product Principles\n1. **CLI-First**: Prioritize a clean, intuitive command-line interface.\n2. **Clarity over Verbosity**: Provide the most useful information clearly rather than dumping raw manual pages.\n3. **Speed**: Both searching and explaining should be near-instant.\n\n## Monitoring & Visibility\n- **Dashboard Type**: CLI-based output directly in the terminal.\n- **Real-time Updates**: Not applicable for this offline tool, but uses standard CLI output streams.\n- **Key Metrics Displayed**: Command names, descriptions, usage, and examples.\n\n## Future Vision\n### Potential Enhancements\n- **Fuzzy Search**: Implement Levenshtein distance for better search tolerance.\n- **Advanced Indexing**: Use SQLite for improved performance with larger datasets.\n- **Community Contributions**: Allow users to easily add or update command definitions.\n",
+  "fileStats": {
+    "size": 2601,
+    "lines": 42,
+    "lastModified": "2026-02-11T04:05:46.805Z"
+  },
+  "comments": []
+}

@@ -1,0 +1,22 @@
+{
+  "filePath": ".spec-workflow/specs/develop-environment/tasks.md",
+  "currentVersion": 2,
+  "snapshots": [
+    {
+      "version": 1,
+      "filename": "snapshot-001.json",
+      "timestamp": "2026-02-11T09:16:49.920Z",
+      "trigger": "initial",
+      "approvalId": "approval_1770801409916_eak2ilwb1",
+      "approvalTitle": "開発環境構築のタスク (Tasks for Develop Environment)"
+    },
+    {
+      "version": 2,
+      "filename": "snapshot-002.json",
+      "timestamp": "2026-02-11T09:17:48.104Z",
+      "trigger": "approved",
+      "approvalId": "approval_1770801409916_eak2ilwb1",
+      "approvalTitle": "開発環境構築のタスク (Tasks for Develop Environment)"
+    }
+  ]
+}

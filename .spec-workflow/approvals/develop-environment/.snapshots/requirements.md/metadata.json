@@ -1,0 +1,30 @@
+{
+  "filePath": ".spec-workflow/specs/develop-environment/requirements.md",
+  "currentVersion": 3,
+  "snapshots": [
+    {
+      "version": 1,
+      "filename": "snapshot-001.json",
+      "timestamp": "2026-02-11T09:05:03.164Z",
+      "trigger": "initial",
+      "approvalId": "approval_1770800703157_hlo6k262j",
+      "approvalTitle": "Requirements for Develop Environment"
+    },
+    {
+      "version": 2,
+      "filename": "snapshot-002.json",
+      "timestamp": "2026-02-11T09:08:23.342Z",
+      "trigger": "revision_requested",
+      "approvalId": "approval_1770800703157_hlo6k262j",
+      "approvalTitle": "Requirements for Develop Environment"
+    },
+    {
+      "version": 3,
+      "filename": "snapshot-003.json",
+      "timestamp": "2026-02-11T09:12:57.058Z",
+      "trigger": "approved",
+      "approvalId": "approval_1770801086813_76cl6h7cx",
+      "approvalTitle": "開発環境構築の要件 (Requirements for Develop Environment)"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "approval_1770801409916_eak2ilwb1",
+  "title": "開発環境構築のタスク (Tasks for Develop Environment)",
+  "filePath": ".spec-workflow/specs/develop-environment/tasks.md",
+  "type": "document",
+  "status": "approved",
+  "createdAt": "2026-02-11T09:16:49.916Z",
+  "category": "spec",
+  "categoryName": "develop-environment",
+  "response": "ダッシュボードから承認",
+  "respondedAt": "2026-02-11T09:17:48.105Z"
+}

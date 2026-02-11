@@ -1,0 +1,56 @@
+[
+  {
+    "name": "ls",
+    "description": "ディレクトリの内容を一覧表示します。ファイルやサブディレクトリの情報を確認するための基本的なコマンドです。",
+    "usage": "ls [OPTION]... [FILE]...",
+    "options": [
+      {
+        "flag": "-l",
+        "description": "詳細なリスト形式で表示します（パーミッション、所有者、サイズ、更新日時など）"
+      },
+      {
+        "flag": "-a",
+        "description": "隠しファイル（.で始まるファイル）を含むすべてのファイルを表示します"
+      },
+      {
+        "flag": "-h",
+        "description": "ファイルサイズを人間が読みやすい形式（K, M, Gなど）で表示します"
+      },
+      {
+        "flag": "-R",
+        "description": "サブディレクトリの内容も再帰的に表示します"
+      },
+      {
+        "flag": "-t",
+        "description": "更新時刻の新しい順にソートして表示します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "現在のディレクトリの内容を一覧表示",
+        "command": "ls"
+      },
+      {
+        "description": "隠しファイルを含むすべてのファイルを詳細表示",
+        "command": "ls -la"
+      },
+      {
+        "description": "ファイルサイズを読みやすい形式で詳細表示",
+        "command": "ls -lh"
+      },
+      {
+        "description": "更新時刻順に詳細表示",
+        "command": "ls -lt"
+      }
+    ],
+    "keywords": [
+      "list",
+      "files",
+      "directory",
+      "content",
+      "ファイル一覧",
+      "ディレクトリ",
+      "表示"
+    ]
+  }
+]
