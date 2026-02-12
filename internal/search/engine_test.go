@@ -1,0 +1,306 @@
+package search
+
+import (
+	"testing"
+
+	"github.com/issy20/lexi/internal/models"
+)
+
+// TestSearch_NameExactMatch tests exact name match scoring (100 points)
+func TestSearch_NameExactMatch(t *testing.T) {
+	commands := []models.Command{
+		{Name: "ls", Description: "List directory contents", Keywords: []string{"list"}},
+		{Name: "cat", Description: "Concatenate files", Keywords: []string{"concat"}},
+	}
+
+	results := Search(commands, []string{"ls"})
+
+	if len(results) == 0 {
+		t.Fatal("Expected at least one result")
+	}
+
+	if results[0].Command.Name != "ls" {
+		t.Errorf("Expected first result to be 'ls', got '%s'", results[0].Command.Name)
+	}
+
+	// Exact match should give 100 points
+	if results[0].Score != 100 {
+		t.Errorf("Expected score 100 for exact name match, got %d", results[0].Score)
+	}
+}
+
+// TestSearch_NamePrefixMatch tests prefix name match scoring (50 points)
+func TestSearch_NamePrefixMatch(t *testing.T) {
+	commands := []models.Command{
+		{Name: "grep", Description: "Search for patterns", Keywords: []string{"search"}},
+		{Name: "cat", Description: "Concatenate files", Keywords: []string{"concat"}},
+	}
+
+	results := Search(commands, []string{"gre"})
+
+	if len(results) == 0 {
+		t.Fatal("Expected at least one result")
+	}
+
+	if results[0].Command.Name != "grep" {
+		t.Errorf("Expected first result to be 'grep', got '%s'", results[0].Command.Name)
+	}
+
+	// Prefix match should give 50 points
+	if results[0].Score != 50 {
+		t.Errorf("Expected score 50 for prefix name match, got %d", results[0].Score)
+	}
+}
+
+// TestSearch_NamePartialMatch tests partial name match scoring (20 points)
+func TestSearch_NamePartialMatch(t *testing.T) {
+	commands := []models.Command{
+		{Name: "xargs", Description: "Build and execute command lines", Keywords: []string{"execute"}},
+		{Name: "cat", Description: "Concatenate files", Keywords: []string{"concat"}},
+	}
+
+	results := Search(commands, []string{"arg"})
+
+	if len(results) == 0 {
+		t.Fatal("Expected at least one result")
+	}
+
+	if results[0].Command.Name != "xargs" {
+		t.Errorf("Expected first result to be 'xargs', got '%s'", results[0].Command.Name)
+	}
+
+	// Partial match should give 20 points
+	if results[0].Score != 20 {
+		t.Errorf("Expected score 20 for partial name match, got %d", results[0].Score)
+	}
+}
+
+// TestSearch_KeywordExactMatch tests exact keyword match scoring (40 points)
+func TestSearch_KeywordExactMatch(t *testing.T) {
+	commands := []models.Command{
+		{Name: "ls", Description: "Show directory contents", Keywords: []string{"display", "files", "directory"}},
+		{Name: "cat", Description: "Concatenate files", Keywords: []string{"concat"}},
+	}
+
+	// "display" only matches as a keyword, not in name or description
+	results := Search(commands, []string{"display"})
+
+	if len(results) == 0 {
+		t.Fatal("Expected at least one result")
+	}
+
+	if results[0].Command.Name != "ls" {
+		t.Errorf("Expected first result to be 'ls', got '%s'", results[0].Command.Name)
+	}
+
+	// Exact keyword match should give 40 points
+	if results[0].Score != 40 {
+		t.Errorf("Expected score 40 for exact keyword match, got %d", results[0].Score)
+	}
+}
+
+// TestSearch_KeywordPartialMatch tests partial keyword match scoring (10 points)
+func TestSearch_KeywordPartialMatch(t *testing.T) {
+	commands := []models.Command{
+		{Name: "ls", Description: "Show directory contents", Keywords: []string{"displaying", "files"}},
+		{Name: "cat", Description: "Concatenate files", Keywords: []string{"concat"}},
+	}
+
+	// "displa" only partially matches "displaying" keyword
+	results := Search(commands, []string{"displa"})
+
+	if len(results) == 0 {
+		t.Fatal("Expected at least one result")
+	}
+
+	if results[0].Command.Name != "ls" {
+		t.Errorf("Expected first result to be 'ls', got '%s'", results[0].Command.Name)
+	}
+
+	// Partial keyword match should give 10 points
+	if results[0].Score != 10 {
+		t.Errorf("Expected score 10 for partial keyword match, got %d", results[0].Score)
+	}
+}
+
+// TestSearch_DescriptionMatch tests description match scoring (5 points)
+func TestSearch_DescriptionMatch(t *testing.T) {
+	commands := []models.Command{
+		{Name: "pwd", Description: "Print working directory", Keywords: []string{"path"}},
+		{Name: "cat", Description: "Concatenate files", Keywords: []string{"concat"}},
+	}
+
+	results := Search(commands, []string{"working"})
+
+	if len(results) == 0 {
+		t.Fatal("Expected at least one result")
+	}
+
+	if results[0].Command.Name != "pwd" {
+		t.Errorf("Expected first result to be 'pwd', got '%s'", results[0].Command.Name)
+	}
+
+	// Description match should give 5 points
+	if results[0].Score != 5 {
+		t.Errorf("Expected score 5 for description match, got %d", results[0].Score)
+	}
+}
+
+// TestSearch_CombinedScoring tests combined scoring from multiple sources
+func TestSearch_CombinedScoring(t *testing.T) {
+	commands := []models.Command{
+		{Name: "list", Description: "List items", Keywords: []string{"list"}},
+	}
+
+	results := Search(commands, []string{"list"})
+
+	if len(results) == 0 {
+		t.Fatal("Expected at least one result")
+	}
+
+	// Name exact (100) + Keyword exact (40) + Description (5) = 145
+	expectedScore := 145
+	if results[0].Score != expectedScore {
+		t.Errorf("Expected combined score %d, got %d", expectedScore, results[0].Score)
+	}
+}
+
+// TestSearch_ANDSearch tests that all keywords must match
+func TestSearch_ANDSearch(t *testing.T) {
+	commands := []models.Command{
+		{Name: "ls", Description: "List directory contents", Keywords: []string{"list", "files", "directory"}},
+		{Name: "cat", Description: "Concatenate files", Keywords: []string{"files", "concat"}},
+		{Name: "grep", Description: "Search for patterns", Keywords: []string{"search", "pattern"}},
+	}
+
+	// Search for "list" AND "files"
+	results := Search(commands, []string{"list", "files"})
+
+	if len(results) != 1 {
+		t.Fatalf("Expected 1 result for AND search, got %d", len(results))
+	}
+
+	if results[0].Command.Name != "ls" {
+		t.Errorf("Expected 'ls' to match 'list files' AND search, got '%s'", results[0].Command.Name)
+	}
+}
+
+// TestSearch_ANDSearch_NoMatch tests AND search when no command matches all keywords
+func TestSearch_ANDSearch_NoMatch(t *testing.T) {
+	commands := []models.Command{
+		{Name: "ls", Description: "List directory contents", Keywords: []string{"list", "files"}},
+		{Name: "cat", Description: "Concatenate files", Keywords: []string{"concat"}},
+	}
+
+	// Search for "list" AND "concat" - no command has both
+	results := Search(commands, []string{"list", "concat"})
+
+	if len(results) != 0 {
+		t.Errorf("Expected 0 results when no command matches all keywords, got %d", len(results))
+	}
+}
+
+// TestSearch_CaseInsensitive tests case-insensitive matching
+func TestSearch_CaseInsensitive(t *testing.T) {
+	commands := []models.Command{
+		{Name: "LS", Description: "List Directory Contents", Keywords: []string{"LIST", "FILES"}},
+	}
+
+	// Test lowercase search
+	results := Search(commands, []string{"ls"})
+	if len(results) == 0 {
+		t.Error("Expected case-insensitive match for name")
+	}
+
+	// Test uppercase search
+	results = Search(commands, []string{"LIST"})
+	if len(results) == 0 {
+		t.Error("Expected case-insensitive match for keyword")
+	}
+
+	// Test mixed case search
+	results = Search(commands, []string{"DiReCtOrY"})
+	if len(results) == 0 {
+		t.Error("Expected case-insensitive match for description")
+	}
+}
+
+// TestSearch_SortedByScore tests that results are sorted by score descending
+func TestSearch_SortedByScore(t *testing.T) {
+	commands := []models.Command{
+		{Name: "cat", Description: "Concatenate and display files", Keywords: []string{"concat"}},
+		{Name: "file", Description: "Determine file type", Keywords: []string{"type"}},
+		{Name: "files", Description: "No description", Keywords: []string{"listing"}},
+	}
+
+	results := Search(commands, []string{"file"})
+
+	if len(results) < 2 {
+		t.Fatalf("Expected at least 2 results, got %d", len(results))
+	}
+
+	// "files" exact match (100) should be first
+	// "file" exact match (100) should be tied
+	// "cat" description match (5) should be last
+	for i := 1; i < len(results); i++ {
+		if results[i].Score > results[i-1].Score {
+			t.Errorf("Results not sorted by score: %d > %d at index %d",
+				results[i].Score, results[i-1].Score, i)
+		}
+	}
+}
+
+// TestSearch_NoMatch tests that non-matching commands are excluded
+func TestSearch_NoMatch(t *testing.T) {
+	commands := []models.Command{
+		{Name: "ls", Description: "List directory contents", Keywords: []string{"list"}},
+		{Name: "cat", Description: "Concatenate files", Keywords: []string{"concat"}},
+	}
+
+	results := Search(commands, []string{"xyz123"})
+
+	if len(results) != 0 {
+		t.Errorf("Expected 0 results for non-matching keyword, got %d", len(results))
+	}
+}
+
+// TestSearch_EmptyKeywords tests search with empty keywords
+func TestSearch_EmptyKeywords(t *testing.T) {
+	commands := []models.Command{
+		{Name: "ls", Description: "List directory contents", Keywords: []string{"list"}},
+	}
+
+	results := Search(commands, []string{})
+
+	if len(results) != 0 {
+		t.Errorf("Expected 0 results for empty keywords, got %d", len(results))
+	}
+}
+
+// TestSearch_EmptyCommands tests search with empty commands list
+func TestSearch_EmptyCommands(t *testing.T) {
+	commands := []models.Command{}
+
+	results := Search(commands, []string{"ls"})
+
+	if len(results) != 0 {
+		t.Errorf("Expected 0 results for empty commands, got %d", len(results))
+	}
+}
+
+// TestSearchResult_Structure tests SearchResult struct fields
+func TestSearchResult_Structure(t *testing.T) {
+	cmd := models.Command{Name: "test", Description: "Test command"}
+	result := SearchResult{
+		Command: cmd,
+		Score:   100,
+	}
+
+	if result.Command.Name != "test" {
+		t.Errorf("Expected Command.Name 'test', got '%s'", result.Command.Name)
+	}
+
+	if result.Score != 100 {
+		t.Errorf("Expected Score 100, got %d", result.Score)
+	}
+}
