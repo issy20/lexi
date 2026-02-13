@@ -9,6 +9,7 @@ import (
 	"github.com/issy20/lexi/internal/formatter"
 	"github.com/issy20/lexi/internal/models"
 	"github.com/issy20/lexi/internal/pager"
+	"github.com/issy20/lexi/internal/search"
 	"github.com/spf13/cobra"
 )
 
@@ -41,6 +42,45 @@ func findCommand(commands []models.Command, name string) (models.Command, bool) 
 	return models.Command{}, false
 }
 
+// findSimilarCommands finds similar command names using fuzzy matching.
+// Returns up to 3 similar command names sorted by similarity.
+func findSimilarCommands(commands []models.Command, name string) []string {
+	// Collect all command names
+	candidates := make([]string, len(commands))
+	for i, cmd := range commands {
+		candidates[i] = cmd.Name
+	}
+
+	// Use fuzzy search with threshold of 2
+	similar := search.FindSimilar(strings.ToLower(name), toLowerSlice(candidates), 2)
+
+	// Map back to original case and limit to 3 results
+	result := make([]string, 0, 3)
+	for _, s := range similar {
+		// Find the original case version
+		for _, cmd := range commands {
+			if strings.ToLower(cmd.Name) == s {
+				result = append(result, cmd.Name)
+				break
+			}
+		}
+		if len(result) >= 3 {
+			break
+		}
+	}
+
+	return result
+}
+
+// toLowerSlice converts a string slice to lowercase.
+func toLowerSlice(s []string) []string {
+	result := make([]string, len(s))
+	for i, str := range s {
+		result[i] = strings.ToLower(str)
+	}
+	return result
+}
+
 // explainCmd represents the explain command
 var explainCmd = &cobra.Command{
 	Use:   "explain <command_name>",
@@ -64,8 +104,16 @@ Example:
 		// Find the requested command
 		command, found := findCommand(commands, commandName)
 		if !found {
-			fmt.Fprintf(os.Stderr, "Error: Command '%s' was not found.\n", commandName)
-			fmt.Fprintf(os.Stderr, "Try 'lexi search %s' to find related commands.\n", commandName)
+			formatter.PrintError(fmt.Sprintf("コマンド '%s' が見つかりませんでした。", commandName))
+
+			// Try fuzzy search to suggest similar commands
+			suggestions := findSimilarCommands(commands, commandName)
+			if len(suggestions) > 0 {
+				formatter.PrintSuggestions(suggestions)
+				formatter.PrintInfo(fmt.Sprintf("'lexi explain %s' を試してみてください。", suggestions[0]))
+			} else {
+				formatter.PrintInfo(fmt.Sprintf("'lexi search %s' で関連コマンドを検索してみてください。", commandName))
+			}
 			os.Exit(1)
 		}
 

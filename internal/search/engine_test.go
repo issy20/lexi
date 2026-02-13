@@ -304,3 +304,145 @@ func TestSearchResult_Structure(t *testing.T) {
 		t.Errorf("Expected Score 100, got %d", result.Score)
 	}
 }
+
+// --- Fuzzy Search Integration Tests ---
+
+// TestSearch_FuzzyMatch_Typo tests that typos in command names can still find matches
+func TestSearch_FuzzyMatch_Typo(t *testing.T) {
+	commands := []models.Command{
+		{Name: "grep", Description: "Search for patterns", Keywords: []string{"search"}},
+		{Name: "cat", Description: "Concatenate files", Keywords: []string{"concat"}},
+		{Name: "ls", Description: "List directory contents", Keywords: []string{"list"}},
+	}
+
+	// "grpe" is a typo for "grep" (distance 2)
+	results := Search(commands, []string{"grpe"})
+
+	if len(results) == 0 {
+		t.Fatal("Expected fuzzy match to find 'grep' for typo 'grpe'")
+	}
+
+	if results[0].Command.Name != "grep" {
+		t.Errorf("Expected first result to be 'grep', got '%s'", results[0].Command.Name)
+	}
+}
+
+// TestSearch_FuzzyMatch_ScoreLowerThanExact tests fuzzy match score is lower than exact match
+func TestSearch_FuzzyMatch_ScoreLowerThanExact(t *testing.T) {
+	commands := []models.Command{
+		{Name: "grep", Description: "Search for patterns", Keywords: []string{"search"}},
+	}
+
+	// Exact match should score higher
+	exactResults := Search(commands, []string{"grep"})
+	fuzzyResults := Search(commands, []string{"grpe"})
+
+	if len(exactResults) == 0 || len(fuzzyResults) == 0 {
+		t.Fatal("Expected both exact and fuzzy results")
+	}
+
+	if fuzzyResults[0].Score >= exactResults[0].Score {
+		t.Errorf("Fuzzy match score (%d) should be lower than exact match score (%d)",
+			fuzzyResults[0].Score, exactResults[0].Score)
+	}
+}
+
+// TestSearch_FuzzyMatch_Priority tests that exact matches rank higher than fuzzy matches
+func TestSearch_FuzzyMatch_Priority(t *testing.T) {
+	commands := []models.Command{
+		{Name: "cat", Description: "Concatenate files", Keywords: []string{"concat"}},
+		{Name: "grep", Description: "Search for patterns", Keywords: []string{"search"}},
+		{Name: "grp", Description: "A different command", Keywords: []string{"other"}},
+	}
+
+	// Search for "grp" - exact match for "grp", fuzzy match for "grep"
+	results := Search(commands, []string{"grp"})
+
+	if len(results) < 2 {
+		t.Fatalf("Expected at least 2 results, got %d", len(results))
+	}
+
+	// "grp" exact match should be first
+	if results[0].Command.Name != "grp" {
+		t.Errorf("Expected exact match 'grp' to be first, got '%s'", results[0].Command.Name)
+	}
+
+	// "grep" fuzzy match should be included
+	found := false
+	for _, r := range results {
+		if r.Command.Name == "grep" {
+			found = true
+			break
+		}
+	}
+	if !found {
+		t.Error("Expected fuzzy match 'grep' to be in results")
+	}
+}
+
+// TestSearch_FuzzyMatch_ThresholdExceeded tests that very different strings are not matched
+func TestSearch_FuzzyMatch_ThresholdExceeded(t *testing.T) {
+	commands := []models.Command{
+		{Name: "grep", Description: "Search for patterns", Keywords: []string{"search"}},
+		{Name: "completely_different", Description: "Something else", Keywords: []string{"other"}},
+	}
+
+	// "xyz" is too different from any command name
+	results := Search(commands, []string{"xyz"})
+
+	if len(results) != 0 {
+		t.Errorf("Expected 0 results for very different keyword, got %d", len(results))
+	}
+}
+
+// TestSearch_FuzzyMatch_KeywordTypo tests fuzzy match on keywords
+func TestSearch_FuzzyMatch_KeywordTypo(t *testing.T) {
+	commands := []models.Command{
+		{Name: "find", Description: "Search for files", Keywords: []string{"search", "locate"}},
+		{Name: "cat", Description: "Concatenate files", Keywords: []string{"concat"}},
+	}
+
+	// "serach" is a typo for "search" keyword
+	results := Search(commands, []string{"serach"})
+
+	if len(results) == 0 {
+		t.Fatal("Expected fuzzy match to find 'find' for keyword typo 'serach'")
+	}
+
+	if results[0].Command.Name != "find" {
+		t.Errorf("Expected first result to be 'find', got '%s'", results[0].Command.Name)
+	}
+}
+
+// TestSearch_FuzzyMatch_CommonTypos tests common CLI command typos
+func TestSearch_FuzzyMatch_CommonTypos(t *testing.T) {
+	commands := []models.Command{
+		{Name: "ls", Description: "List directory contents", Keywords: []string{"list"}},
+		{Name: "grep", Description: "Search for patterns", Keywords: []string{"search"}},
+		{Name: "find", Description: "Search for files", Keywords: []string{"locate"}},
+		{Name: "chmod", Description: "Change file permissions", Keywords: []string{"permission"}},
+		{Name: "mkdir", Description: "Make directories", Keywords: []string{"create", "directory"}},
+	}
+
+	testCases := []struct {
+		typo     string
+		expected string
+	}{
+		{"grpe", "grep"},
+		{"fnd", "find"},
+		{"chmd", "chmod"},
+		{"mkdr", "mkdir"},
+	}
+
+	for _, tc := range testCases {
+		results := Search(commands, []string{tc.typo})
+		if len(results) == 0 {
+			t.Errorf("Expected to find '%s' for typo '%s'", tc.expected, tc.typo)
+			continue
+		}
+		if results[0].Command.Name != tc.expected {
+			t.Errorf("For typo '%s', expected '%s', got '%s'",
+				tc.typo, tc.expected, results[0].Command.Name)
+		}
+	}
+}

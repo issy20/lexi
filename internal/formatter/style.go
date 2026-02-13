@@ -92,3 +92,23 @@ func PrintCommandName(name string) {
 func PrintDescription(desc string) {
 	SecondaryStyle.Println("  " + desc)
 }
+
+// PrintSuggestion displays a "Did you mean" suggestion message.
+func PrintSuggestion(suggestion string) {
+	pterm.Printf("%s %s\n", InfoStyle.Sprint("もしかして:"), HighlightStyle.Sprint("`"+suggestion+"`"))
+}
+
+// PrintSuggestions displays multiple "Did you mean" suggestions.
+func PrintSuggestions(suggestions []string) {
+	if len(suggestions) == 0 {
+		return
+	}
+	pterm.Print(InfoStyle.Sprint("もしかして: "))
+	for i, s := range suggestions {
+		if i > 0 {
+			pterm.Print(", ")
+		}
+		pterm.Print(HighlightStyle.Sprint("`" + s + "`"))
+	}
+	pterm.Println()
+}
