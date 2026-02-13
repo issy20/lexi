@@ -1,0 +1,22 @@
+{
+  "filePath": ".spec-workflow/specs/explain-command/requirements.md",
+  "currentVersion": 2,
+  "snapshots": [
+    {
+      "version": 1,
+      "filename": "snapshot-001.json",
+      "timestamp": "2026-02-12T01:44:11.658Z",
+      "trigger": "initial",
+      "approvalId": "approval_1770860651652_yncs26q98",
+      "approvalTitle": "順引きコマンド(explain)の要件 (Requirements for Explain Command)"
+    },
+    {
+      "version": 2,
+      "filename": "snapshot-002.json",
+      "timestamp": "2026-02-12T01:49:51.902Z",
+      "trigger": "approved",
+      "approvalId": "approval_1770860651652_yncs26q98",
+      "approvalTitle": "順引きコマンド(explain)の要件 (Requirements for Explain Command)"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "filePath": ".spec-workflow/specs/explain-command/design.md",
+  "currentVersion": 2,
+  "snapshots": [
+    {
+      "version": 1,
+      "filename": "snapshot-001.json",
+      "timestamp": "2026-02-12T01:50:41.141Z",
+      "trigger": "initial",
+      "approvalId": "approval_1770861041136_ln7nan7zd",
+      "approvalTitle": "順引きコマンド(explain)の設計 (Design for Explain Command)"
+    },
+    {
+      "version": 2,
+      "filename": "snapshot-002.json",
+      "timestamp": "2026-02-12T02:17:46.263Z",
+      "trigger": "approved",
+      "approvalId": "approval_1770861041136_ln7nan7zd",
+      "approvalTitle": "順引きコマンド(explain)の設計 (Design for Explain Command)"
+    }
+  ]
+}

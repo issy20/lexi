@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1770903690386_yp5p1mz5h",
+  "approvalId": "approval_1770903483328_r7xh402um",
+  "approvalTitle": "UI/UXのブラッシュアップの設計 (Design for UI Polishing)",
+  "version": 2,
+  "timestamp": "2026-02-12T13:41:30.386Z",
+  "trigger": "approved",
+  "status": "pending",
+  "content": "# 設計書 (Design Document) - ui-polishing\n\n## 概要 (Overview)\n\nこの設計書は、`lexi` CLIアプリケーションの視覚的な質を向上させるための設計詳細を定義します。`pterm` ライブラリを活用した共通テーマの確立、`explain` および `search` コマンドの出力整形の高度化、およびブランド要素（ロゴ、スタイル）の導入を対象とします。\n\n## ステアリング文書との整合性 (Steering Document Alignment)\n\n### 技術標準 (tech.md)\n- 検討中であった `pterm` ライブラリを正式に採用し、カラー、スタイル、テーブル、スピナーなどのUI要素を実装します。\n- カラー表示がサポートされていない環境への対応も `pterm` の機能を利用して行います。\n\n### プロジェクト構造 (structure.md)\n- `internal/formatter/theme.go`: アプリケーション全体のスタイルとカラーテーマを定義します。\n- `internal/formatter/style.go`: 特定のUIコンポーネント（ヘッダー、リスト等）の表示ロジック。\n\n## コード再利用分析 (Code Reuse Analysis)\n\n### 活用する既存コンポーネント\n- **`internal/formatter`**: `explain-command` で作成した既存の整形ロジックを `pterm` ベースに刷新します。\n\n### 統合ポイント\n- **`cmd/explain.go`, `cmd/search.go`**: 新しいテーマとスタイルを適用するように更新します。\n\n## アーキテクチャ (Architecture)\n\nテーマ設定を中央集約し、各コマンドからは抽象化されたスタイルを呼び出す形にします。\n\n### モジュール設計の原則\n- **Theme Centralization**: 全ての色やスタイルは `theme.go` で定義された変数を経由して使用し、ハードコードを避けます。\n\n```mermaid\ngraph TD\n    Theme[internal/formatter/theme.go] --> Styles[internal/formatter/style.go]\n    Styles --> Explain[cmd/explain.go]\n    Styles --> Search[cmd/search.go]\n    Styles --> Root[cmd/root.go]\n```\n\n## コンポーネントとインターフェース (Components and Interfaces)\n\n### Theme Configuration (theme.go)\n- **目的:** アプリケーション全体の配色とフォントスタイルを一元管理する。\n- **インターフェース:**\n    - `PrimaryStyle`, `SecondaryStyle`, `HeaderStyle`, `SuccessStyle`, `ErrorStyle` (pterm.Style型)\n\n### UI Components (style.go)\n- **目的:** 構造化されたデータを美しく表示するための高レベルなコンポーネント。\n- **インターフェース:**\n    - `PrintHeader(title string)`: セクション見出しを表示。\n    - `PrintCommandList(results []SearchResult)`: 検索結果をテーブル形式で表示。\n    - `PrintLogo()`: アプリケーションロゴ（ASCIIアート）を表示。\n\n## データモデル (Data Models)\n\n### UI Theme Model\n```go\ntype Theme struct {\n    Primary   pterm.Style\n    Secondary pterm.Style\n    Header    pterm.Style\n    Info      pterm.Style\n    Error     pterm.Style\n}\n```\n\n## エラーハンドリング (Error Handling)\n\n### エラーシナリオ\n1. **ターミナルのカラー非対応:**\n   - **対処:** `pterm` の自動検出機能を使用し、色を表示せずプレーンテキストとして出力します。\n2. **画面サイズが小さすぎる:**\n   - **対処:** テーブルの列を省略するか、折り返しを適切に処理します。\n\n## テスト戦略 (Testing Strategy)\n\n### ユニットテスト\n- **Theme Consistency:** 各スタイルが正しく初期化されているかを確認します。\n- **Output Logic:** 特定の入力に対して、適切なインデントやセパレーターが挿入されているかを確認します。\n\n### 視覚的確認 (Manual Verification)\n- ライトテーマとダークテーマの両方のターミナルで、可読性が保たれているかを目視で確認します。\n",
+  "fileStats": {
+    "size": 3928,
+    "lines": 83,
+    "lastModified": "2026-02-12T13:37:57.773Z"
+  },
+  "comments": []
+}

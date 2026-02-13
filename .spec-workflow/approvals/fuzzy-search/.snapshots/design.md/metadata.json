@@ -1,0 +1,22 @@
+{
+  "filePath": ".spec-workflow/specs/fuzzy-search/design.md",
+  "currentVersion": 2,
+  "snapshots": [
+    {
+      "version": 1,
+      "filename": "snapshot-001.json",
+      "timestamp": "2026-02-13T05:53:23.675Z",
+      "trigger": "initial",
+      "approvalId": "approval_1770962003668_fmci9lwfw",
+      "approvalTitle": "曖昧検索機能(fuzzy-search)の設計 (Design for Fuzzy Search)"
+    },
+    {
+      "version": 2,
+      "filename": "snapshot-002.json",
+      "timestamp": "2026-02-13T06:17:06.998Z",
+      "trigger": "approved",
+      "approvalId": "approval_1770962003668_fmci9lwfw",
+      "approvalTitle": "曖昧検索機能(fuzzy-search)の設計 (Design for Fuzzy Search)"
+    }
+  ]
+}

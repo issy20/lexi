@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1770861041141_q2e6wz6g4",
+  "approvalId": "approval_1770861041136_ln7nan7zd",
+  "approvalTitle": "順引きコマンド(explain)の設計 (Design for Explain Command)",
+  "version": 1,
+  "timestamp": "2026-02-12T01:50:41.141Z",
+  "trigger": "initial",
+  "status": "pending",
+  "content": "# 設計書 (Design Document) - explain-command\n\n## 概要 (Overview)\n\nこの設計書は、`lexi explain` コマンドの実装詳細を定義します。このコマンドは、ユーザーが指定したコマンド名をデータベース（JSON）から検索し、詳細な情報を整形して表示します。また、出力が長い場合には自動的にページャーを起動します。\n\n## ステアリング文書との整合性 (Steering Document Alignment)\n\n### 技術標準 (tech.md)\n- Cobraフレームワークを使用してサブコマンドを実装します。\n- カラー出力や太字の装飾には、標準ライブラリまたは検討中の `pterm` のようなライブラリを利用する準備をします。\n- `os/exec` を使用してシステムページャー（`less`など）を起動します。\n\n### プロジェクト構造 (structure.md)\n- `cmd/explain.go`: コマンド定義と引数処理。\n- `internal/formatter/`: 出力の整形ロジック。\n- `internal/pager/`: ページャー制御ロジック。\n\n## コード再利用分析 (Code Reuse Analysis)\n\n### 活用する既存コンポーネント\n- **`internal/models`**: `Command` 構造体および `LoadCommands` 関数を使用してデータを取得します。\n\n### 統合ポイント\n- **Cobra**: `root` コマンドに `explain` サブコマンドを追加します。\n- **System Pager**: OSの `LESS` 環境変数や `less`, `more` コマンドと統合します。\n\n## アーキテクチャ (Architecture)\n\nコマンド層、ロジック層（整形）、ユーティリティ層（ページャー）に分離します。\n\n### モジュール設計の原則\n- **Service Separation**: `cmd` パッケージはデータの流れを制御し、実際の整形（`formatter`）や出力制御（`pager`）は `internal` パッケージが担当します。\n\n```mermaid\ngraph TD\n    CLI[lexi explain] --> Cmd[cmd/explain.go]\n    Cmd --> Loader[internal/models/loader.go]\n    Loader --> Data[(commands.json)]\n    Cmd --> Formatter[internal/formatter/formatter.go]\n    Cmd --> Pager[internal/pager/pager.go]\n    Pager --> Terminal[Terminal Output]\n```\n\n## コンポーネントとインターフェース (Components and Interfaces)\n\n### Explain Command (cmd/explain.go)\n- **目的:** ユーザー入力を受け取り、全体の処理フローを調整する。\n- **依存関係:** `internal/models`, `internal/formatter`, `internal/pager`\n\n### Formatter (internal/formatter/formatter.go)\n- **目的:** `Command` 構造体をターミナル表示用に整形する。\n- **インターフェース:** `FormatCommand(cmd models.Command) string`\n- **詳細:** セクションごとに色付けやインデントを適用します。\n\n### Pager (internal/pager/pager.go)\n- **目的:** コンテンツの長さに基づき、適切にページャーを起動する。\n- **インターフェース:** `Display(content string) error`\n- **詳細:** `os/exec` を使用し、コンテンツを `less -R` (カラー維持) などにパイプします。\n\n## データモデル (Data Models)\n\n`internal/models/command.go` で定義済みのモデルをそのまま使用します。\n\n## エラーハンドリング (Error Handling)\n\n### エラーシナリオ\n1. **コマンド未検出:**\n   - **対処:** 「コマンド 'xxx' は見つかりませんでした」と表示し、ステータスコード 1 で終了します。\n2. **ページャー起動失敗:**\n   - **対処:** ページャーを介さず、直接標準出力にダンプします。\n\n## テスト戦略 (Testing Strategy)\n\n### ユニットテスト\n- **Formatter Test:** 各セクションが期待通りに整形（色付け、インデント）されているかを確認します。\n- **Search Logic Test:** `LoadCommands` から取得したデータに対して、正しいコマンドが抽出されるかを確認します。\n\n### 統合テスト\n- `lexi explain ls` を実行し、正しく整形された情報が表示（またはページャーが起動）されることを確認します。\n",
+  "fileStats": {
+    "size": 4075,
+    "lines": 81,
+    "lastModified": "2026-02-12T01:50:36.558Z"
+  },
+  "comments": []
+}

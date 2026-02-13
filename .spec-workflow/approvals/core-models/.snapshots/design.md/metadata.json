@@ -1,0 +1,22 @@
+{
+  "filePath": ".spec-workflow/specs/core-models/design.md",
+  "currentVersion": 2,
+  "snapshots": [
+    {
+      "version": 1,
+      "filename": "snapshot-001.json",
+      "timestamp": "2026-02-11T14:44:25.660Z",
+      "trigger": "initial",
+      "approvalId": "approval_1770821065656_oe0ja89r0",
+      "approvalTitle": "コアモデルとデータ読み込みの設計 (Design for Core Models and Loading)"
+    },
+    {
+      "version": 2,
+      "filename": "snapshot-002.json",
+      "timestamp": "2026-02-12T01:24:21.923Z",
+      "trigger": "approved",
+      "approvalId": "approval_1770821065656_oe0ja89r0",
+      "approvalTitle": "コアモデルとデータ読み込みの設計 (Design for Core Models and Loading)"
+    }
+  ]
+}

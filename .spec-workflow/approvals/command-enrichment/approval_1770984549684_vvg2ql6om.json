@@ -1,0 +1,10 @@
+{
+  "id": "approval_1770984549684_vvg2ql6om",
+  "title": "コマンドデータの拡充に関するタスク (Tasks for Command Enrichment)",
+  "filePath": ".spec-workflow/specs/command-enrichment/tasks.md",
+  "type": "document",
+  "status": "pending",
+  "createdAt": "2026-02-13T12:09:09.684Z",
+  "category": "spec",
+  "categoryName": "command-enrichment"
+}

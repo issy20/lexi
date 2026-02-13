@@ -1,0 +1,12 @@
+{
+  "id": "approval_1770859506353_gawwqm9hi",
+  "title": "コアモデルとデータ読み込みのタスク (Tasks for Core Models and Loading)",
+  "filePath": ".spec-workflow/specs/core-models/tasks.md",
+  "type": "document",
+  "status": "approved",
+  "createdAt": "2026-02-12T01:25:06.353Z",
+  "category": "spec",
+  "categoryName": "core-models",
+  "response": "ダッシュボードから承認",
+  "respondedAt": "2026-02-12T01:27:22.368Z"
+}

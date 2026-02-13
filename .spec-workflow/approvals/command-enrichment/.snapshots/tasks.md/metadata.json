@@ -1,0 +1,22 @@
+{
+  "filePath": ".spec-workflow/specs/command-enrichment/tasks.md",
+  "currentVersion": 2,
+  "snapshots": [
+    {
+      "version": 1,
+      "filename": "snapshot-001.json",
+      "timestamp": "2026-02-13T08:48:53.166Z",
+      "trigger": "initial",
+      "approvalId": "approval_1770972533134_noehx2dfi",
+      "approvalTitle": "コマンドデータの拡充に関するタスク (Tasks for Command Enrichment)"
+    },
+    {
+      "version": 2,
+      "filename": "snapshot-002.json",
+      "timestamp": "2026-02-13T08:50:24.038Z",
+      "trigger": "approved",
+      "approvalId": "approval_1770972533134_noehx2dfi",
+      "approvalTitle": "コマンドデータの拡充に関するタスク (Tasks for Command Enrichment)"
+    }
+  ]
+}

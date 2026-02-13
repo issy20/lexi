@@ -1,0 +1,22 @@
+{
+  "filePath": ".spec-workflow/specs/search-command/requirements.md",
+  "currentVersion": 2,
+  "snapshots": [
+    {
+      "version": 1,
+      "filename": "snapshot-001.json",
+      "timestamp": "2026-02-12T04:24:13.498Z",
+      "trigger": "initial",
+      "approvalId": "approval_1770870253493_t5b5u6gv2",
+      "approvalTitle": "逆引きコマンド(search)の要件 (Requirements for Search Command)"
+    },
+    {
+      "version": 2,
+      "filename": "snapshot-002.json",
+      "timestamp": "2026-02-12T13:00:58.461Z",
+      "trigger": "approved",
+      "approvalId": "approval_1770870253493_t5b5u6gv2",
+      "approvalTitle": "逆引きコマンド(search)の要件 (Requirements for Search Command)"
+    }
+  ]
+}

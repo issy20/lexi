@@ -1,0 +1,22 @@
+{
+  "filePath": ".spec-workflow/specs/command-enrichment/requirements.md",
+  "currentVersion": 2,
+  "snapshots": [
+    {
+      "version": 1,
+      "filename": "snapshot-001.json",
+      "timestamp": "2026-02-13T07:49:06.470Z",
+      "trigger": "initial",
+      "approvalId": "approval_1770968946459_mu55fzell",
+      "approvalTitle": "コマンドデータの拡充に関する要件 (Requirements for Command Enrichment)"
+    },
+    {
+      "version": 2,
+      "filename": "snapshot-002.json",
+      "timestamp": "2026-02-13T08:46:45.723Z",
+      "trigger": "approved",
+      "approvalId": "approval_1770968946459_mu55fzell",
+      "approvalTitle": "コマンドデータの拡充に関する要件 (Requirements for Command Enrichment)"
+    }
+  ]
+}

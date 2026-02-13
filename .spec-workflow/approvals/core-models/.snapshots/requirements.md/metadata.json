@@ -1,0 +1,22 @@
+{
+  "filePath": ".spec-workflow/specs/core-models/requirements.md",
+  "currentVersion": 2,
+  "snapshots": [
+    {
+      "version": 1,
+      "filename": "snapshot-001.json",
+      "timestamp": "2026-02-11T11:55:28.860Z",
+      "trigger": "initial",
+      "approvalId": "approval_1770810928854_ik911rrfw",
+      "approvalTitle": "コアモデルとデータ読み込みの要件 (Requirements for Core Models and Loading)"
+    },
+    {
+      "version": 2,
+      "filename": "snapshot-002.json",
+      "timestamp": "2026-02-11T14:35:32.276Z",
+      "trigger": "approved",
+      "approvalId": "approval_1770810928854_ik911rrfw",
+      "approvalTitle": "コアモデルとデータ読み込みの要件 (Requirements for Core Models and Loading)"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1770962003675_fcs58gblu",
+  "approvalId": "approval_1770962003668_fmci9lwfw",
+  "approvalTitle": "曖昧検索機能(fuzzy-search)の設計 (Design for Fuzzy Search)",
+  "version": 1,
+  "timestamp": "2026-02-13T05:53:23.675Z",
+  "trigger": "initial",
+  "status": "pending",
+  "content": "# 設計書 (Design Document) - fuzzy-search\n\n## 概要 (Overview)\n\nこの設計書は、`lexi` CLIアプリケーションに曖昧検索（ファジー検索）機能を導入するための設計詳細を定義します。レーベンシュタイン距離アルゴリズムを用いて文字列間の類似度を計算し、`explain` コマンドでの入力ミス救済（Did-you-mean）および `search` コマンドの検索精度向上を実現します。\n\n## ステアリング文書との整合性 (Steering Document Alignment)\n\n### 技術標準 (tech.md)\n- 外部ライブラリに頼らず、Goで効率的なレーベンシュタイン距離アルゴリズムを実装するか、実績のある軽量なGoライブラリ（検討対象）を使用します。\n- 既存の `internal/search` パッケージを拡張し、曖昧一致を検索スコアリングに統合します。\n\n### プロジェクト構造 (structure.md)\n- `internal/search/fuzzy.go`: 曖昧検索アルゴリズム本体。\n- `internal/search/engine.go`: 曖昧検索を統合した検索エンジン（既存ファイルの拡張）。\n\n## コード再利用分析 (Code Reuse Analysis)\n\n### 活用する既存コンポーネント\n- **`internal/search/engine.go`**: 既存のスコアリングロジックをベースに、ファジーマッチの加算スコアを追加します。\n- **`cmd/explain.go`**: 検索結果がゼロの場合のフォールバックロジックとして統合します。\n\n### 統合ポイント\n- **`explain` サブコマンド**: コマンド未検出時のエラーハンドラ。\n- **`search` サブコマンド**: キーワードマッチングエンジン。\n\n## アーキテクチャ (Architecture)\n\n曖昧検索機能を独立したユーティリティとして実装し、既存の検索エンジンおよびコマンド層から呼び出せるようにします。\n\n### モジュール設計の原則\n- **Utility Modularity**: アルゴリズム自体はステートレスな関数として実装し、テストを容易にします。\n\n```mermaid\ngraph TD\n    UserIn[User Input] --> Explain[cmd/explain.go]\n    UserIn --> Search[cmd/search.go]\n    Explain -- If Not Found --> Fuzzy[internal/search/fuzzy.go]\n    Search --> Engine[internal/search/engine.go]\n    Engine --> Fuzzy\n    Fuzzy --> Suggestions[Candidates with Scores]\n```\n\n## コンポーネントとインターフェース (Components and Interfaces)\n\n### Fuzzy Matcher (internal/search/fuzzy.go)\n- **目的:** 文字列間の類似度（距離）を計算し、候補を絞り込む。\n- **インターフェース:**\n    - `CalculateDistance(s1, s2 string) int`\n    - `FindSimilar(target string, candidates []string, threshold int) []string`\n- **依存関係:** なし\n\n### Search Engine Integration (internal/search/engine.go)\n- **目的:** 曖昧一致の結果を既存のスコアリングに統合する。\n- **詳細:** キーワードが完全一致・部分一致しない場合でも、一定以上の類似度があればスコアを付与します。\n\n## データモデル (Data Models)\n\n### Fuzzy Result\n```go\ntype FuzzyResult struct {\n    Target   string\n    Distance int\n    Score    int\n}\n```\n\n## エラーハンドリング (Error Handling)\n\n### エラーシナリオ\n1. **候補が全く見つからない:**\n   - **対処:** 既存の「見つかりませんでした」エラーをそのまま返します。\n   - **ユーザーへの影響:** 期待通り、候補が表示されません。\n\n2. **計算負荷:** 大量のデータセットに対して距離計算を行う場合。\n   - **対処:** 文字列長の差が著しいものを事前に除外するなどの最適化を行います。\n\n## テスト戦略 (Testing Strategy)\n\n### ユニットテスト\n- **Algorithm Test:** `ls` と `sl`、`grep` と `grpe` など、典型的なタイポに対して正しい距離が計算されるかを確認します。\n- **Threshold Test:** 閾値によって候補の質が適切にフィルタリングされるかを確認します。\n\n### 統合テスト\n- `lexi explain grpe` を実行し、`grep` が提案されることを確認します。\n",
+  "fileStats": {
+    "size": 4166,
+    "lines": 86,
+    "lastModified": "2026-02-13T05:53:19.173Z"
+  },
+  "comments": []
+}

@@ -1,0 +1,22 @@
+{
+  "filePath": ".spec-workflow/specs/search-command/design.md",
+  "currentVersion": 2,
+  "snapshots": [
+    {
+      "version": 1,
+      "filename": "snapshot-001.json",
+      "timestamp": "2026-02-12T13:03:28.400Z",
+      "trigger": "initial",
+      "approvalId": "approval_1770901408390_1phm64h40",
+      "approvalTitle": "逆引きコマンド(search)の設計 (Design for Search Command)"
+    },
+    {
+      "version": 2,
+      "filename": "snapshot-002.json",
+      "timestamp": "2026-02-12T13:08:10.438Z",
+      "trigger": "approved",
+      "approvalId": "approval_1770901408390_1phm64h40",
+      "approvalTitle": "逆引きコマンド(search)の設計 (Design for Search Command)"
+    }
+  ]
+}

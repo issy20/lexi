@@ -1,0 +1,22 @@
+{
+  "filePath": ".spec-workflow/specs/command-enrichment/design.md",
+  "currentVersion": 2,
+  "snapshots": [
+    {
+      "version": 1,
+      "filename": "snapshot-001.json",
+      "timestamp": "2026-02-13T08:47:35.633Z",
+      "trigger": "initial",
+      "approvalId": "approval_1770972455626_a6x7oxqrt",
+      "approvalTitle": "コマンドデータの拡充に関する設計 (Design for Command Enrichment)"
+    },
+    {
+      "version": 2,
+      "filename": "snapshot-002.json",
+      "timestamp": "2026-02-13T08:48:16.936Z",
+      "trigger": "approved",
+      "approvalId": "approval_1770972455626_a6x7oxqrt",
+      "approvalTitle": "コマンドデータの拡充に関する設計 (Design for Command Enrichment)"
+    }
+  ]
+}

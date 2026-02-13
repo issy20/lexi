@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1770972496936_ra6h6hpsb",
+  "approvalId": "approval_1770972455626_a6x7oxqrt",
+  "approvalTitle": "コマンドデータの拡充に関する設計 (Design for Command Enrichment)",
+  "version": 2,
+  "timestamp": "2026-02-13T08:48:16.936Z",
+  "trigger": "approved",
+  "status": "pending",
+  "content": "# 設計書 (Design Document) - command-enrichment\n\n## 概要 (Overview)\n\nこの設計書は、`lexi` のデータベースである `commands.json` を拡充し、実用的な数の主要Linuxコマンドを網羅するためのデータ設計と組織化の指針を定義します。単なるデータの追加にとどまらず、情報の質と検索性を担保するための構造化を行います。\n\n## ステアリング文書との整合性 (Steering Document Alignment)\n\n### 技術標準 (tech.md)\n- プライマリストレージとして `JSON` ファイルを使用するという方針に従います。\n- データの整合性を保つため、`encoding/json` でパース可能な形式を維持します。\n\n### プロジェクト構造 (structure.md)\n- データファイルは `data/commands.json` に配置します。\n- 必要に応じて、カテゴリごとの分割管理（ビルド時に統合）も検討しますが、初期段階では単一の JSON ファイルで管理します。\n\n## コード再利用分析 (Code Reuse Analysis)\n\n### 活用する既存コンポーネント\n- **`internal/models`**: `Command` 構造体の定義をそのまま使用し、データの整合性を担保します。\n\n### 統合ポイント\n- **`data/commands.json`**: アプリケーションが実行時に読み込む唯一のデータソースです。\n\n## アーキテクチャ (Architecture)\n\nデータの拡充は以下のステップで行います：\n\n### データ組織化の原則\n- **カテゴリベースの収集**: ファイル操作、テキスト処理、ネットワークなどのカテゴリごとにコマンドを収集し、情報の偏りを防ぎます。\n- **テンプレートの遵守**: すべてのコマンドに対して、概要、使用法、オプション、例、キーワードを漏れなく記述します。\n\n```mermaid\ngraph TD\n    RawData[各種ソース/マニュアル] --> Refiner[データ整形・翻訳]\n    Refiner --> JSON[data/commands.json]\n    JSON --> App[lexi Application]\n```\n\n## コンポーネントとインターフェース (Components and Interfaces)\n\n### Command Dataset (data/commands.json)\n- **目的:** ユーザーに提供するコマンド情報の集合体。\n- **データ形式:** JSON。\n\n## データモデル (Data Models)\n\n`internal/models/command.go` で定義されている構造を厳格に守ります。\n\n### Command\n- 必須フィールド: `name`, `description`, `usage`, `examples`, `keywords`\n- オプションフィールド: `options`\n\n## エラーハンドリング (Error Handling)\n\n### エラーシナリオ\n1. **JSON構文エラー:** 手動編集時にカンマの欠落などが発生した場合。\n   - **対処:** `go test` 内で JSON のデコードチェックを行い、ビルド前にエラーを検出します。\n2. **必須フィールドの欠落:** 概要やキーワードが空のコマンドが混入した場合。\n   - **対処:** バリデーションスクリプト（またはテスト）でフィールドの空チェックを行います。\n\n## テスト戦略 (Testing Strategy)\n\n### データ整合性テスト\n- `internal/models` のテストを拡張し、`data/commands.json` を実際にロードして、すべての項目が正しくパースされることを確認します。\n- 重複するコマンド名がないかチェックします。\n\n### 検索性テスト\n- 主要なキーワード（例：「検索」, \"file\"）で検索した際に、期待するコマンド（`grep`, `ls` など）がヒットするかを確認します。\n",
+  "fileStats": {
+    "size": 3590,
+    "lines": 70,
+    "lastModified": "2026-02-13T08:47:30.606Z"
+  },
+  "comments": []
+}

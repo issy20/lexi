@@ -1,0 +1,22 @@
+{
+  "filePath": ".spec-workflow/specs/fuzzy-search/tasks.md",
+  "currentVersion": 2,
+  "snapshots": [
+    {
+      "version": 1,
+      "filename": "snapshot-001.json",
+      "timestamp": "2026-02-13T06:18:01.404Z",
+      "trigger": "initial",
+      "approvalId": "approval_1770963481381_zkkdfsidg",
+      "approvalTitle": "曖昧検索機能(fuzzy-search)のタスク (Tasks for Fuzzy Search)"
+    },
+    {
+      "version": 2,
+      "filename": "snapshot-002.json",
+      "timestamp": "2026-02-13T06:46:48.402Z",
+      "trigger": "approved",
+      "approvalId": "approval_1770963481381_zkkdfsidg",
+      "approvalTitle": "曖昧検索機能(fuzzy-search)のタスク (Tasks for Fuzzy Search)"
+    }
+  ]
+}

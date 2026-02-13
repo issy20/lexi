@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1770859642368_mc2by2x7l",
+  "approvalId": "approval_1770859506353_gawwqm9hi",
+  "approvalTitle": "コアモデルとデータ読み込みのタスク (Tasks for Core Models and Loading)",
+  "version": 2,
+  "timestamp": "2026-02-12T01:27:22.368Z",
+  "trigger": "approved",
+  "status": "pending",
+  "content": "# タスク一覧 (Tasks Document) - core-models\n\n- [ ] 1. データ構造（構造体）の定義\n  - File: `internal/models/command.go`\n  - `Command`, `Option`, `Example` 構造体を定義する\n  - `encoding/json` タグを適切に付与する\n  - 目的: アプリケーション全体で使用する標準的なデータ構造を確立する\n  - _Leverage: なし_\n  - _Requirements: 1_\n  - _Prompt: Implement the task for spec core-models, first run spec-workflow-guide to get the workflow guide then implement the task: Role: Go Developer | Task: Define Command, Option, and Example structs in internal/models/command.go with appropriate JSON tags as specified in the design document | Restrictions: Follow Go naming conventions and the data structure defined in SPECIFICATION.md | Success: Structs are correctly defined and exported. Instructions: Set this task to in-progress [-] in tasks.md, log implementation with log-implementation tool after completion, then mark as complete [x] in tasks.md._\n\n- [ ] 2. データ読み込みロジックの実装\n  - File: `internal/models/loader.go`\n  - JSONファイルからデータを読み込み、`Command` 構造体のスライスに変換する `LoadCommands` 関数を実装する\n  - ファイル未検出や形式不正などのエラーハンドリングを行う\n  - 目的: 外部ソースからデータを取得し、プログラム内で扱えるようにする\n  - _Leverage: internal/models/command.go_\n  - _Requirements: 2_\n  - _Prompt: Implement the task for spec core-models, first run spec-workflow-guide to get the workflow guide then implement the task: Role: Go Backend Developer | Task: Implement LoadCommands(path string) ([]Command, error) in internal/models/loader.go to read and parse the commands.json file | Restrictions: Use standard libraries (os, encoding/json), ensure robust error handling | Success: Function correctly reads and parses valid JSON into the defined structs. Instructions: Set this task to in-progress [-] in tasks.md, log implementation with log-implementation tool after completion, then mark as complete [x] in tasks.md._\n\n- [ ] 3. ユニットテストの実装\n  - File: `internal/models/loader_test.go`\n  - `LoadCommands` 関数の正常系（有効なJSON）および異常系（ファイルなし、不正な形式）のテストを記述する\n  - 目的: 読み込みロジックの信頼性を確保し、バグの混入を防ぐ\n  - _Leverage: internal/models/loader.go_\n  - _Requirements: 2_\n  - _Prompt: Implement the task for spec core-models, first run spec-workflow-guide to get the workflow guide then implement the task: Role: QA Engineer | Task: Create unit tests for LoadCommands in internal/models/loader_test.go covering success and error scenarios (file not found, invalid JSON) | Restrictions: Use standard Go testing package | Success: All tests pass with good coverage. Instructions: Set this task to in-progress [-] in tasks.md, log implementation with log-implementation tool after completion, then mark as complete [x] in tasks.md._\n",
+  "fileStats": {
+    "size": 3067,
+    "lines": 28,
+    "lastModified": "2026-02-12T01:25:02.469Z"
+  },
+  "comments": []
+}

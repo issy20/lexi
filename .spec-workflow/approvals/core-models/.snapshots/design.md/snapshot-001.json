@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1770821065660_yx2ucf25c",
+  "approvalId": "approval_1770821065656_oe0ja89r0",
+  "approvalTitle": "コアモデルとデータ読み込みの設計 (Design for Core Models and Loading)",
+  "version": 1,
+  "timestamp": "2026-02-11T14:44:25.660Z",
+  "trigger": "initial",
+  "status": "pending",
+  "content": "# 設計書 (Design Document) - core-models\n\n## 概要 (Overview)\nこの設計書は、`lexi` アプリケーションの基盤となるデータ構造（コマンド、オプション、使用例）と、それらを JSON ファイルから読み込むためのロジックを定義します。このコンポーネントは、将来の `explain` および `search` 機能にデータを提供します。\n\n## ステアリング文書との整合性 (Steering Document Alignment)\n\n### 技術標準 (tech.md)\n- Go の標準ライブラリ `encoding/json` を使用して JSON データを処理します。\n- `internal/` ディレクトリを使用してカプセル化を維持します。\n\n### プロジェクト構造 (structure.md)\n- データモデルは `internal/models/` パッケージに配置します。\n- 読み込みロジック（リポジトリパターンを簡略化したもの）もこのレイヤーに含めます。\n\n## コード再利用分析 (Code Reuse Analysis)\n\n### 活用する既存コンポーネント\n- なし（プロジェクトの初期段階のため）。\n\n### 統合ポイント\n- **JSON Storage**: `data/commands.json` と直接統合します。\n- **Standard Library**: `os` および `encoding/json` パッケージを使用します。\n\n## アーキテクチャ (Architecture)\n\nデータモデルと読み込みロジックを明確に分離します。将来的にデータベースに移行する場合でも、モデル定義は変更を最小限に抑えられるようにします。\n\n### モジュール設計の原則\n- **単一責任の原則**: モデル定義ファイル (`command.go`) は構造体定義のみを担当し、サービス層やコマンド層からは独立させます。\n\n```mermaid\ngraph TD\n    JSON[data/commands.json] --> Loader[Loader/Service]\n    Loader --> Models[internal/models]\n    Models --> ExplainCmd[cmd/explain]\n    Models --> SearchCmd[cmd/search]\n```\n\n## コンポーネントとインターフェース (Components and Interfaces)\n\n### Command Model\n- **目的:** Linuxコマンドのデータ構造の定義。\n- **インターフェース:** `Command`, `Option`, `Example` 構造体。\n- **依存関係:** なし。\n\n### Command Loader (Service Layer)\n- **目的:** 外部ソース（JSONファイル）からデータを読み込み、モデルに変換する。\n- **インターフェース:**\n    - `LoadCommands(path string) ([]Command, error)`\n- **依存関係:** `internal/models`, `os`, `encoding/json`\n\n## データモデル (Data Models)\n\n### Command\n```go\ntype Command struct {\n    Name        string   `json:\"name\"`\n    Description string   `json:\"description\"`\n    Usage       string   `json:\"usage\"`\n    Options     []Option `json:\"options\"`\n    Examples    []Example `json:\"examples\"`\n    Keywords    []string `json:\"keywords\"`\n}\n```\n\n### Option\n```go\ntype Option struct {\n    Flag        string `json:\"flag\"`\n    Description string `json:\"description\"`\n}\n```\n\n### Example\n```go\ntype Example struct {\n    Description string `json:\"description\"`\n    Command     string `json:\"command\"`\n}\n```\n\n## エラーハンドリング (Error Handling)\n\n### エラーシナリオ\n1. **ファイル未検出:** `data/commands.json` が存在しない場合。\n   - **対処:** カスタムエラーまたは `os.ErrNotExist` を返します。\n   - **ユーザーへの影響:** アプリケーションが「データが見つかりません」というエラーを表示します。\n\n2. **JSON形式エラー:** ファイルはあるが形式が正しくない場合。\n   - **対処:** JSONパースエラーを返し、問題の箇所を特定しやすくします。\n   - **ユーザーへの影響:** メンテナンスが必要な旨をエラーメッセージで表示します。\n\n## テスト戦略 (Testing Strategy)\n\n### ユニットテスト\n- **JSONパーステスト**: モックのJSON文字列を使用して、構造体へのデコードが正しく行われるか確認します。\n- **必須フィールドバリデーション**: コマンド名などの必須項目が空でないかチェックするテスト。\n\n### 統合テスト\n- 実際に `data/commands.json` を作成し、`LoadCommands` 関数で正しくデータが取得できるか確認します。\n",
+  "fileStats": {
+    "size": 4279,
+    "lines": 102,
+    "lastModified": "2026-02-11T14:43:03.356Z"
+  },
+  "comments": []
+}

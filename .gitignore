@@ -25,6 +25,10 @@ vendor/
 *.swo
 *~
 
+# AI Tools
+.claude/
+.gemini/
+
 # OS generated files
 .DS_Store
 .DS_Store?

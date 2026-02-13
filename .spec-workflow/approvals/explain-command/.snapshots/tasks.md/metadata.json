@@ -1,0 +1,22 @@
+{
+  "filePath": ".spec-workflow/specs/explain-command/tasks.md",
+  "currentVersion": 2,
+  "snapshots": [
+    {
+      "version": 1,
+      "filename": "snapshot-001.json",
+      "timestamp": "2026-02-12T02:18:34.664Z",
+      "trigger": "initial",
+      "approvalId": "approval_1770862714659_7wmwha144",
+      "approvalTitle": "順引きコマンド(explain)のタスク (Tasks for Explain Command)"
+    },
+    {
+      "version": 2,
+      "filename": "snapshot-002.json",
+      "timestamp": "2026-02-12T02:25:09.453Z",
+      "trigger": "approved",
+      "approvalId": "approval_1770862714659_7wmwha144",
+      "approvalTitle": "順引きコマンド(explain)のタスク (Tasks for Explain Command)"
+    }
+  ]
+}

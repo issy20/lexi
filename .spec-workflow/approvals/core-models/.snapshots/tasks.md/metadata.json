@@ -1,0 +1,22 @@
+{
+  "filePath": ".spec-workflow/specs/core-models/tasks.md",
+  "currentVersion": 2,
+  "snapshots": [
+    {
+      "version": 1,
+      "filename": "snapshot-001.json",
+      "timestamp": "2026-02-12T01:25:06.359Z",
+      "trigger": "initial",
+      "approvalId": "approval_1770859506353_gawwqm9hi",
+      "approvalTitle": "コアモデルとデータ読み込みのタスク (Tasks for Core Models and Loading)"
+    },
+    {
+      "version": 2,
+      "filename": "snapshot-002.json",
+      "timestamp": "2026-02-12T01:27:22.368Z",
+      "trigger": "approved",
+      "approvalId": "approval_1770859506353_gawwqm9hi",
+      "approvalTitle": "コアモデルとデータ読み込みのタスク (Tasks for Core Models and Loading)"
+    }
+  ]
+}
