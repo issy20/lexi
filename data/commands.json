@@ -37,10 +37,6 @@
       {
         "description": "ファイルサイズを読みやすい形式で詳細表示",
         "command": "ls -lh"
-      },
-      {
-        "description": "更新時刻順に詳細表示",
-        "command": "ls -lt"
       }
     ],
     "keywords": [
@@ -51,6 +47,2847 @@
       "ファイル一覧",
       "ディレクトリ",
       "表示"
+    ]
+  },
+  {
+    "name": "cd",
+    "description": "カレントディレクトリ（作業ディレクトリ）を変更します。ディレクトリ間を移動するための基本コマンドです。",
+    "usage": "cd [DIRECTORY]",
+    "options": [
+      {
+        "flag": "-",
+        "description": "直前のディレクトリに戻ります"
+      },
+      {
+        "flag": "~",
+        "description": "ホームディレクトリに移動します"
+      },
+      {
+        "flag": "..",
+        "description": "親ディレクトリに移動します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "ホームディレクトリに移動",
+        "command": "cd ~"
+      },
+      {
+        "description": "親ディレクトリに移動",
+        "command": "cd .."
+      },
+      {
+        "description": "直前のディレクトリに戻る",
+        "command": "cd -"
+      }
+    ],
+    "keywords": [
+      "change",
+      "directory",
+      "navigate",
+      "path",
+      "ディレクトリ移動",
+      "カレントディレクトリ",
+      "移動",
+      "パス"
+    ]
+  },
+  {
+    "name": "pwd",
+    "description": "現在の作業ディレクトリ（カレントディレクトリ）の絶対パスを表示します。",
+    "usage": "pwd [OPTION]...",
+    "options": [
+      {
+        "flag": "-L",
+        "description": "シンボリックリンクを含むパスを表示します（デフォルト）"
+      },
+      {
+        "flag": "-P",
+        "description": "シンボリックリンクを解決した物理パスを表示します"
+      },
+      {
+        "flag": "--help",
+        "description": "ヘルプを表示します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "現在のディレクトリを表示",
+        "command": "pwd"
+      },
+      {
+        "description": "物理パスを表示",
+        "command": "pwd -P"
+      }
+    ],
+    "keywords": [
+      "print",
+      "working",
+      "directory",
+      "current",
+      "path",
+      "現在地",
+      "カレントディレクトリ",
+      "パス表示"
+    ]
+  },
+  {
+    "name": "cp",
+    "description": "ファイルやディレクトリをコピーします。バックアップの作成やファイルの複製に使用します。",
+    "usage": "cp [OPTION]... SOURCE DEST",
+    "options": [
+      {
+        "flag": "-r",
+        "description": "ディレクトリを再帰的にコピーします"
+      },
+      {
+        "flag": "-i",
+        "description": "上書き前に確認を求めます"
+      },
+      {
+        "flag": "-v",
+        "description": "コピーの進行状況を表示します"
+      },
+      {
+        "flag": "-p",
+        "description": "ファイルの属性（タイムスタンプ、パーミッション等）を保持します"
+      },
+      {
+        "flag": "-u",
+        "description": "コピー先より新しいファイルのみコピーします"
+      }
+    ],
+    "examples": [
+      {
+        "description": "ファイルをコピー",
+        "command": "cp file.txt backup.txt"
+      },
+      {
+        "description": "ディレクトリを再帰的にコピー",
+        "command": "cp -r src/ dest/"
+      },
+      {
+        "description": "確認付きで上書きコピー",
+        "command": "cp -i file.txt /backup/"
+      }
+    ],
+    "keywords": [
+      "copy",
+      "duplicate",
+      "backup",
+      "file",
+      "コピー",
+      "複製",
+      "バックアップ",
+      "ファイルコピー"
+    ]
+  },
+  {
+    "name": "mv",
+    "description": "ファイルやディレクトリを移動または名前を変更します。",
+    "usage": "mv [OPTION]... SOURCE DEST",
+    "options": [
+      {
+        "flag": "-i",
+        "description": "上書き前に確認を求めます"
+      },
+      {
+        "flag": "-f",
+        "description": "確認なしで強制的に上書きします"
+      },
+      {
+        "flag": "-v",
+        "description": "移動の進行状況を表示します"
+      },
+      {
+        "flag": "-n",
+        "description": "既存のファイルを上書きしません"
+      }
+    ],
+    "examples": [
+      {
+        "description": "ファイル名を変更",
+        "command": "mv oldname.txt newname.txt"
+      },
+      {
+        "description": "ファイルを別ディレクトリに移動",
+        "command": "mv file.txt /path/to/directory/"
+      },
+      {
+        "description": "複数ファイルを移動",
+        "command": "mv *.txt /backup/"
+      }
+    ],
+    "keywords": [
+      "move",
+      "rename",
+      "relocate",
+      "file",
+      "移動",
+      "名前変更",
+      "リネーム",
+      "ファイル移動"
+    ]
+  },
+  {
+    "name": "rm",
+    "description": "ファイルやディレクトリを削除します。削除したファイルは復元できないため注意が必要です。",
+    "usage": "rm [OPTION]... FILE...",
+    "options": [
+      {
+        "flag": "-r",
+        "description": "ディレクトリとその内容を再帰的に削除します"
+      },
+      {
+        "flag": "-f",
+        "description": "確認なしで強制的に削除します"
+      },
+      {
+        "flag": "-i",
+        "description": "削除前に確認を求めます"
+      },
+      {
+        "flag": "-v",
+        "description": "削除するファイルを表示します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "ファイルを削除",
+        "command": "rm file.txt"
+      },
+      {
+        "description": "ディレクトリを再帰的に削除",
+        "command": "rm -r directory/"
+      },
+      {
+        "description": "確認付きで削除",
+        "command": "rm -i *.log"
+      }
+    ],
+    "keywords": [
+      "remove",
+      "delete",
+      "file",
+      "directory",
+      "削除",
+      "消去",
+      "ファイル削除",
+      "除去"
+    ]
+  },
+  {
+    "name": "mkdir",
+    "description": "新しいディレクトリを作成します。",
+    "usage": "mkdir [OPTION]... DIRECTORY...",
+    "options": [
+      {
+        "flag": "-p",
+        "description": "親ディレクトリも含めて作成します（存在しない場合）"
+      },
+      {
+        "flag": "-m",
+        "description": "作成時のパーミッションを指定します"
+      },
+      {
+        "flag": "-v",
+        "description": "作成したディレクトリを表示します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "ディレクトリを作成",
+        "command": "mkdir newdir"
+      },
+      {
+        "description": "ネストしたディレクトリを一度に作成",
+        "command": "mkdir -p path/to/newdir"
+      },
+      {
+        "description": "パーミッションを指定して作成",
+        "command": "mkdir -m 755 secure_dir"
+      }
+    ],
+    "keywords": [
+      "make",
+      "directory",
+      "create",
+      "folder",
+      "ディレクトリ作成",
+      "フォルダ作成",
+      "新規作成"
+    ]
+  },
+  {
+    "name": "rmdir",
+    "description": "空のディレクトリを削除します。ディレクトリ内にファイルがある場合は削除できません。",
+    "usage": "rmdir [OPTION]... DIRECTORY...",
+    "options": [
+      {
+        "flag": "-p",
+        "description": "親ディレクトリも含めて削除します（空の場合）"
+      },
+      {
+        "flag": "-v",
+        "description": "削除したディレクトリを表示します"
+      },
+      {
+        "flag": "--ignore-fail-on-non-empty",
+        "description": "空でないディレクトリのエラーを無視します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "空のディレクトリを削除",
+        "command": "rmdir emptydir"
+      },
+      {
+        "description": "ネストした空ディレクトリを削除",
+        "command": "rmdir -p path/to/emptydir"
+      }
+    ],
+    "keywords": [
+      "remove",
+      "directory",
+      "delete",
+      "folder",
+      "ディレクトリ削除",
+      "フォルダ削除",
+      "空ディレクトリ"
+    ]
+  },
+  {
+    "name": "touch",
+    "description": "ファイルのタイムスタンプを更新します。ファイルが存在しない場合は空のファイルを作成します。",
+    "usage": "touch [OPTION]... FILE...",
+    "options": [
+      {
+        "flag": "-a",
+        "description": "アクセス時刻のみを変更します"
+      },
+      {
+        "flag": "-m",
+        "description": "更新時刻のみを変更します"
+      },
+      {
+        "flag": "-c",
+        "description": "ファイルが存在しない場合は作成しません"
+      },
+      {
+        "flag": "-t",
+        "description": "指定した時刻に設定します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "空のファイルを作成",
+        "command": "touch newfile.txt"
+      },
+      {
+        "description": "複数のファイルを作成",
+        "command": "touch file1.txt file2.txt file3.txt"
+      },
+      {
+        "description": "タイムスタンプを更新",
+        "command": "touch existing_file.txt"
+      }
+    ],
+    "keywords": [
+      "create",
+      "file",
+      "timestamp",
+      "empty",
+      "ファイル作成",
+      "タイムスタンプ",
+      "空ファイル",
+      "新規ファイル"
+    ]
+  },
+  {
+    "name": "find",
+    "description": "ディレクトリツリーからファイルを検索します。名前、サイズ、日付などの条件で検索できます。",
+    "usage": "find [PATH...] [EXPRESSION]",
+    "options": [
+      {
+        "flag": "-name",
+        "description": "ファイル名で検索します（ワイルドカード使用可）"
+      },
+      {
+        "flag": "-type",
+        "description": "ファイルタイプで検索します（f:ファイル, d:ディレクトリ）"
+      },
+      {
+        "flag": "-size",
+        "description": "ファイルサイズで検索します"
+      },
+      {
+        "flag": "-mtime",
+        "description": "更新日時で検索します（日数指定）"
+      },
+      {
+        "flag": "-exec",
+        "description": "見つかったファイルに対してコマンドを実行します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "名前でファイルを検索",
+        "command": "find . -name '*.txt'"
+      },
+      {
+        "description": "ディレクトリのみを検索",
+        "command": "find /home -type d -name 'config'"
+      },
+      {
+        "description": "7日以内に更新されたファイルを検索",
+        "command": "find . -mtime -7"
+      }
+    ],
+    "keywords": [
+      "find",
+      "search",
+      "locate",
+      "file",
+      "directory",
+      "検索",
+      "ファイル検索",
+      "探す",
+      "見つける"
+    ]
+  },
+  {
+    "name": "ln",
+    "description": "ファイルへのリンクを作成します。ハードリンクまたはシンボリックリンクを作成できます。",
+    "usage": "ln [OPTION]... TARGET LINK_NAME",
+    "options": [
+      {
+        "flag": "-s",
+        "description": "シンボリックリンクを作成します"
+      },
+      {
+        "flag": "-f",
+        "description": "既存のリンクを強制的に上書きします"
+      },
+      {
+        "flag": "-v",
+        "description": "作成したリンクを表示します"
+      },
+      {
+        "flag": "-i",
+        "description": "上書き前に確認を求めます"
+      }
+    ],
+    "examples": [
+      {
+        "description": "シンボリックリンクを作成",
+        "command": "ln -s /path/to/file link_name"
+      },
+      {
+        "description": "ハードリンクを作成",
+        "command": "ln file.txt hardlink.txt"
+      },
+      {
+        "description": "既存リンクを上書き",
+        "command": "ln -sf /new/path link_name"
+      }
+    ],
+    "keywords": [
+      "link",
+      "symbolic",
+      "symlink",
+      "hard",
+      "リンク",
+      "シンボリックリンク",
+      "ショートカット",
+      "参照"
+    ]
+  },
+  {
+    "name": "cat",
+    "description": "ファイルの内容を連結して標準出力に表示します。ファイルの内容確認に最も基本的なコマンドです。",
+    "usage": "cat [OPTION]... [FILE]...",
+    "options": [
+      {
+        "flag": "-n",
+        "description": "行番号を付けて表示します"
+      },
+      {
+        "flag": "-b",
+        "description": "空行以外に行番号を付けます"
+      },
+      {
+        "flag": "-s",
+        "description": "連続する空行を1行にまとめます"
+      },
+      {
+        "flag": "-E",
+        "description": "各行の末尾に$を表示します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "ファイルの内容を表示",
+        "command": "cat file.txt"
+      },
+      {
+        "description": "行番号付きで表示",
+        "command": "cat -n file.txt"
+      },
+      {
+        "description": "複数ファイルを連結して表示",
+        "command": "cat file1.txt file2.txt"
+      }
+    ],
+    "keywords": [
+      "concatenate",
+      "display",
+      "show",
+      "content",
+      "file",
+      "表示",
+      "ファイル内容",
+      "連結",
+      "出力"
+    ]
+  },
+  {
+    "name": "head",
+    "description": "ファイルの先頭部分を表示します。デフォルトでは先頭10行を表示します。",
+    "usage": "head [OPTION]... [FILE]...",
+    "options": [
+      {
+        "flag": "-n",
+        "description": "表示する行数を指定します"
+      },
+      {
+        "flag": "-c",
+        "description": "表示するバイト数を指定します"
+      },
+      {
+        "flag": "-q",
+        "description": "ファイル名のヘッダーを表示しません"
+      },
+      {
+        "flag": "-v",
+        "description": "常にファイル名のヘッダーを表示します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "先頭10行を表示",
+        "command": "head file.txt"
+      },
+      {
+        "description": "先頭20行を表示",
+        "command": "head -n 20 file.txt"
+      },
+      {
+        "description": "先頭100バイトを表示",
+        "command": "head -c 100 file.txt"
+      }
+    ],
+    "keywords": [
+      "head",
+      "top",
+      "beginning",
+      "first",
+      "lines",
+      "先頭",
+      "冒頭",
+      "最初",
+      "上部"
+    ]
+  },
+  {
+    "name": "tail",
+    "description": "ファイルの末尾部分を表示します。ログファイルの監視に特に便利です。",
+    "usage": "tail [OPTION]... [FILE]...",
+    "options": [
+      {
+        "flag": "-n",
+        "description": "表示する行数を指定します"
+      },
+      {
+        "flag": "-f",
+        "description": "ファイルの追加内容をリアルタイムで表示します"
+      },
+      {
+        "flag": "-c",
+        "description": "表示するバイト数を指定します"
+      },
+      {
+        "flag": "--pid",
+        "description": "指定したプロセスが終了したら終了します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "末尾10行を表示",
+        "command": "tail file.txt"
+      },
+      {
+        "description": "ログをリアルタイムで監視",
+        "command": "tail -f /var/log/syslog"
+      },
+      {
+        "description": "末尾50行を表示",
+        "command": "tail -n 50 file.txt"
+      }
+    ],
+    "keywords": [
+      "tail",
+      "end",
+      "last",
+      "bottom",
+      "follow",
+      "log",
+      "末尾",
+      "最後",
+      "監視",
+      "ログ"
+    ]
+  },
+  {
+    "name": "grep",
+    "description": "ファイル内のテキストパターンを検索します。正規表現を使った高度な検索が可能です。",
+    "usage": "grep [OPTION]... PATTERN [FILE]...",
+    "options": [
+      {
+        "flag": "-i",
+        "description": "大文字小文字を区別しません"
+      },
+      {
+        "flag": "-r",
+        "description": "ディレクトリを再帰的に検索します"
+      },
+      {
+        "flag": "-n",
+        "description": "マッチした行の行番号を表示します"
+      },
+      {
+        "flag": "-v",
+        "description": "パターンにマッチしない行を表示します"
+      },
+      {
+        "flag": "-c",
+        "description": "マッチした行数を表示します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "ファイル内でパターンを検索",
+        "command": "grep 'error' log.txt"
+      },
+      {
+        "description": "大文字小文字を無視して検索",
+        "command": "grep -i 'warning' log.txt"
+      },
+      {
+        "description": "ディレクトリ内を再帰的に検索",
+        "command": "grep -r 'TODO' src/"
+      }
+    ],
+    "keywords": [
+      "search",
+      "pattern",
+      "text",
+      "find",
+      "regex",
+      "検索",
+      "パターン",
+      "テキスト検索",
+      "正規表現",
+      "文字列検索"
+    ]
+  },
+  {
+    "name": "sed",
+    "description": "ストリームエディタ。テキストの変換、置換、削除などを行います。",
+    "usage": "sed [OPTION]... {script} [FILE]...",
+    "options": [
+      {
+        "flag": "-i",
+        "description": "ファイルを直接編集します"
+      },
+      {
+        "flag": "-e",
+        "description": "スクリプトコマンドを追加します"
+      },
+      {
+        "flag": "-n",
+        "description": "自動出力を抑制します"
+      },
+      {
+        "flag": "-r",
+        "description": "拡張正規表現を使用します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "文字列を置換して表示",
+        "command": "sed 's/old/new/g' file.txt"
+      },
+      {
+        "description": "ファイルを直接編集して置換",
+        "command": "sed -i 's/old/new/g' file.txt"
+      },
+      {
+        "description": "特定の行を削除",
+        "command": "sed '5d' file.txt"
+      }
+    ],
+    "keywords": [
+      "stream",
+      "editor",
+      "replace",
+      "substitute",
+      "text",
+      "置換",
+      "編集",
+      "変換",
+      "ストリーム"
+    ]
+  },
+  {
+    "name": "awk",
+    "description": "パターン処理言語。テキストの抽出、変換、レポート生成などに使用します。",
+    "usage": "awk [OPTION]... 'program' [FILE]...",
+    "options": [
+      {
+        "flag": "-F",
+        "description": "フィールド区切り文字を指定します"
+      },
+      {
+        "flag": "-v",
+        "description": "変数を定義します"
+      },
+      {
+        "flag": "-f",
+        "description": "プログラムファイルを指定します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "特定の列を抽出",
+        "command": "awk '{print $1, $3}' file.txt"
+      },
+      {
+        "description": "CSVファイルの特定列を抽出",
+        "command": "awk -F',' '{print $2}' data.csv"
+      },
+      {
+        "description": "条件に合う行を表示",
+        "command": "awk '$3 > 100' data.txt"
+      }
+    ],
+    "keywords": [
+      "awk",
+      "pattern",
+      "text",
+      "processing",
+      "column",
+      "field",
+      "抽出",
+      "列",
+      "フィールド",
+      "テキスト処理"
+    ]
+  },
+  {
+    "name": "sort",
+    "description": "テキストファイルの行をソート（並べ替え）します。",
+    "usage": "sort [OPTION]... [FILE]...",
+    "options": [
+      {
+        "flag": "-n",
+        "description": "数値としてソートします"
+      },
+      {
+        "flag": "-r",
+        "description": "逆順にソートします"
+      },
+      {
+        "flag": "-k",
+        "description": "ソートするキー（列）を指定します"
+      },
+      {
+        "flag": "-u",
+        "description": "重複行を削除します"
+      },
+      {
+        "flag": "-t",
+        "description": "フィールド区切り文字を指定します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "アルファベット順にソート",
+        "command": "sort file.txt"
+      },
+      {
+        "description": "数値順にソート",
+        "command": "sort -n numbers.txt"
+      },
+      {
+        "description": "3列目でソート",
+        "command": "sort -k3 data.txt"
+      }
+    ],
+    "keywords": [
+      "sort",
+      "order",
+      "arrange",
+      "alphabetical",
+      "numerical",
+      "ソート",
+      "並べ替え",
+      "整列",
+      "順序"
+    ]
+  },
+  {
+    "name": "uniq",
+    "description": "重複する行を検出・削除します。通常はsortと組み合わせて使用します。",
+    "usage": "uniq [OPTION]... [INPUT [OUTPUT]]",
+    "options": [
+      {
+        "flag": "-c",
+        "description": "各行の出現回数を表示します"
+      },
+      {
+        "flag": "-d",
+        "description": "重複した行のみ表示します"
+      },
+      {
+        "flag": "-u",
+        "description": "重複していない行のみ表示します"
+      },
+      {
+        "flag": "-i",
+        "description": "大文字小文字を区別しません"
+      }
+    ],
+    "examples": [
+      {
+        "description": "重複行を削除",
+        "command": "sort file.txt | uniq"
+      },
+      {
+        "description": "各行の出現回数を表示",
+        "command": "sort file.txt | uniq -c"
+      },
+      {
+        "description": "重複行のみ表示",
+        "command": "sort file.txt | uniq -d"
+      }
+    ],
+    "keywords": [
+      "unique",
+      "duplicate",
+      "remove",
+      "count",
+      "重複",
+      "削除",
+      "ユニーク",
+      "一意"
+    ]
+  },
+  {
+    "name": "wc",
+    "description": "ファイルの行数、単語数、バイト数をカウントします。",
+    "usage": "wc [OPTION]... [FILE]...",
+    "options": [
+      {
+        "flag": "-l",
+        "description": "行数を表示します"
+      },
+      {
+        "flag": "-w",
+        "description": "単語数を表示します"
+      },
+      {
+        "flag": "-c",
+        "description": "バイト数を表示します"
+      },
+      {
+        "flag": "-m",
+        "description": "文字数を表示します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "行数、単語数、バイト数を表示",
+        "command": "wc file.txt"
+      },
+      {
+        "description": "行数のみを表示",
+        "command": "wc -l file.txt"
+      },
+      {
+        "description": "複数ファイルの合計",
+        "command": "wc -l *.txt"
+      }
+    ],
+    "keywords": [
+      "word",
+      "count",
+      "line",
+      "byte",
+      "character",
+      "カウント",
+      "行数",
+      "単語数",
+      "文字数"
+    ]
+  },
+  {
+    "name": "cut",
+    "description": "各行から指定した部分を切り出して表示します。",
+    "usage": "cut [OPTION]... [FILE]...",
+    "options": [
+      {
+        "flag": "-d",
+        "description": "フィールド区切り文字を指定します"
+      },
+      {
+        "flag": "-f",
+        "description": "抽出するフィールド番号を指定します"
+      },
+      {
+        "flag": "-c",
+        "description": "抽出する文字位置を指定します"
+      },
+      {
+        "flag": "-b",
+        "description": "抽出するバイト位置を指定します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "CSVの2列目を抽出",
+        "command": "cut -d',' -f2 data.csv"
+      },
+      {
+        "description": "先頭10文字を抽出",
+        "command": "cut -c1-10 file.txt"
+      },
+      {
+        "description": "複数フィールドを抽出",
+        "command": "cut -d':' -f1,3 /etc/passwd"
+      }
+    ],
+    "keywords": [
+      "cut",
+      "extract",
+      "column",
+      "field",
+      "character",
+      "切り出し",
+      "抽出",
+      "列",
+      "フィールド"
+    ]
+  },
+  {
+    "name": "tr",
+    "description": "文字を変換または削除します。大文字小文字の変換などに使用します。",
+    "usage": "tr [OPTION]... SET1 [SET2]",
+    "options": [
+      {
+        "flag": "-d",
+        "description": "SET1の文字を削除します"
+      },
+      {
+        "flag": "-s",
+        "description": "連続する同じ文字を1つにまとめます"
+      },
+      {
+        "flag": "-c",
+        "description": "SET1の補集合を使用します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "小文字を大文字に変換",
+        "command": "echo 'hello' | tr 'a-z' 'A-Z'"
+      },
+      {
+        "description": "特定の文字を削除",
+        "command": "echo 'hello123' | tr -d '0-9'"
+      },
+      {
+        "description": "連続するスペースを1つに",
+        "command": "echo 'hello   world' | tr -s ' '"
+      }
+    ],
+    "keywords": [
+      "translate",
+      "convert",
+      "delete",
+      "character",
+      "変換",
+      "文字変換",
+      "削除",
+      "大文字",
+      "小文字"
+    ]
+  },
+  {
+    "name": "ps",
+    "description": "実行中のプロセスのスナップショットを表示します。システム上で動作しているプログラムを確認できます。",
+    "usage": "ps [OPTION]...",
+    "options": [
+      {
+        "flag": "-e",
+        "description": "すべてのプロセスを表示します"
+      },
+      {
+        "flag": "-f",
+        "description": "完全なフォーマットで表示します"
+      },
+      {
+        "flag": "-u",
+        "description": "ユーザー指向のフォーマットで表示します"
+      },
+      {
+        "flag": "aux",
+        "description": "すべてのユーザーのプロセスを詳細表示します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "すべてのプロセスを表示",
+        "command": "ps aux"
+      },
+      {
+        "description": "特定プロセスを検索",
+        "command": "ps aux | grep nginx"
+      },
+      {
+        "description": "プロセスツリーを表示",
+        "command": "ps -ef --forest"
+      }
+    ],
+    "keywords": [
+      "process",
+      "status",
+      "running",
+      "list",
+      "プロセス",
+      "実行中",
+      "一覧",
+      "状態"
+    ]
+  },
+  {
+    "name": "top",
+    "description": "リアルタイムでシステムのプロセス情報を表示します。CPU、メモリ使用率などを監視できます。",
+    "usage": "top [OPTION]...",
+    "options": [
+      {
+        "flag": "-d",
+        "description": "更新間隔を秒で指定します"
+      },
+      {
+        "flag": "-p",
+        "description": "特定のプロセスIDのみ表示します"
+      },
+      {
+        "flag": "-u",
+        "description": "特定ユーザーのプロセスのみ表示します"
+      },
+      {
+        "flag": "-n",
+        "description": "更新回数を指定して終了します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "リアルタイムでプロセスを監視",
+        "command": "top"
+      },
+      {
+        "description": "5秒間隔で更新",
+        "command": "top -d 5"
+      },
+      {
+        "description": "特定ユーザーのプロセスを表示",
+        "command": "top -u username"
+      }
+    ],
+    "keywords": [
+      "monitor",
+      "process",
+      "cpu",
+      "memory",
+      "realtime",
+      "監視",
+      "プロセス",
+      "CPU",
+      "メモリ",
+      "リアルタイム"
+    ]
+  },
+  {
+    "name": "kill",
+    "description": "プロセスにシグナルを送信します。主にプロセスを終了させるために使用します。",
+    "usage": "kill [OPTION]... PID...",
+    "options": [
+      {
+        "flag": "-9",
+        "description": "強制終了シグナル(SIGKILL)を送信します"
+      },
+      {
+        "flag": "-15",
+        "description": "終了シグナル(SIGTERM)を送信します（デフォルト）"
+      },
+      {
+        "flag": "-l",
+        "description": "シグナル名の一覧を表示します"
+      },
+      {
+        "flag": "-s",
+        "description": "送信するシグナルを指定します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "プロセスを終了",
+        "command": "kill 1234"
+      },
+      {
+        "description": "プロセスを強制終了",
+        "command": "kill -9 1234"
+      },
+      {
+        "description": "シグナル一覧を表示",
+        "command": "kill -l"
+      }
+    ],
+    "keywords": [
+      "kill",
+      "process",
+      "terminate",
+      "signal",
+      "stop",
+      "終了",
+      "プロセス",
+      "強制終了",
+      "停止"
+    ]
+  },
+  {
+    "name": "pkill",
+    "description": "名前やその他の属性でプロセスにシグナルを送信します。プロセス名で終了できます。",
+    "usage": "pkill [OPTION]... PATTERN",
+    "options": [
+      {
+        "flag": "-9",
+        "description": "強制終了シグナルを送信します"
+      },
+      {
+        "flag": "-u",
+        "description": "特定ユーザーのプロセスを対象にします"
+      },
+      {
+        "flag": "-f",
+        "description": "コマンドライン全体でマッチングします"
+      },
+      {
+        "flag": "-x",
+        "description": "完全一致でマッチングします"
+      }
+    ],
+    "examples": [
+      {
+        "description": "名前でプロセスを終了",
+        "command": "pkill nginx"
+      },
+      {
+        "description": "特定ユーザーのプロセスを終了",
+        "command": "pkill -u username"
+      },
+      {
+        "description": "プロセスを強制終了",
+        "command": "pkill -9 firefox"
+      }
+    ],
+    "keywords": [
+      "kill",
+      "process",
+      "name",
+      "pattern",
+      "terminate",
+      "終了",
+      "プロセス名",
+      "強制終了"
+    ]
+  },
+  {
+    "name": "free",
+    "description": "システムの物理メモリとスワップメモリの使用状況を表示します。",
+    "usage": "free [OPTION]...",
+    "options": [
+      {
+        "flag": "-h",
+        "description": "人間が読みやすい形式で表示します"
+      },
+      {
+        "flag": "-m",
+        "description": "メガバイト単位で表示します"
+      },
+      {
+        "flag": "-g",
+        "description": "ギガバイト単位で表示します"
+      },
+      {
+        "flag": "-s",
+        "description": "指定秒間隔で繰り返し表示します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "メモリ使用状況を表示",
+        "command": "free -h"
+      },
+      {
+        "description": "5秒間隔で監視",
+        "command": "free -h -s 5"
+      },
+      {
+        "description": "メガバイト単位で表示",
+        "command": "free -m"
+      }
+    ],
+    "keywords": [
+      "memory",
+      "ram",
+      "swap",
+      "usage",
+      "free",
+      "メモリ",
+      "空き",
+      "使用量",
+      "スワップ"
+    ]
+  },
+  {
+    "name": "df",
+    "description": "ファイルシステムのディスク使用量を表示します。各パーティションの空き容量を確認できます。",
+    "usage": "df [OPTION]... [FILE]...",
+    "options": [
+      {
+        "flag": "-h",
+        "description": "人間が読みやすい形式で表示します"
+      },
+      {
+        "flag": "-T",
+        "description": "ファイルシステムのタイプを表示します"
+      },
+      {
+        "flag": "-i",
+        "description": "iノード情報を表示します"
+      },
+      {
+        "flag": "-a",
+        "description": "すべてのファイルシステムを表示します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "ディスク使用量を表示",
+        "command": "df -h"
+      },
+      {
+        "description": "ファイルシステムタイプも表示",
+        "command": "df -hT"
+      },
+      {
+        "description": "特定パスのディスク情報",
+        "command": "df -h /home"
+      }
+    ],
+    "keywords": [
+      "disk",
+      "space",
+      "filesystem",
+      "usage",
+      "free",
+      "ディスク",
+      "容量",
+      "空き",
+      "使用量"
+    ]
+  },
+  {
+    "name": "du",
+    "description": "ファイルやディレクトリのディスク使用量を見積もります。",
+    "usage": "du [OPTION]... [FILE]...",
+    "options": [
+      {
+        "flag": "-h",
+        "description": "人間が読みやすい形式で表示します"
+      },
+      {
+        "flag": "-s",
+        "description": "合計のみ表示します"
+      },
+      {
+        "flag": "-d",
+        "description": "表示する階層の深さを指定します"
+      },
+      {
+        "flag": "-a",
+        "description": "ファイルも含めて表示します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "ディレクトリのサイズを表示",
+        "command": "du -sh /home/user"
+      },
+      {
+        "description": "サブディレクトリのサイズも表示",
+        "command": "du -h --max-depth=1"
+      },
+      {
+        "description": "サイズ順にソート",
+        "command": "du -h | sort -hr"
+      }
+    ],
+    "keywords": [
+      "disk",
+      "usage",
+      "size",
+      "directory",
+      "file",
+      "ディスク",
+      "サイズ",
+      "容量",
+      "使用量"
+    ]
+  },
+  {
+    "name": "uname",
+    "description": "システム情報を表示します。カーネルバージョンやアーキテクチャを確認できます。",
+    "usage": "uname [OPTION]...",
+    "options": [
+      {
+        "flag": "-a",
+        "description": "すべてのシステム情報を表示します"
+      },
+      {
+        "flag": "-r",
+        "description": "カーネルリリースを表示します"
+      },
+      {
+        "flag": "-m",
+        "description": "マシンのハードウェア名を表示します"
+      },
+      {
+        "flag": "-s",
+        "description": "カーネル名を表示します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "すべてのシステム情報を表示",
+        "command": "uname -a"
+      },
+      {
+        "description": "カーネルバージョンを表示",
+        "command": "uname -r"
+      },
+      {
+        "description": "アーキテクチャを表示",
+        "command": "uname -m"
+      }
+    ],
+    "keywords": [
+      "system",
+      "kernel",
+      "version",
+      "architecture",
+      "info",
+      "システム",
+      "カーネル",
+      "バージョン",
+      "情報"
+    ]
+  },
+  {
+    "name": "uptime",
+    "description": "システムの稼働時間と負荷平均を表示します。",
+    "usage": "uptime [OPTION]...",
+    "options": [
+      {
+        "flag": "-p",
+        "description": "稼働時間を読みやすい形式で表示します"
+      },
+      {
+        "flag": "-s",
+        "description": "システム起動時刻を表示します"
+      },
+      {
+        "flag": "--help",
+        "description": "ヘルプを表示します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "稼働時間と負荷を表示",
+        "command": "uptime"
+      },
+      {
+        "description": "読みやすい形式で表示",
+        "command": "uptime -p"
+      },
+      {
+        "description": "起動時刻を表示",
+        "command": "uptime -s"
+      }
+    ],
+    "keywords": [
+      "uptime",
+      "load",
+      "average",
+      "running",
+      "稼働時間",
+      "負荷",
+      "起動",
+      "システム"
+    ]
+  },
+  {
+    "name": "who",
+    "description": "現在ログインしているユーザーを表示します。",
+    "usage": "who [OPTION]...",
+    "options": [
+      {
+        "flag": "-a",
+        "description": "すべての情報を表示します"
+      },
+      {
+        "flag": "-b",
+        "description": "最後のシステムブート時刻を表示します"
+      },
+      {
+        "flag": "-H",
+        "description": "ヘッダー行を表示します"
+      },
+      {
+        "flag": "-q",
+        "description": "ユーザー名とログイン数のみ表示します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "ログイン中のユーザーを表示",
+        "command": "who"
+      },
+      {
+        "description": "ヘッダー付きで表示",
+        "command": "who -H"
+      },
+      {
+        "description": "ログインユーザー数を表示",
+        "command": "who -q"
+      }
+    ],
+    "keywords": [
+      "who",
+      "user",
+      "login",
+      "logged",
+      "ユーザー",
+      "ログイン",
+      "接続中"
+    ]
+  },
+  {
+    "name": "hostname",
+    "description": "システムのホスト名を表示または設定します。",
+    "usage": "hostname [OPTION]... [NAME]",
+    "options": [
+      {
+        "flag": "-I",
+        "description": "すべてのIPアドレスを表示します"
+      },
+      {
+        "flag": "-f",
+        "description": "FQDN（完全修飾ドメイン名）を表示します"
+      },
+      {
+        "flag": "-i",
+        "description": "IPアドレスを表示します"
+      },
+      {
+        "flag": "-s",
+        "description": "短いホスト名を表示します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "ホスト名を表示",
+        "command": "hostname"
+      },
+      {
+        "description": "IPアドレスを表示",
+        "command": "hostname -I"
+      },
+      {
+        "description": "FQDNを表示",
+        "command": "hostname -f"
+      }
+    ],
+    "keywords": [
+      "hostname",
+      "computer",
+      "name",
+      "network",
+      "ホスト名",
+      "コンピュータ名",
+      "ネットワーク"
+    ]
+  },
+  {
+    "name": "ping",
+    "description": "ネットワークホストへの到達性をテストします。接続確認やレイテンシ測定に使用します。",
+    "usage": "ping [OPTION]... DESTINATION",
+    "options": [
+      {
+        "flag": "-c",
+        "description": "送信するパケット数を指定します"
+      },
+      {
+        "flag": "-i",
+        "description": "送信間隔を秒で指定します"
+      },
+      {
+        "flag": "-t",
+        "description": "TTL値を設定します"
+      },
+      {
+        "flag": "-W",
+        "description": "応答のタイムアウトを秒で指定します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "ホストへの接続を確認",
+        "command": "ping google.com"
+      },
+      {
+        "description": "5回だけpingを送信",
+        "command": "ping -c 5 192.168.1.1"
+      },
+      {
+        "description": "2秒間隔でping",
+        "command": "ping -i 2 example.com"
+      }
+    ],
+    "keywords": [
+      "ping",
+      "network",
+      "connection",
+      "test",
+      "latency",
+      "ネットワーク",
+      "接続",
+      "確認",
+      "疎通"
+    ]
+  },
+  {
+    "name": "curl",
+    "description": "URLからデータを転送します。APIのテストやファイルのダウンロードに使用します。",
+    "usage": "curl [OPTION]... URL",
+    "options": [
+      {
+        "flag": "-o",
+        "description": "出力をファイルに保存します"
+      },
+      {
+        "flag": "-O",
+        "description": "URLのファイル名で保存します"
+      },
+      {
+        "flag": "-X",
+        "description": "HTTPメソッドを指定します"
+      },
+      {
+        "flag": "-H",
+        "description": "ヘッダーを追加します"
+      },
+      {
+        "flag": "-d",
+        "description": "POSTデータを指定します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "URLの内容を取得",
+        "command": "curl https://example.com"
+      },
+      {
+        "description": "ファイルをダウンロード",
+        "command": "curl -O https://example.com/file.zip"
+      },
+      {
+        "description": "POSTリクエストを送信",
+        "command": "curl -X POST -d 'data=value' https://api.example.com"
+      }
+    ],
+    "keywords": [
+      "curl",
+      "http",
+      "download",
+      "api",
+      "request",
+      "transfer",
+      "ダウンロード",
+      "API",
+      "リクエスト",
+      "転送"
+    ]
+  },
+  {
+    "name": "wget",
+    "description": "Webからファイルをダウンロードします。再帰的なダウンロードやレジューム機能があります。",
+    "usage": "wget [OPTION]... URL...",
+    "options": [
+      {
+        "flag": "-O",
+        "description": "出力ファイル名を指定します"
+      },
+      {
+        "flag": "-c",
+        "description": "中断したダウンロードを再開します"
+      },
+      {
+        "flag": "-r",
+        "description": "再帰的にダウンロードします"
+      },
+      {
+        "flag": "-q",
+        "description": "出力を抑制します（静かモード）"
+      }
+    ],
+    "examples": [
+      {
+        "description": "ファイルをダウンロード",
+        "command": "wget https://example.com/file.zip"
+      },
+      {
+        "description": "ダウンロードを再開",
+        "command": "wget -c https://example.com/largefile.iso"
+      },
+      {
+        "description": "別名で保存",
+        "command": "wget -O myfile.zip https://example.com/file.zip"
+      }
+    ],
+    "keywords": [
+      "wget",
+      "download",
+      "web",
+      "file",
+      "retrieve",
+      "ダウンロード",
+      "取得",
+      "ファイル"
+    ]
+  },
+  {
+    "name": "ssh",
+    "description": "リモートホストに安全に接続します。暗号化された通信でリモート操作ができます。",
+    "usage": "ssh [OPTION]... [user@]hostname [command]",
+    "options": [
+      {
+        "flag": "-p",
+        "description": "接続するポートを指定します"
+      },
+      {
+        "flag": "-i",
+        "description": "秘密鍵ファイルを指定します"
+      },
+      {
+        "flag": "-L",
+        "description": "ローカルポートフォワーディングを設定します"
+      },
+      {
+        "flag": "-v",
+        "description": "詳細モード（デバッグ用）"
+      }
+    ],
+    "examples": [
+      {
+        "description": "リモートホストに接続",
+        "command": "ssh user@hostname"
+      },
+      {
+        "description": "特定ポートで接続",
+        "command": "ssh -p 2222 user@hostname"
+      },
+      {
+        "description": "リモートコマンドを実行",
+        "command": "ssh user@hostname 'ls -la'"
+      }
+    ],
+    "keywords": [
+      "ssh",
+      "remote",
+      "connect",
+      "secure",
+      "shell",
+      "リモート",
+      "接続",
+      "セキュア",
+      "シェル"
+    ]
+  },
+  {
+    "name": "scp",
+    "description": "SSHを使用してリモートホストとファイルをコピーします。",
+    "usage": "scp [OPTION]... SOURCE... DESTINATION",
+    "options": [
+      {
+        "flag": "-r",
+        "description": "ディレクトリを再帰的にコピーします"
+      },
+      {
+        "flag": "-P",
+        "description": "接続ポートを指定します"
+      },
+      {
+        "flag": "-i",
+        "description": "秘密鍵ファイルを指定します"
+      },
+      {
+        "flag": "-v",
+        "description": "詳細モードで実行します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "リモートにファイルをコピー",
+        "command": "scp file.txt user@hostname:/path/"
+      },
+      {
+        "description": "リモートからファイルを取得",
+        "command": "scp user@hostname:/path/file.txt ."
+      },
+      {
+        "description": "ディレクトリを再帰的にコピー",
+        "command": "scp -r dir/ user@hostname:/path/"
+      }
+    ],
+    "keywords": [
+      "scp",
+      "copy",
+      "remote",
+      "secure",
+      "transfer",
+      "リモートコピー",
+      "転送",
+      "セキュア"
+    ]
+  },
+  {
+    "name": "rsync",
+    "description": "ファイルやディレクトリを効率的に同期します。差分転送でバックアップに最適です。",
+    "usage": "rsync [OPTION]... SOURCE... DEST",
+    "options": [
+      {
+        "flag": "-a",
+        "description": "アーカイブモード（属性を保持）"
+      },
+      {
+        "flag": "-v",
+        "description": "詳細表示"
+      },
+      {
+        "flag": "-z",
+        "description": "転送中にデータを圧縮します"
+      },
+      {
+        "flag": "--delete",
+        "description": "送信元にないファイルを削除します"
+      },
+      {
+        "flag": "-n",
+        "description": "ドライラン（実行せずに確認）"
+      }
+    ],
+    "examples": [
+      {
+        "description": "ディレクトリを同期",
+        "command": "rsync -av src/ dest/"
+      },
+      {
+        "description": "リモートに同期",
+        "command": "rsync -avz dir/ user@host:/path/"
+      },
+      {
+        "description": "削除も含めて同期",
+        "command": "rsync -av --delete src/ dest/"
+      }
+    ],
+    "keywords": [
+      "rsync",
+      "sync",
+      "backup",
+      "copy",
+      "mirror",
+      "同期",
+      "バックアップ",
+      "ミラー",
+      "差分"
+    ]
+  },
+  {
+    "name": "netstat",
+    "description": "ネットワーク接続、ルーティングテーブル、インターフェース統計を表示します。",
+    "usage": "netstat [OPTION]...",
+    "options": [
+      {
+        "flag": "-t",
+        "description": "TCP接続を表示します"
+      },
+      {
+        "flag": "-u",
+        "description": "UDP接続を表示します"
+      },
+      {
+        "flag": "-l",
+        "description": "リッスン中のソケットを表示します"
+      },
+      {
+        "flag": "-n",
+        "description": "数値でアドレスを表示します"
+      },
+      {
+        "flag": "-p",
+        "description": "プロセスIDを表示します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "すべての接続を表示",
+        "command": "netstat -an"
+      },
+      {
+        "description": "リッスン中のポートを表示",
+        "command": "netstat -tlnp"
+      },
+      {
+        "description": "特定ポートを確認",
+        "command": "netstat -an | grep :80"
+      }
+    ],
+    "keywords": [
+      "network",
+      "connection",
+      "port",
+      "socket",
+      "listen",
+      "ネットワーク",
+      "接続",
+      "ポート",
+      "ソケット"
+    ]
+  },
+  {
+    "name": "ss",
+    "description": "ソケット統計を表示します。netstatの高速な代替コマンドです。",
+    "usage": "ss [OPTION]...",
+    "options": [
+      {
+        "flag": "-t",
+        "description": "TCP接続を表示します"
+      },
+      {
+        "flag": "-u",
+        "description": "UDP接続を表示します"
+      },
+      {
+        "flag": "-l",
+        "description": "リッスン中のソケットを表示します"
+      },
+      {
+        "flag": "-n",
+        "description": "数値でアドレスを表示します"
+      },
+      {
+        "flag": "-p",
+        "description": "プロセス情報を表示します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "リッスン中のポートを表示",
+        "command": "ss -tlnp"
+      },
+      {
+        "description": "確立された接続を表示",
+        "command": "ss -t state established"
+      },
+      {
+        "description": "特定ポートの接続を表示",
+        "command": "ss -t '( dport = :80 )'"
+      }
+    ],
+    "keywords": [
+      "socket",
+      "statistics",
+      "network",
+      "connection",
+      "port",
+      "ソケット",
+      "統計",
+      "ネットワーク",
+      "接続"
+    ]
+  },
+  {
+    "name": "ip",
+    "description": "ネットワークインターフェースとルーティングを管理します。ifconfigの後継コマンドです。",
+    "usage": "ip [OPTION]... OBJECT COMMAND",
+    "options": [
+      {
+        "flag": "addr",
+        "description": "IPアドレスを表示・管理します"
+      },
+      {
+        "flag": "link",
+        "description": "ネットワークデバイスを表示・管理します"
+      },
+      {
+        "flag": "route",
+        "description": "ルーティングテーブルを表示・管理します"
+      },
+      {
+        "flag": "-c",
+        "description": "カラー出力を有効にします"
+      }
+    ],
+    "examples": [
+      {
+        "description": "IPアドレスを表示",
+        "command": "ip addr show"
+      },
+      {
+        "description": "ルーティングテーブルを表示",
+        "command": "ip route show"
+      },
+      {
+        "description": "インターフェース情報を表示",
+        "command": "ip link show"
+      }
+    ],
+    "keywords": [
+      "ip",
+      "network",
+      "interface",
+      "address",
+      "route",
+      "IPアドレス",
+      "ネットワーク",
+      "インターフェース",
+      "ルーティング"
+    ]
+  },
+  {
+    "name": "chmod",
+    "description": "ファイルやディレクトリのアクセス権限を変更します。",
+    "usage": "chmod [OPTION]... MODE FILE...",
+    "options": [
+      {
+        "flag": "-R",
+        "description": "ディレクトリを再帰的に変更します"
+      },
+      {
+        "flag": "-v",
+        "description": "変更内容を表示します"
+      },
+      {
+        "flag": "-c",
+        "description": "変更があった場合のみ表示します"
+      },
+      {
+        "flag": "--reference",
+        "description": "参照ファイルと同じ権限に設定します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "実行権限を付与",
+        "command": "chmod +x script.sh"
+      },
+      {
+        "description": "数値で権限を設定",
+        "command": "chmod 755 script.sh"
+      },
+      {
+        "description": "ディレクトリを再帰的に変更",
+        "command": "chmod -R 644 /var/www/html/"
+      }
+    ],
+    "keywords": [
+      "chmod",
+      "permission",
+      "access",
+      "mode",
+      "rights",
+      "権限",
+      "パーミッション",
+      "アクセス権",
+      "変更"
+    ]
+  },
+  {
+    "name": "chown",
+    "description": "ファイルやディレクトリの所有者を変更します。",
+    "usage": "chown [OPTION]... OWNER[:GROUP] FILE...",
+    "options": [
+      {
+        "flag": "-R",
+        "description": "ディレクトリを再帰的に変更します"
+      },
+      {
+        "flag": "-v",
+        "description": "変更内容を表示します"
+      },
+      {
+        "flag": "-c",
+        "description": "変更があった場合のみ表示します"
+      },
+      {
+        "flag": "--reference",
+        "description": "参照ファイルと同じ所有者に設定します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "所有者を変更",
+        "command": "chown user file.txt"
+      },
+      {
+        "description": "所有者とグループを変更",
+        "command": "chown user:group file.txt"
+      },
+      {
+        "description": "ディレクトリを再帰的に変更",
+        "command": "chown -R www-data:www-data /var/www/"
+      }
+    ],
+    "keywords": [
+      "chown",
+      "owner",
+      "ownership",
+      "user",
+      "group",
+      "所有者",
+      "オーナー",
+      "変更",
+      "ユーザー"
+    ]
+  },
+  {
+    "name": "chgrp",
+    "description": "ファイルやディレクトリのグループを変更します。",
+    "usage": "chgrp [OPTION]... GROUP FILE...",
+    "options": [
+      {
+        "flag": "-R",
+        "description": "ディレクトリを再帰的に変更します"
+      },
+      {
+        "flag": "-v",
+        "description": "変更内容を表示します"
+      },
+      {
+        "flag": "-c",
+        "description": "変更があった場合のみ表示します"
+      },
+      {
+        "flag": "--reference",
+        "description": "参照ファイルと同じグループに設定します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "グループを変更",
+        "command": "chgrp developers project/"
+      },
+      {
+        "description": "ディレクトリを再帰的に変更",
+        "command": "chgrp -R www-data /var/www/"
+      },
+      {
+        "description": "参照ファイルのグループを適用",
+        "command": "chgrp --reference=ref.txt file.txt"
+      }
+    ],
+    "keywords": [
+      "chgrp",
+      "group",
+      "change",
+      "ownership",
+      "グループ",
+      "変更",
+      "所有"
+    ]
+  },
+  {
+    "name": "sudo",
+    "description": "他のユーザー（通常はroot）としてコマンドを実行します。管理者権限が必要な操作に使用します。",
+    "usage": "sudo [OPTION]... COMMAND",
+    "options": [
+      {
+        "flag": "-u",
+        "description": "指定したユーザーとして実行します"
+      },
+      {
+        "flag": "-i",
+        "description": "ログインシェルを起動します"
+      },
+      {
+        "flag": "-s",
+        "description": "シェルを起動します"
+      },
+      {
+        "flag": "-l",
+        "description": "許可されたコマンドを一覧表示します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "root権限でコマンド実行",
+        "command": "sudo apt update"
+      },
+      {
+        "description": "rootシェルを起動",
+        "command": "sudo -i"
+      },
+      {
+        "description": "別ユーザーとして実行",
+        "command": "sudo -u www-data command"
+      }
+    ],
+    "keywords": [
+      "sudo",
+      "superuser",
+      "root",
+      "admin",
+      "privilege",
+      "管理者",
+      "ルート",
+      "権限",
+      "スーパーユーザー"
+    ]
+  },
+  {
+    "name": "su",
+    "description": "別のユーザーに切り替えます。ユーザーIDを変更してコマンドを実行できます。",
+    "usage": "su [OPTION]... [USER]",
+    "options": [
+      {
+        "flag": "-",
+        "description": "ログインシェルとして起動します"
+      },
+      {
+        "flag": "-c",
+        "description": "指定したコマンドを実行します"
+      },
+      {
+        "flag": "-s",
+        "description": "使用するシェルを指定します"
+      },
+      {
+        "flag": "-l",
+        "description": "ログインシェルとして起動します（-と同じ）"
+      }
+    ],
+    "examples": [
+      {
+        "description": "rootユーザーに切り替え",
+        "command": "su -"
+      },
+      {
+        "description": "別ユーザーに切り替え",
+        "command": "su - username"
+      },
+      {
+        "description": "コマンドを実行して戻る",
+        "command": "su -c 'command' username"
+      }
+    ],
+    "keywords": [
+      "su",
+      "switch",
+      "user",
+      "login",
+      "root",
+      "ユーザー切り替え",
+      "ログイン",
+      "変更"
+    ]
+  },
+  {
+    "name": "tar",
+    "description": "ファイルをアーカイブします。複数ファイルを1つにまとめたり、圧縮・展開ができます。",
+    "usage": "tar [OPTION]... [FILE]...",
+    "options": [
+      {
+        "flag": "-c",
+        "description": "新しいアーカイブを作成します"
+      },
+      {
+        "flag": "-x",
+        "description": "アーカイブを展開します"
+      },
+      {
+        "flag": "-v",
+        "description": "処理中のファイルを表示します"
+      },
+      {
+        "flag": "-f",
+        "description": "アーカイブファイル名を指定します"
+      },
+      {
+        "flag": "-z",
+        "description": "gzip圧縮を使用します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "tar.gzアーカイブを作成",
+        "command": "tar -czvf archive.tar.gz directory/"
+      },
+      {
+        "description": "tar.gzアーカイブを展開",
+        "command": "tar -xzvf archive.tar.gz"
+      },
+      {
+        "description": "アーカイブの内容を一覧表示",
+        "command": "tar -tzvf archive.tar.gz"
+      }
+    ],
+    "keywords": [
+      "tar",
+      "archive",
+      "compress",
+      "extract",
+      "backup",
+      "アーカイブ",
+      "圧縮",
+      "展開",
+      "バックアップ"
+    ]
+  },
+  {
+    "name": "gzip",
+    "description": "ファイルをgzip形式で圧縮します。高い圧縮率で広く使われています。",
+    "usage": "gzip [OPTION]... [FILE]...",
+    "options": [
+      {
+        "flag": "-d",
+        "description": "圧縮ファイルを展開します"
+      },
+      {
+        "flag": "-k",
+        "description": "元ファイルを保持します"
+      },
+      {
+        "flag": "-v",
+        "description": "圧縮率を表示します"
+      },
+      {
+        "flag": "-9",
+        "description": "最高圧縮率で圧縮します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "ファイルを圧縮",
+        "command": "gzip file.txt"
+      },
+      {
+        "description": "元ファイルを保持して圧縮",
+        "command": "gzip -k file.txt"
+      },
+      {
+        "description": "最高圧縮率で圧縮",
+        "command": "gzip -9 largefile.txt"
+      }
+    ],
+    "keywords": [
+      "gzip",
+      "compress",
+      "zip",
+      "archive",
+      "圧縮",
+      "gz",
+      "アーカイブ"
+    ]
+  },
+  {
+    "name": "gunzip",
+    "description": "gzip形式の圧縮ファイルを展開します。",
+    "usage": "gunzip [OPTION]... [FILE]...",
+    "options": [
+      {
+        "flag": "-k",
+        "description": "圧縮ファイルを保持します"
+      },
+      {
+        "flag": "-v",
+        "description": "展開情報を表示します"
+      },
+      {
+        "flag": "-c",
+        "description": "標準出力に展開します"
+      },
+      {
+        "flag": "-f",
+        "description": "強制的に展開します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "ファイルを展開",
+        "command": "gunzip file.txt.gz"
+      },
+      {
+        "description": "圧縮ファイルを保持して展開",
+        "command": "gunzip -k file.txt.gz"
+      },
+      {
+        "description": "標準出力に展開",
+        "command": "gunzip -c file.txt.gz > file.txt"
+      }
+    ],
+    "keywords": [
+      "gunzip",
+      "decompress",
+      "extract",
+      "unzip",
+      "展開",
+      "解凍",
+      "gz"
+    ]
+  },
+  {
+    "name": "zip",
+    "description": "ファイルをzip形式で圧縮します。Windowsとの互換性が高い形式です。",
+    "usage": "zip [OPTION]... ARCHIVE FILE...",
+    "options": [
+      {
+        "flag": "-r",
+        "description": "ディレクトリを再帰的に圧縮します"
+      },
+      {
+        "flag": "-e",
+        "description": "パスワードで暗号化します"
+      },
+      {
+        "flag": "-9",
+        "description": "最高圧縮率で圧縮します"
+      },
+      {
+        "flag": "-q",
+        "description": "静かモード（出力を抑制）"
+      }
+    ],
+    "examples": [
+      {
+        "description": "ファイルを圧縮",
+        "command": "zip archive.zip file1.txt file2.txt"
+      },
+      {
+        "description": "ディレクトリを圧縮",
+        "command": "zip -r archive.zip directory/"
+      },
+      {
+        "description": "パスワード付きで圧縮",
+        "command": "zip -e secure.zip sensitive.txt"
+      }
+    ],
+    "keywords": [
+      "zip",
+      "compress",
+      "archive",
+      "package",
+      "圧縮",
+      "アーカイブ",
+      "パッケージ"
+    ]
+  },
+  {
+    "name": "unzip",
+    "description": "zip形式の圧縮ファイルを展開します。",
+    "usage": "unzip [OPTION]... FILE.zip",
+    "options": [
+      {
+        "flag": "-d",
+        "description": "展開先ディレクトリを指定します"
+      },
+      {
+        "flag": "-l",
+        "description": "アーカイブの内容を一覧表示します"
+      },
+      {
+        "flag": "-o",
+        "description": "確認なしで上書きします"
+      },
+      {
+        "flag": "-q",
+        "description": "静かモード（出力を抑制）"
+      }
+    ],
+    "examples": [
+      {
+        "description": "zipファイルを展開",
+        "command": "unzip archive.zip"
+      },
+      {
+        "description": "特定ディレクトリに展開",
+        "command": "unzip archive.zip -d /path/to/dir/"
+      },
+      {
+        "description": "内容を一覧表示",
+        "command": "unzip -l archive.zip"
+      }
+    ],
+    "keywords": [
+      "unzip",
+      "extract",
+      "decompress",
+      "archive",
+      "展開",
+      "解凍",
+      "アーカイブ"
+    ]
+  },
+  {
+    "name": "echo",
+    "description": "テキストや変数の値を表示します。スクリプトでの出力に使用します。",
+    "usage": "echo [OPTION]... [STRING]...",
+    "options": [
+      {
+        "flag": "-n",
+        "description": "末尾の改行を出力しません"
+      },
+      {
+        "flag": "-e",
+        "description": "エスケープシーケンスを解釈します"
+      },
+      {
+        "flag": "-E",
+        "description": "エスケープシーケンスを解釈しません"
+      }
+    ],
+    "examples": [
+      {
+        "description": "テキストを表示",
+        "command": "echo 'Hello, World!'"
+      },
+      {
+        "description": "変数の値を表示",
+        "command": "echo $HOME"
+      },
+      {
+        "description": "改行なしで表示",
+        "command": "echo -n 'No newline'"
+      }
+    ],
+    "keywords": [
+      "echo",
+      "print",
+      "display",
+      "output",
+      "text",
+      "表示",
+      "出力",
+      "テキスト"
+    ]
+  },
+  {
+    "name": "date",
+    "description": "システムの日付と時刻を表示または設定します。",
+    "usage": "date [OPTION]... [+FORMAT]",
+    "options": [
+      {
+        "flag": "+%Y-%m-%d",
+        "description": "年-月-日形式で表示します"
+      },
+      {
+        "flag": "+%H:%M:%S",
+        "description": "時:分:秒形式で表示します"
+      },
+      {
+        "flag": "-d",
+        "description": "指定した日時を表示します"
+      },
+      {
+        "flag": "-u",
+        "description": "UTC時刻を表示します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "現在の日時を表示",
+        "command": "date"
+      },
+      {
+        "description": "ISO形式で表示",
+        "command": "date '+%Y-%m-%d %H:%M:%S'"
+      },
+      {
+        "description": "1週間後の日付を表示",
+        "command": "date -d '+1 week'"
+      }
+    ],
+    "keywords": [
+      "date",
+      "time",
+      "calendar",
+      "timestamp",
+      "日付",
+      "時刻",
+      "日時"
+    ]
+  },
+  {
+    "name": "history",
+    "description": "コマンド履歴を表示します。過去に実行したコマンドを確認・再実行できます。",
+    "usage": "history [OPTION]... [N]",
+    "options": [
+      {
+        "flag": "-c",
+        "description": "履歴をクリアします"
+      },
+      {
+        "flag": "-d",
+        "description": "指定した番号の履歴を削除します"
+      },
+      {
+        "flag": "-w",
+        "description": "履歴をファイルに書き込みます"
+      }
+    ],
+    "examples": [
+      {
+        "description": "履歴を表示",
+        "command": "history"
+      },
+      {
+        "description": "最近の10件を表示",
+        "command": "history 10"
+      },
+      {
+        "description": "履歴から検索",
+        "command": "history | grep ssh"
+      }
+    ],
+    "keywords": [
+      "history",
+      "command",
+      "past",
+      "previous",
+      "履歴",
+      "コマンド履歴",
+      "過去"
+    ]
+  },
+  {
+    "name": "alias",
+    "description": "コマンドの別名（エイリアス）を定義します。長いコマンドを短縮できます。",
+    "usage": "alias [name[=value]]",
+    "options": [
+      {
+        "flag": "-p",
+        "description": "すべてのエイリアスを表示します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "エイリアスを定義",
+        "command": "alias ll='ls -la'"
+      },
+      {
+        "description": "すべてのエイリアスを表示",
+        "command": "alias"
+      },
+      {
+        "description": "エイリアスを削除",
+        "command": "unalias ll"
+      }
+    ],
+    "keywords": [
+      "alias",
+      "shortcut",
+      "command",
+      "abbreviation",
+      "エイリアス",
+      "別名",
+      "ショートカット"
+    ]
+  },
+  {
+    "name": "man",
+    "description": "コマンドのマニュアルページを表示します。詳細なヘルプ情報を確認できます。",
+    "usage": "man [OPTION]... [SECTION] PAGE...",
+    "options": [
+      {
+        "flag": "-k",
+        "description": "キーワードでマニュアルを検索します"
+      },
+      {
+        "flag": "-f",
+        "description": "コマンドの簡単な説明を表示します"
+      },
+      {
+        "flag": "-a",
+        "description": "すべてのマッチするページを表示します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "コマンドのマニュアルを表示",
+        "command": "man ls"
+      },
+      {
+        "description": "キーワードでマニュアルを検索",
+        "command": "man -k copy"
+      },
+      {
+        "description": "設定ファイルのマニュアルを表示",
+        "command": "man 5 passwd"
+      }
+    ],
+    "keywords": [
+      "man",
+      "manual",
+      "help",
+      "documentation",
+      "マニュアル",
+      "ヘルプ",
+      "ドキュメント"
+    ]
+  },
+  {
+    "name": "which",
+    "description": "コマンドの実行ファイルのパスを表示します。",
+    "usage": "which [OPTION]... COMMAND...",
+    "options": [
+      {
+        "flag": "-a",
+        "description": "PATHにあるすべてのマッチを表示します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "コマンドのパスを表示",
+        "command": "which python"
+      },
+      {
+        "description": "すべてのパスを表示",
+        "command": "which -a python"
+      },
+      {
+        "description": "複数コマンドのパスを表示",
+        "command": "which ls cat grep"
+      }
+    ],
+    "keywords": [
+      "which",
+      "path",
+      "location",
+      "executable",
+      "パス",
+      "場所",
+      "実行ファイル"
+    ]
+  },
+  {
+    "name": "diff",
+    "description": "2つのファイルの違いを比較して表示します。",
+    "usage": "diff [OPTION]... FILE1 FILE2",
+    "options": [
+      {
+        "flag": "-u",
+        "description": "統一形式で出力します"
+      },
+      {
+        "flag": "-r",
+        "description": "ディレクトリを再帰的に比較します"
+      },
+      {
+        "flag": "-q",
+        "description": "ファイルが異なるかどうかのみ報告します"
+      },
+      {
+        "flag": "-i",
+        "description": "大文字小文字を無視します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "2つのファイルを比較",
+        "command": "diff file1.txt file2.txt"
+      },
+      {
+        "description": "統一形式で比較",
+        "command": "diff -u original.txt modified.txt"
+      },
+      {
+        "description": "ディレクトリを比較",
+        "command": "diff -r dir1/ dir2/"
+      }
+    ],
+    "keywords": [
+      "diff",
+      "compare",
+      "difference",
+      "file",
+      "比較",
+      "差分",
+      "違い"
+    ]
+  },
+  {
+    "name": "xargs",
+    "description": "標準入力からコマンドラインを構築して実行します。パイプと組み合わせて使用します。",
+    "usage": "xargs [OPTION]... [COMMAND]",
+    "options": [
+      {
+        "flag": "-I",
+        "description": "置換文字列を指定します"
+      },
+      {
+        "flag": "-n",
+        "description": "1回のコマンドで使用する引数の数を指定します"
+      },
+      {
+        "flag": "-P",
+        "description": "並列実行数を指定します"
+      },
+      {
+        "flag": "-0",
+        "description": "NUL文字を区切りとして使用します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "ファイルを削除",
+        "command": "find . -name '*.tmp' | xargs rm"
+      },
+      {
+        "description": "各ファイルに対してコマンド実行",
+        "command": "ls *.txt | xargs -I {} cp {} {}.bak"
+      },
+      {
+        "description": "並列で実行",
+        "command": "cat urls.txt | xargs -P 4 wget"
+      }
+    ],
+    "keywords": [
+      "xargs",
+      "pipe",
+      "execute",
+      "command",
+      "build",
+      "パイプ",
+      "実行",
+      "コマンド構築"
+    ]
+  },
+  {
+    "name": "tee",
+    "description": "標準入力を標準出力とファイルの両方に出力します。",
+    "usage": "tee [OPTION]... [FILE]...",
+    "options": [
+      {
+        "flag": "-a",
+        "description": "ファイルに追記します"
+      },
+      {
+        "flag": "-i",
+        "description": "割り込みシグナルを無視します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "出力をファイルにも保存",
+        "command": "ls -la | tee output.txt"
+      },
+      {
+        "description": "ファイルに追記",
+        "command": "echo 'new line' | tee -a log.txt"
+      },
+      {
+        "description": "複数ファイルに出力",
+        "command": "command | tee file1.txt file2.txt"
+      }
+    ],
+    "keywords": [
+      "tee",
+      "output",
+      "file",
+      "redirect",
+      "pipe",
+      "出力",
+      "ファイル",
+      "リダイレクト"
+    ]
+  },
+  {
+    "name": "less",
+    "description": "ファイルを1画面ずつ表示します。大きなファイルの閲覧に便利です。",
+    "usage": "less [OPTION]... [FILE]...",
+    "options": [
+      {
+        "flag": "-N",
+        "description": "行番号を表示します"
+      },
+      {
+        "flag": "-S",
+        "description": "長い行を折り返しません"
+      },
+      {
+        "flag": "-i",
+        "description": "検索時に大文字小文字を無視します"
+      },
+      {
+        "flag": "+F",
+        "description": "tail -fのようにファイルを追跡します"
+      }
+    ],
+    "examples": [
+      {
+        "description": "ファイルを表示",
+        "command": "less file.txt"
+      },
+      {
+        "description": "行番号付きで表示",
+        "command": "less -N file.txt"
+      },
+      {
+        "description": "パイプから表示",
+        "command": "cat largefile.txt | less"
+      }
+    ],
+    "keywords": [
+      "less",
+      "view",
+      "pager",
+      "scroll",
+      "read",
+      "表示",
+      "閲覧",
+      "ページャー"
     ]
   }
 ]
