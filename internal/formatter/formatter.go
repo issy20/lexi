@@ -1,13 +1,13 @@
 package formatter
 
 import (
-	"fmt"
 	"strings"
 
 	"github.com/issy20/lexi/internal/models"
+	"github.com/pterm/pterm"
 )
 
-// ANSI escape codes for terminal styling
+// Legacy ANSI escape codes (kept for backward compatibility with tests)
 const (
 	Reset     = "\033[0m"
 	Bold      = "\033[1m"
@@ -19,41 +19,127 @@ const (
 	BoldGreen = "\033[1;32m"
 )
 
-// FormatCommand formats a Command struct for terminal output with styling.
+// FormatCommand formats a Command struct for terminal output with pterm styling.
 // It applies bold headers, proper indentation, and highlights for examples.
 func FormatCommand(cmd models.Command) string {
 	var sb strings.Builder
 
 	// Command name (bold cyan)
-	sb.WriteString(fmt.Sprintf("%s%s%s\n", BoldCyan, cmd.Name, Reset))
-	sb.WriteString(strings.Repeat("─", len(cmd.Name)+4) + "\n\n")
+	sb.WriteString(PrimaryStyle.Sprint(cmd.Name) + "\n")
+	sb.WriteString(SecondaryStyle.Sprint(strings.Repeat("─", len(cmd.Name)+4)) + "\n\n")
 
 	// Description
-	sb.WriteString(fmt.Sprintf("%s%sDescription:%s\n", Bold, Cyan, Reset))
-	sb.WriteString(fmt.Sprintf("  %s\n\n", cmd.Description))
+	sb.WriteString(HeaderStyle.Sprint("Description:") + "\n")
+	sb.WriteString("  " + cmd.Description + "\n\n")
 
 	// Usage
-	sb.WriteString(fmt.Sprintf("%s%sUsage:%s\n", Bold, Cyan, Reset))
-	sb.WriteString(fmt.Sprintf("  %s%s%s\n\n", Green, cmd.Usage, Reset))
+	sb.WriteString(HeaderStyle.Sprint("Usage:") + "\n")
+	sb.WriteString("  " + SuccessStyle.Sprint(cmd.Usage) + "\n\n")
 
 	// Options (if any)
 	if len(cmd.Options) > 0 {
-		sb.WriteString(fmt.Sprintf("%s%sOptions:%s\n", Bold, Cyan, Reset))
+		sb.WriteString(HeaderStyle.Sprint("Options:") + "\n")
 		for _, opt := range cmd.Options {
-			sb.WriteString(fmt.Sprintf("  %s%s%s\n", Yellow, opt.Flag, Reset))
-			sb.WriteString(fmt.Sprintf("      %s\n", opt.Description))
+			sb.WriteString("  " + InfoStyle.Sprint(opt.Flag) + "\n")
+			sb.WriteString("      " + opt.Description + "\n")
 		}
 		sb.WriteString("\n")
 	}
 
 	// Examples (if any)
 	if len(cmd.Examples) > 0 {
-		sb.WriteString(fmt.Sprintf("%s%sExamples:%s\n", Bold, Cyan, Reset))
+		sb.WriteString(HeaderStyle.Sprint("Examples:") + "\n")
 		for _, ex := range cmd.Examples {
-			sb.WriteString(fmt.Sprintf("  %s%s%s\n", Dim, ex.Description, Reset))
-			sb.WriteString(fmt.Sprintf("    %s$ %s%s\n\n", BoldGreen, ex.Command, Reset))
+			sb.WriteString("  " + DimStyle.Sprint(ex.Description) + "\n")
+			sb.WriteString("    " + SuccessStyle.Sprint("$ "+ex.Command) + "\n\n")
 		}
 	}
 
 	return sb.String()
+}
+
+// FormatCommandPterm formats a Command struct using pterm components directly.
+// This function prints directly to stdout with rich formatting.
+func FormatCommandPterm(cmd models.Command) {
+	// Command name header
+	pterm.DefaultHeader.
+		WithBackgroundStyle(pterm.NewStyle(pterm.BgCyan)).
+		WithTextStyle(pterm.NewStyle(pterm.FgBlack, pterm.Bold)).
+		Println(cmd.Name)
+
+	pterm.Println()
+
+	// Description section
+	pterm.Println(HeaderStyle.Sprint("📖 Description"))
+	pterm.Println("  " + cmd.Description)
+	pterm.Println()
+
+	// Usage section
+	pterm.Println(HeaderStyle.Sprint("💻 Usage"))
+	pterm.Println("  " + SuccessStyle.Sprint(cmd.Usage))
+	pterm.Println()
+
+	// Options section (if any)
+	if len(cmd.Options) > 0 {
+		pterm.Println(HeaderStyle.Sprint("⚙️  Options"))
+		for _, opt := range cmd.Options {
+			pterm.Printf("  %s\n", InfoStyle.Sprint(opt.Flag))
+			pterm.Printf("      %s\n", opt.Description)
+		}
+		pterm.Println()
+	}
+
+	// Examples section (if any)
+	if len(cmd.Examples) > 0 {
+		pterm.Println(HeaderStyle.Sprint("📝 Examples"))
+		for _, ex := range cmd.Examples {
+			pterm.Printf("  %s\n", DimStyle.Sprint(ex.Description))
+			pterm.Printf("    %s\n\n", SuccessStyle.Sprint("$ "+ex.Command))
+		}
+	}
+}
+
+// FormatSearchResults formats search results as a pterm table.
+func FormatSearchResults(results []SearchResult) {
+	if len(results) == 0 {
+		PrintError("No commands found")
+		return
+	}
+
+	pterm.Println()
+	pterm.Printf("%s Found %d command(s)\n\n", SuccessStyle.Sprint("✓"), len(results))
+
+	// Build table data
+	tableData := pterm.TableData{
+		{"Command", "Description"},
+	}
+
+	for _, r := range results {
+		// Truncate description if too long (use rune count for proper Unicode handling)
+		desc := r.Command.Description
+		runes := []rune(desc)
+		if len(runes) > 50 {
+			desc = string(runes[:47]) + "..."
+		}
+		tableData = append(tableData, []string{
+			PrimaryStyle.Sprint(r.Command.Name),
+			desc,
+		})
+	}
+
+	pterm.DefaultTable.
+		WithHasHeader().
+		WithBoxed().
+		WithData(tableData).
+		Render()
+
+	pterm.Println()
+	pterm.Println(DimStyle.Sprint("Tip: Use 'lexi explain <command>' for detailed information"))
+}
+
+// SearchResult represents a search result for formatting purposes.
+// This mirrors the search.SearchResult to avoid circular imports.
+type SearchResult struct {
+	Command models.Command
+	Score   int
 }

@@ -2,8 +2,8 @@ package cmd
 
 import (
 	"fmt"
-	"os"
 
+	"github.com/issy20/lexi/internal/formatter"
 	"github.com/issy20/lexi/internal/models"
 	"github.com/issy20/lexi/internal/search"
 	"github.com/spf13/cobra"
@@ -33,16 +33,22 @@ Example:
 
 		// Handle no results
 		if len(results) == 0 {
-			fmt.Fprintf(os.Stderr, "No commands found matching: %v\n", args)
-			fmt.Fprintf(os.Stderr, "Try different keywords or use 'lexi explain <command>' for specific commands.\n")
+			formatter.PrintError(fmt.Sprintf("No commands found matching: %v", args))
+			formatter.PrintInfo("Try different keywords or use 'lexi explain <command>' for specific commands.")
 			return nil
 		}
 
-		// Display results in "Name: Description" format
-		fmt.Printf("Found %d command(s):\n\n", len(results))
-		for _, result := range results {
-			fmt.Printf("  %s: %s\n", result.Command.Name, result.Command.Description)
+		// Convert search results to formatter results
+		formatterResults := make([]formatter.SearchResult, len(results))
+		for i, r := range results {
+			formatterResults[i] = formatter.SearchResult{
+				Command: r.Command,
+				Score:   r.Score,
+			}
 		}
+
+		// Display results as a styled table
+		formatter.FormatSearchResults(formatterResults)
 
 		return nil
 	},
