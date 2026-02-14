@@ -9,14 +9,19 @@ lexi/
 ├── cmd/                # Cobraのコマンド定義 (エントリーポイント)
 │   ├── root.go         # ルートコマンド (lexi)
 │   ├── explain.go      # explainサブコマンド
-│   └── search.go       # searchサブコマンド
+│   ├── search.go       # searchサブコマンド
+│   └── config.go       # 設定管理サブコマンド (New!)
 ├── internal/           # 外部に公開しないアプリケーションロジック
-│   ├── models/         # データ構造定義 (Command, Option, Example)
+│   ├── models/         # データ構造定義 (Command, Option, Example, Config)
 │   ├── search/         # 検索ロジック (スコアリング、フィルタリング)
 │   ├── formatter/      # 出力整形、色付けロジック
-│   └── pager/          # ページャー制御ロジック
+│   ├── pager/          # ページャー制御ロジック
+│   └── config/         # 設定の読み書きロジック (New!)
 ├── data/               # データファイル
-│   └── commands.json   # コマンド情報のデータベース
+│   ├── ja/             # 日本語データ
+│   │   └── commands.json
+│   └── en/             # 英語データ
+│       └── commands.json
 ├── pkg/                # (必要に応じて) 再利用可能な汎用パッケージ
 ├── main.go             # アプリケーションのメインエントリーポイント
 ├── go.mod              # 依存関係管理
@@ -27,16 +32,16 @@ lexi/
 
 ### ファイル
 
-* **Goファイル**: `snake_case.go` (例: `root.go`, `command_service.go`)
-* **テストファイル**: `[filename]_test.go` (例: `search_test.go`)
-* **データファイル**: `snake_case.json` (例: `commands.json`)
+* **Goファイル**: `snake_case.go`
+* **テストファイル**: `[filename]_test.go`
+* **データファイル**: `snake_case.json`
 
 ### コード
 
-* **パッケージ名**: 小文字のみ、アンダースコアなし (例: `models`, `formatter`)
-* **型/構造体**: `PascalCase` (例: `Command`, `SearchOption`)
+* **パッケージ名**: 小文字のみ、アンダースコアなし
+* **型/構造体**: `PascalCase`
 * **関数/メソッド**: `PascalCase` (パブリック), `camelCase` (プライベート)
-* **定数**: `UPPER_SNAKE_CASE` または `PascalCase` (Goの慣習による)
+* **定数**: `UPPER_SNAKE_CASE` または `PascalCase`
 * **変数**: `camelCase`
 
 ## インポートパターン
@@ -55,6 +60,7 @@ import (
     "github.com/spf13/cobra"
 
     "github.com/issy20/lexi/internal/models"
+    "github.com/issy20/lexi/internal/config"
 )
 ```
 
@@ -74,13 +80,14 @@ import (
 
 ## コード構成の原則
 
-1. **Testability**: ロジック（検索アルゴリズム等）をI/O（ターミナル出力等）から分離し、ユニットテストを容易にする。
+1. **Testability**: ロジックをI/Oから分離し、ユニットテストを容易にする。
 2. **Consistency**: Cobraが生成するコード構造に従い、コマンドの追加が容易な状態を保つ。
 3. **Small Functions**: 1つの関数は20〜30行程度を目安とし、複雑なロジックは適切に分割する。
 
 ## モジュールの境界
 
 * **Cmd vs Internal**: `cmd/` パッケージはフラグの解析と引数の受け渡しのみを行い、実際のビジネスロジックは `internal/` が担当する。
+* **Config Management**: 設定の読み書きは専用の `internal/config` が担当し、他のパッケージからはモデルを介して利用する。
 * **Models**: `models` パッケージは他の多くのパッケージから参照されるため、依存関係を最小限にする。
 
 ## ドキュメント基準

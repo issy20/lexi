@@ -3,8 +3,10 @@
   "title": "コマンドデータの拡充に関するタスク (Tasks for Command Enrichment)",
   "filePath": ".spec-workflow/specs/command-enrichment/tasks.md",
   "type": "document",
-  "status": "pending",
+  "status": "rejected",
   "createdAt": "2026-02-13T12:09:09.684Z",
   "category": "spec",
-  "categoryName": "command-enrichment"
+  "categoryName": "command-enrichment",
+  "response": "ミス",
+  "respondedAt": "2026-02-13T13:07:29.836Z"
 }
