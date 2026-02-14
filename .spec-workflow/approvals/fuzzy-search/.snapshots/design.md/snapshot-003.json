@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1771077392130_4mhyh55cm",
+  "approvalId": "approval_1771076433531_eb0a4xt9n",
+  "approvalTitle": "Design更新 (fuzzy-search): 提案メッセージ多言語化対応",
+  "version": 3,
+  "timestamp": "2026-02-14T13:56:32.130Z",
+  "trigger": "approved",
+  "status": "pending",
+  "content": "# 設計書 (Design Document) - fuzzy-search (Updated)\n\n## 概要 (Overview)\n多言語環境での曖昧検索と、ローカライズされた「もしかして」提案の設計を定義します。\n\n## アーキテクチャ (Architecture)\n\n```mermaid\ngraph TD\n    Engine[internal/search/engine.go] --> Fuzzy[internal/search/fuzzy.go]\n    Explain[cmd/explain.go] -- If Not Found --> Fuzzy\n    Explain -- Similar found --> I18n[internal/formatter/i18n.go]\n    I18n --> Output[Styled Output]\n```\n\n## 多言語対応の統合\n- `internal/search/fuzzy.go` のアルゴリズム自体は言語に依存しません。\n- `cmd/explain.go` において候補が見つかった際、`internal/formatter/i18n.go` を通じて現在の言語に合わせた提案メッセージを生成します。\n\n## テスト戦略 (Testing Strategy)\n\n1. **Localize Suggestion Test:** `ja` 設定時に「もしかして: `xxx` ?」という日本語の提案が表示されるか確認。\n",
+  "fileStats": {
+    "size": 968,
+    "lines": 23,
+    "lastModified": "2026-02-14T12:59:48.001Z"
+  },
+  "comments": []
+}

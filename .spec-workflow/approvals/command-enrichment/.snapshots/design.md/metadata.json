@@ -1,6 +1,6 @@
 {
   "filePath": ".spec-workflow/specs/command-enrichment/design.md",
-  "currentVersion": 2,
+  "currentVersion": 3,
   "snapshots": [
     {
       "version": 1,
@@ -17,6 +17,14 @@
       "trigger": "approved",
       "approvalId": "approval_1770972455626_a6x7oxqrt",
       "approvalTitle": "コマンドデータの拡充に関する設計 (Design for Command Enrichment)"
+    },
+    {
+      "version": 3,
+      "filename": "snapshot-003.json",
+      "timestamp": "2026-02-14T13:59:11.597Z",
+      "trigger": "approved",
+      "approvalId": "approval_1771076433566_owd5zkx27",
+      "approvalTitle": "Design更新 (command-enrichment): 多言語データ拡充方針"
     }
   ]
 }

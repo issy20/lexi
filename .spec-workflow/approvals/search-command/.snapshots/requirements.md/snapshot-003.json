@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1771076290679_70ev7150o",
+  "approvalId": "approval_1771074015105_2zss0k7zy",
+  "approvalTitle": "Spec更新 (search-command): クロスランゲージ検索対応",
+  "version": 3,
+  "timestamp": "2026-02-14T13:38:10.679Z",
+  "trigger": "approved",
+  "status": "pending",
+  "content": "# 要件定義書 (Requirements Document) - search-command (Updated)\n\n## 導入 (Introduction)\nこの仕様書は、多言語およびクロスランゲージ検索に対応した「逆引き (`search`)」コマンドの要件を定義します。\n\n## 要件 (Requirements)\n\n### 要件 1: 多言語検索のサポート\n**ユーザーストーリー:** ユーザーとして、現在の言語設定（ja/en）に基づいた検索結果を取得したい。\n\n#### 受け入れ条件 (Acceptance Criteria)\n1. 現在の言語設定に応じた `data/<lang>/commands.json` を対象に検索を実行すること。\n\n### 要件 2: クロスランゲージ検索 (Cross-language Search) [New]\n**ユーザーストーリー:** ユーザーとして、日本語設定時でも使い慣れた英語のキーワードでコマンドを探したい。\n\n#### 受け入れ条件 (Acceptance Criteria)\n1. 設定が `ja`（日本語）の場合、検索キーワードが英語であっても日本語の結果がヒットすること。\n2. これを実現するため、日本語データの `Keywords` フィールドに英語キーワードを含めるか、検索時に英語データセットを副次的に参照すること。\n3. 逆のパターン（英語設定時に日本語キーワードで検索）はサポートしなくてよい。\n\n## 非機能要件 (Non-Functional Requirements)\n\n### パフォーマンス\n- クロスランゲージ検索（複数データセットの参照等）を行っても、応答速度への影響を最小限に留めること。\n",
+  "fileStats": {
+    "size": 1563,
+    "lines": 26,
+    "lastModified": "2026-02-14T12:57:06.877Z"
+  },
+  "comments": []
+}

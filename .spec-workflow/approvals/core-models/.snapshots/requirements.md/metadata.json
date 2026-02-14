@@ -1,6 +1,6 @@
 {
   "filePath": ".spec-workflow/specs/core-models/requirements.md",
-  "currentVersion": 2,
+  "currentVersion": 3,
   "snapshots": [
     {
       "version": 1,
@@ -17,6 +17,14 @@
       "trigger": "approved",
       "approvalId": "approval_1770810928854_ik911rrfw",
       "approvalTitle": "コアモデルとデータ読み込みの要件 (Requirements for Core Models and Loading)"
+    },
+    {
+      "version": 3,
+      "filename": "snapshot-003.json",
+      "timestamp": "2026-02-14T13:27:51.209Z",
+      "trigger": "approved",
+      "approvalId": "approval_1771074014974_5ebk3xdol",
+      "approvalTitle": "Spec更新 (core-models): 多言語データロード対応"
     }
   ]
 }

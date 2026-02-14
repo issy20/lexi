@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1771077316316_zw4hmmxm7",
+  "approvalId": "approval_1771076433495_fe49wmnv2",
+  "approvalTitle": "Design更新 (ui-polishing): メッセージ多言語化対応",
+  "version": 3,
+  "timestamp": "2026-02-14T13:55:16.316Z",
+  "trigger": "approved",
+  "status": "pending",
+  "content": "# 設計書 (Design Document) - ui-polishing (Updated)\n\n## 概要 (Overview)\n多言語環境での UI メッセージ管理と、`pterm` を使用した洗練された表示ロジックを定義します。\n\n## アーキテクチャ (Architecture)\n\n```mermaid\ngraph TD\n    Config[internal/config] --> I18n[internal/formatter/i18n.go]\n    I18n --> Theme[internal/formatter/theme.go]\n    Theme --> Styles[internal/formatter/style.go]\n```\n\n## コンポーネントとインターフェース (Components and Interfaces)\n\n### I18n Manager (i18n.go) [New]\n- **目的:** キーと言語コードに基づき、翻訳された文字列を返す。\n- **インターフェース:**\n    - `Translate(key string, lang string) string`\n    - 簡易的な `T(key string, lang string) string` 関数。\n\n### UI Components (style.go)\n- 翻訳関数を利用して、スピナーや件数表示のテキストを取得するように変更。\n\n## テスト戦略 (Testing Strategy)\n\n1. **Translation Test:** 各言語コードに対して正しい訳語が返るか。\n",
+  "fileStats": {
+    "size": 1052,
+    "lines": 29,
+    "lastModified": "2026-02-14T12:58:09.985Z"
+  },
+  "comments": []
+}

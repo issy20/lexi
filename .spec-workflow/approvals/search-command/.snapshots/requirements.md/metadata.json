@@ -1,6 +1,6 @@
 {
   "filePath": ".spec-workflow/specs/search-command/requirements.md",
-  "currentVersion": 2,
+  "currentVersion": 3,
   "snapshots": [
     {
       "version": 1,
@@ -17,6 +17,14 @@
       "trigger": "approved",
       "approvalId": "approval_1770870253493_t5b5u6gv2",
       "approvalTitle": "逆引きコマンド(search)の要件 (Requirements for Search Command)"
+    },
+    {
+      "version": 3,
+      "filename": "snapshot-003.json",
+      "timestamp": "2026-02-14T13:38:10.679Z",
+      "trigger": "approved",
+      "approvalId": "approval_1771074015105_2zss0k7zy",
+      "approvalTitle": "Spec更新 (search-command): クロスランゲージ検索対応"
     }
   ]
 }

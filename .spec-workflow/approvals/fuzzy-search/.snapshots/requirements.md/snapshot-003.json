@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1771076339759_8qqvd2js7",
+  "approvalId": "approval_1771074015184_qf28vhmba",
+  "approvalTitle": "Spec更新 (fuzzy-search): 提案メッセージ多言語化対応",
+  "version": 3,
+  "timestamp": "2026-02-14T13:38:59.759Z",
+  "trigger": "approved",
+  "status": "pending",
+  "content": "# 要件定義書 (Requirements Document) - fuzzy-search (Updated)\n\n## 導入 (Introduction)\nこの仕様書は、多言語環境に対応した曖昧検索（ファジー検索）機能の導入要件を定義します。\n\n## 要件 (Requirements)\n\n### 要件 2: `explain` コマンドでの「もしかして」機能\n1. 提案メッセージ（「もしかして: `xxx` ?」等）が、現在の言語設定（ja/en）に応じてローカライズされていること。\n\n### 要件 3: `search` コマンドの検索精度の向上\n1. 現在の言語設定に基づいたデータセットに対して、曖昧一致スコアリングを適用すること。\n\n## 非機能要件 (Non-Functional Requirements)\n\n### コードアーキテクチャ\n- **多言語対応の統合**: 曖昧検索の結果取得後、メッセージの組み立てに `i18n` パッケージを利用すること。\n",
+  "fileStats": {
+    "size": 896,
+    "lines": 18,
+    "lastModified": "2026-02-14T12:59:27.218Z"
+  },
+  "comments": []
+}

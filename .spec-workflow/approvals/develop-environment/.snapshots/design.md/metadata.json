@@ -1,6 +1,6 @@
 {
   "filePath": ".spec-workflow/specs/develop-environment/design.md",
-  "currentVersion": 2,
+  "currentVersion": 3,
   "snapshots": [
     {
       "version": 1,
@@ -17,6 +17,14 @@
       "trigger": "approved",
       "approvalId": "approval_1770801326878_76b8kra03",
       "approvalTitle": "開発環境構築の設計 (Design for Develop Environment)"
+    },
+    {
+      "version": 3,
+      "filename": "snapshot-003.json",
+      "timestamp": "2026-02-14T13:44:51.464Z",
+      "trigger": "approved",
+      "approvalId": "approval_1771076433318_gk8st4mce",
+      "approvalTitle": "Design更新 (develop-environment): 多言語・設定管理対応"
     }
   ]
 }

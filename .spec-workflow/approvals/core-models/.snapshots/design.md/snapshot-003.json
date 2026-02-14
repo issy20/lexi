@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1771076829246_7oqnlm149",
+  "approvalId": "approval_1771076433345_b38xjll0n",
+  "approvalTitle": "Design更新 (core-models): 多言語データロード対応",
+  "version": 3,
+  "timestamp": "2026-02-14T13:47:09.246Z",
+  "trigger": "approved",
+  "status": "pending",
+  "content": "# 設計書 (Design Document) - core-models (Updated)\n\n## 概要 (Overview)\nこの設計書は、多言語対応したコマンドデータモデルと、言語設定に基づいたデータ読み込みロジックを定義します。\n\n## ステアリング文書との整合性 (Steering Document Alignment)\n\n### 技術標準 (tech.md)\n- `data/ja/` および `data/en/` からのデータ取得。\n- デフォルト言語 `en` のフォールバック。\n\n## アーキテクチャ (Architecture)\n\n```mermaid\ngraph TD\n    Config[internal/config] --> Loader[internal/models/loader.go]\n    Loader -- Path: data/ja|en/commands.json --> JSON[(JSON Files)]\n    Loader --> Models[internal/models/command.go]\n```\n\n## コンポーネントとインターフェース (Components and Interfaces)\n\n### Command Model (command.go)\n- `Command`, `Option`, `Example` 構造体（変更なし）。\n\n### Config Model (config.go) [New]\n- `Config` 構造体: `Language string` フィールドを持つ。\n\n### Command Loader (loader.go)\n- **インターフェース:**\n    - `LoadCommands(lang string) ([]Command, error)`: 指定された言語のデータをロードする。\n    - `GetDefaultDataPath(lang string) string`: `data/<lang>/commands.json` を返す内部関数。\n\n## データモデル (Data Models)\n\n### Config\n```go\ntype Config struct {\n    Language string `json:\"language\"`\n}\n```\n\n## エラーハンドリング (Error Handling)\n\n1. **指定言語のデータ欠落:** `ja` が指定されたがファイルがない場合。\n   - **対処:** `en` のファイルを読み込みます。両方ない場合はエラー。\n\n## テスト戦略 (Testing Strategy)\n\n1. **Fallback Test:** 不正な言語コードが渡された際に英語データが読み込まれるか。\n2. **JSON Model Test:** 日本語のキーワードが正しくパースされるか。\n",
+  "fileStats": {
+    "size": 1861,
+    "lines": 52,
+    "lastModified": "2026-02-14T12:55:22.463Z"
+  },
+  "comments": []
+}

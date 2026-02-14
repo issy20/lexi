@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1771076691464_vkjl073n7",
+  "approvalId": "approval_1771076433318_gk8st4mce",
+  "approvalTitle": "Design更新 (develop-environment): 多言語・設定管理対応",
+  "version": 3,
+  "timestamp": "2026-02-14T13:44:51.464Z",
+  "trigger": "approved",
+  "status": "pending",
+  "content": "# 設計書 (Design Document) - develop-environment (Updated)\n\n## 概要 (Overview)\n\nこの設計書は、多言語対応と設定の永続化を考慮した `lexi` アプリケーションの初期基盤設計を定義します。ディレクトリ構造の整理、Goモジュールの初期化、および将来の機能拡張を見据えた階層型アーキテクチャの準備を対象とします。\n\n## ステアリング文書との整合性 (Steering Document Alignment)\n\n### 技術標準 (tech.md)\n- `data/ja/` および `data/en/` による言語別データ管理。\n- ユーザー設定の `~/.config/lexi/config.json` への永続化方針。\n- デフォルト言語 `en` の採用。\n\n### プロジェクト構造 (structure.md)\n- `internal/config/` および `internal/models/` 等の新しいディレクトリレイアウトを厳格に適用します。\n\n## コード再利用分析 (Code Reuse Analysis)\n\n### 活用する既存コンポーネント\n- **Cobra**: コマンドディスパッチおよびフラグ管理。\n- **Pterm**: ユーザーフレンドリーなUIの構築。\n\n## アーキテクチャ (Architecture)\n\n設定管理とデータアクセスを独立させた階層型設計を採用します。\n\n```mermaid\ngraph TD\n    Main[main.go] --> RootCmd[cmd/root.go]\n    RootCmd --> ConfigCmd[cmd/config.go]\n    RootCmd --> ConfigLogic[internal/config/config.go]\n    ConfigLogic --> UserJSON[~/.config/lexi/config.json]\n    RootCmd --> Models[internal/models/loader.go]\n    Models --> LangJSON[data/ja|en/commands.json]\n```\n\n## コンポーネントとインターフェース (Components and Interfaces)\n\n### Config Entry (cmd/config.go)\n- **目的:** ユーザーが言語設定などを変更・保存するためのインターフェース。\n- **インターフェース:** `lexi config --lang [ja|en]`\n\n### Config Manager (internal/config/config.go)\n- **目的:** 設定ファイルの読み書きおよびデフォルト値の管理。\n\n## データモデル (Data Models)\n\n### Config Data\n```json\n{\n  \"language\": \"en\"\n}\n```\n\n### Command Data (Language Specific)\n`data/en/commands.json` および `data/ja/commands.json` の雛形。\n\n## エラーハンドリング (Error Handling)\n\n1. **設定ファイルアクセスエラー:** ホームディレクトリへの書き込み権限がない場合。\n   - **対処:** 警告を表示し、その実行中のみデフォルト値を適用します。\n\n## テスト戦略 (Testing Strategy)\n\n1. **Directory Verification:** 必要なディレクトリがすべて存在するかチェック。\n2. **Multi-lang Load Test:** `ja` と `en` 両方のディレクトリからファイルが読み込めるか検証。\n",
+  "fileStats": {
+    "size": 2701,
+    "lines": 67,
+    "lastModified": "2026-02-14T12:54:35.770Z"
+  },
+  "comments": []
+}

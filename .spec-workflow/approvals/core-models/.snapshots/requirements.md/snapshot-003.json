@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1771075671209_j3aq940n6",
+  "approvalId": "approval_1771074014974_5ebk3xdol",
+  "approvalTitle": "Spec更新 (core-models): 多言語データロード対応",
+  "version": 3,
+  "timestamp": "2026-02-14T13:27:51.209Z",
+  "trigger": "approved",
+  "status": "pending",
+  "content": "# 要件定義書 (Requirements Document) - core-models (Updated)\n\n## 導入 (Introduction)\nこの仕様書は、`lexi` アプリケーションの中心的なデータモデルと、多言語ディレクトリ構造からのデータ読み込みロジックを定義します。言語設定に基づいて適切なデータソースを選択し、一貫したデータ提供を可能にします。\n\n## プロダクトビジョンとの整合性 (Alignment with Product Vision)\n多言語対応データを安全かつ効率的に読み込むことで、どの言語設定でも高い「正確性」と「スピード」を提供します。\n\n## 要件 (Requirements)\n\n### 要件 1: コマンドデータモデルの定義 (Command Data Model Definition)\n**ユーザーストーリー:** 開発者として、Linuxコマンドの情報を表現する標準化されたデータ構造が必要です。\n\n#### 受け入れ条件 (Acceptance Criteria)\n1. 既存の `Command`, `Option`, `Example` 構造体が維持されていること。\n2. 構造体が日本語および英語のデータを透過的に扱えること。\n\n### 要件 2: 多言語対応 JSON データ読み込み機能 (Multilingual JSON Data Loading)\n**ユーザーストーリー:** 開発者として、設定された言語に応じたディレクトリからコマンドデータを取得する機能が必要です。\n\n#### 受け入れ条件 (Acceptance Criteria)\n1. 指定された言語コード（例：`ja`, `en`）に基づき、適切なパス（`data/<lang>/commands.json`）からファイルを読み込むこと。\n2. デフォルトの言語（英語）へのフォールバック機能を備えていること。\n3. 言語ごとにデータのロード結果をキャッシュし、頻繁なディスク I/O を避ける設計を検討すること。\n\n### 要件 3: 設定データモデルの定義 (Configuration Model Definition) [New]\n**ユーザーストーリー:** 開発者として、ユーザーの言語設定などを保持する構造体が必要です。\n\n#### 受け入れ条件 (Acceptance Criteria)\n1. `language` フィールド（string型）を持つ `Config` 構造体が定義されていること。\n2. デフォルト値として `\"en\"` を持つこと。\n\n## 非機能要件 (Non-Functional Requirements)\n\n### コードアーキテクチャとモジュール性\n- **ディレクトリ非依存**: 読み込みロジックは設定ファイル（`config` パッケージ）から言語情報を取得し、適切なファイルを特定すること。\n\n### パフォーマンス\n- 言語切り替え時に瞬時に新しいデータセットがロードされること。\n",
+  "fileStats": {
+    "size": 2680,
+    "lines": 40,
+    "lastModified": "2026-02-14T12:55:07.812Z"
+  },
+  "comments": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1771076256013_onejgnerv",
+  "approvalId": "approval_1771074015055_j5ojmzky2",
+  "approvalTitle": "Spec更新 (explain-command): 多言語出力対応",
+  "version": 3,
+  "timestamp": "2026-02-14T13:37:36.013Z",
+  "trigger": "approved",
+  "status": "pending",
+  "content": "# 要件定義書 (Requirements Document) - explain-command (Updated)\n\n## 導入 (Introduction)\nこの仕様書は、`lexi` CLIアプリケーションの主要機能である「順引き (`explain`)」コマンドの多言語対応版の要件を定義します。\n\n## 要件 (Requirements)\n\n### 要件 1: 言語設定に応じた詳細情報の表示\n**ユーザーストーリー:** ユーザーとして、現在の言語設定（日本語または英語）に基づいて、最適化された解説を確認したい。\n\n#### 受け入れ条件 (Acceptance Criteria)\n1. 保存された言語設定、または実行時のフラグに基づき、適切な `data/<lang>/commands.json` から情報を取得して表示すること。\n2. セクションヘッダー（Usage, Examples 等）も、選択された言語に応じた表記になること（検討事項：ヘッダーは英語固定か言語追従か。本仕様では言語追従とする）。\n\n### 要件 2: ローカライズされたエラーハンドリング\n**ユーザーストーリー:** ユーザーとして、自分の選択した言語でエラーメッセージを確認したい。\n\n#### 受け入れ条件 (Acceptance Criteria)\n1. コマンド未検出時のメッセージ（「コマンド `xxx` は見つかりませんでした」等）が、選択された言語で表示されること。\n\n## 非機能要件 (Non-Functional Requirements)\n\n### コードアーキテクチャとモジュール性\n- **メッセージの集約**: システムメッセージ（エラー等）を定数または設定ファイルとして管理し、言語切り替えを容易にする。\n",
+  "fileStats": {
+    "size": 1659,
+    "lines": 25,
+    "lastModified": "2026-02-14T12:56:20.726Z"
+  },
+  "comments": []
+}

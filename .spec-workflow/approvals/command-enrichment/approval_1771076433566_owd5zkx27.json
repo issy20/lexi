@@ -1,0 +1,12 @@
+{
+  "id": "approval_1771076433566_owd5zkx27",
+  "title": "Design更新 (command-enrichment): 多言語データ拡充方針",
+  "filePath": ".spec-workflow/specs/command-enrichment/design.md",
+  "type": "document",
+  "status": "approved",
+  "createdAt": "2026-02-14T13:40:33.566Z",
+  "category": "spec",
+  "categoryName": "command-enrichment",
+  "response": "ダッシュボードから承認",
+  "respondedAt": "2026-02-14T13:59:11.598Z"
+}

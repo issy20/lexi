@@ -1,6 +1,6 @@
 {
   "filePath": ".spec-workflow/specs/develop-environment/requirements.md",
-  "currentVersion": 3,
+  "currentVersion": 4,
   "snapshots": [
     {
       "version": 1,
@@ -25,6 +25,14 @@
       "trigger": "approved",
       "approvalId": "approval_1770801086813_76cl6h7cx",
       "approvalTitle": "開発環境構築の要件 (Requirements for Develop Environment)"
+    },
+    {
+      "version": 4,
+      "filename": "snapshot-004.json",
+      "timestamp": "2026-02-14T13:22:30.596Z",
+      "trigger": "approved",
+      "approvalId": "approval_1771074014933_y3ntrj8ra",
+      "approvalTitle": "Spec更新 (develop-environment): 多言語・設定管理対応"
     }
   ]
 }

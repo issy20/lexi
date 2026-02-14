@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1771076179331_ov5778si1",
+  "approvalId": "approval_1771074015014_ojvuw8giy",
+  "approvalTitle": "新規Spec (config-management): 設定の永続化",
+  "version": 2,
+  "timestamp": "2026-02-14T13:36:19.331Z",
+  "trigger": "approved",
+  "status": "pending",
+  "content": "# 要件定義書 (Requirements Document) - config-management\n\n## 導入 (Introduction)\nこの仕様書は、`lexi` アプリケーションのユーザー設定（言語設定など）を永続化し、管理するための要件を定義します。設定はユーザーのホームディレクトリに保存され、アプリケーションの各実行間で維持されます。\n\n## プロダクトビジョンとの整合性 (Alignment with Product Vision)\n設定の永続化により、ユーザーは起動のたびにオプションを指定する必要がなくなり、「ユーザビリティ」と「実用性」が向上します。\n\n## 要件 (Requirements)\n\n### 要件 1: 設定ファイルの保存と読み込み (Persistence of Settings)\n**ユーザーストーリー:** ユーザーとして、一度変更した言語設定が次回以降も適用されることで、手間を省きたい。\n\n#### 受け入れ条件 (Acceptance Criteria)\n1. ユーザーのホームディレクトリ配下（例：`~/.config/lexi/config.json`）に設定を保存すること。\n2. アプリケーション起動時に、設定ファイルが存在すれば自動的に読み込むこと。\n3. ファイルが存在しない場合は、デフォルト値（`language: \"en\"`）を適用すること。\n4. 設定ディレクトリが存在しない場合は、必要に応じて作成すること。\n\n### 要件 2: 設定の変更インターフェース (Interface for Changing Settings)\n**ユーザーストーリー:** ユーザーとして、簡単に言語設定を切り替えたい。\n\n#### 受け入れ条件 (Acceptance Criteria)\n1. `lexi config --lang <lang>` というコマンドで、言語設定を変更し、即座にファイルに保存すること。\n2. 有効な言語コード（`ja`, `en`）のみを受け入れ、不適切な値にはエラーを返すこと。\n3. 現在の設定を確認できるサブコマンド（例：`lexi config show`）を提供すること。\n\n### 要件 3: 実行時の一時的な上書き (Runtime Override)\n**ユーザーストーリー:** ユーザーとして、保存された設定はそのままで、特定の実行時のみ別の言語で結果を見たい。\n\n#### 受け入れ条件 (Acceptance Criteria)\n1. グローバルフラグ（例：`--lang`）が指定された場合、保存された設定よりもそのフラグの値を優先すること。\n\n## 非機能要件 (Non-Functional Requirements)\n\n### 信頼性\n- 設定ファイルが破損している場合に、アプリケーションがクラッシュせず、デフォルト値を適用した上で警告を表示すること。\n\n### セキュリティ\n- 設定ファイルへのアクセス権限を適切に設定し、他のユーザーからの読み取りを制限する（可能な限り）。\n",
+  "fileStats": {
+    "size": 2835,
+    "lines": 41,
+    "lastModified": "2026-02-14T12:55:46.736Z"
+  },
+  "comments": []
+}

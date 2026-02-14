@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1771077551597_2ckwlghxb",
+  "approvalId": "approval_1771076433566_owd5zkx27",
+  "approvalTitle": "Design更新 (command-enrichment): 多言語データ拡充方針",
+  "version": 3,
+  "timestamp": "2026-02-14T13:59:11.597Z",
+  "trigger": "approved",
+  "status": "pending",
+  "content": "# 設計書 (Design Document) - command-enrichment (Updated)\n\n## 概要 (Overview)\n多言語環境に対応したデータセットの設計指針を定義します。\n\n## アーキテクチャ (Architecture)\n\n```mermaid\ngraph TD\n    RawData[ソース] --> Refiner[データ整形]\n    Refiner --> JA[data/ja/commands.json]\n    Refiner --> EN[data/en/commands.json]\n    JA -- Include English Keywords --> JA\n```\n\n## データ整合性の設計\n- 各言語のファイルは、同一のコマンドリストを持つことを目指します。\n- `name` フィールドをキーとして、両者の同期状態をチェックするテストを導入可能です。\n\n## テスト戦略 (Testing Strategy)\n\n1. **Dual Language Load Test:** 両方の言語ファイルが正常にパースできるか。\n2. **Keyword Test:** `ja` データに期待される英語キーワードが含まれているか。\n",
+  "fileStats": {
+    "size": 902,
+    "lines": 24,
+    "lastModified": "2026-02-14T12:58:53.827Z"
+  },
+  "comments": []
+}

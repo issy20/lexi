@@ -1,6 +1,6 @@
 {
   "filePath": ".spec-workflow/specs/ui-polishing/design.md",
-  "currentVersion": 2,
+  "currentVersion": 3,
   "snapshots": [
     {
       "version": 1,
@@ -17,6 +17,14 @@
       "trigger": "approved",
       "approvalId": "approval_1770903483328_r7xh402um",
       "approvalTitle": "UI/UXのブラッシュアップの設計 (Design for UI Polishing)"
+    },
+    {
+      "version": 3,
+      "filename": "snapshot-003.json",
+      "timestamp": "2026-02-14T13:55:16.316Z",
+      "trigger": "approved",
+      "approvalId": "approval_1771076433495_fe49wmnv2",
+      "approvalTitle": "Design更新 (ui-polishing): メッセージ多言語化対応"
     }
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1771076324362_hoiveib1r",
+  "approvalId": "approval_1771074015144_s83qqgldd",
+  "approvalTitle": "Spec更新 (ui-polishing): メッセージ多言語化対応",
+  "version": 3,
+  "timestamp": "2026-02-14T13:38:44.361Z",
+  "trigger": "approved",
+  "status": "pending",
+  "content": "# 要件定義書 (Requirements Document) - ui-polishing (Updated)\n\n## 導入 (Introduction)\nこの仕様書は、多言語環境に対応した `lexi` CLI の UI/UX 洗練に関する要件を定義します。\n\n## 要件 (Requirements)\n\n### 要件 4: UI メッセージの多言語化 (Localization of UI Messages) [New]\n**ユーザーストーリー:** ユーザーとして、操作ガイドやシステムからの通知を選択した言語で受け取りたい。\n\n#### 受け入れ条件 (Acceptance Criteria)\n1. 以下のメッセージが、言語設定に応じて切り替わること：\n   - ヘルプテキスト、フラグの説明\n   - 検索中（スピナー）のメッセージ\n   - 検索結果の件数表示（例：「x件見つかりました」）\n   - エラーメッセージ、警告\n2. 言語リソースを管理する仕組みを導入し、翻訳の追加を容易にすること。\n\n## 非機能要件 (Non-Functional Requirements)\n\n### コードアーキテクチャとモジュール性\n- **メッセージカタログ**: 言語別のメッセージを `internal/formatter/i18n.go` 等に集約する。\n",
+  "fileStats": {
+    "size": 1141,
+    "lines": 23,
+    "lastModified": "2026-02-14T12:57:55.128Z"
+  },
+  "comments": []
+}

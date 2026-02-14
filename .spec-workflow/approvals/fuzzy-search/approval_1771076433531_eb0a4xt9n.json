@@ -1,0 +1,12 @@
+{
+  "id": "approval_1771076433531_eb0a4xt9n",
+  "title": "Design更新 (fuzzy-search): 提案メッセージ多言語化対応",
+  "filePath": ".spec-workflow/specs/fuzzy-search/design.md",
+  "type": "document",
+  "status": "approved",
+  "createdAt": "2026-02-14T13:40:33.531Z",
+  "category": "spec",
+  "categoryName": "fuzzy-search",
+  "response": "ダッシュボードから承認",
+  "respondedAt": "2026-02-14T13:56:32.132Z"
+}

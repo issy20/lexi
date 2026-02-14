@@ -1,0 +1,22 @@
+{
+  "filePath": ".spec-workflow/specs/config-management/requirements.md",
+  "currentVersion": 2,
+  "snapshots": [
+    {
+      "version": 1,
+      "filename": "snapshot-001.json",
+      "timestamp": "2026-02-14T13:00:15.023Z",
+      "trigger": "initial",
+      "approvalId": "approval_1771074015014_ojvuw8giy",
+      "approvalTitle": "新規Spec (config-management): 設定の永続化"
+    },
+    {
+      "version": 2,
+      "filename": "snapshot-002.json",
+      "timestamp": "2026-02-14T13:36:19.331Z",
+      "trigger": "approved",
+      "approvalId": "approval_1771074015014_ojvuw8giy",
+      "approvalTitle": "新規Spec (config-management): 設定の永続化"
+    }
+  ]
+}

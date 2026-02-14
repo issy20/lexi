@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1771077071986_zqz0ljx47",
+  "approvalId": "approval_1771076433416_e7e4xuesy",
+  "approvalTitle": "Design更新 (explain-command): 多言語出力対応",
+  "version": 3,
+  "timestamp": "2026-02-14T13:51:11.986Z",
+  "trigger": "approved",
+  "status": "pending",
+  "content": "# 設計書 (Design Document) - explain-command (Updated)\n\n## 概要 (Overview)\n多言語対応した `explain` コマンドの設計詳細を定義します。\n\n## アーキテクチャ (Architecture)\n\n```mermaid\ngraph TD\n    CLI[lexi explain] --> Cmd[cmd/explain.go]\n    Cmd --> Config[internal/config]\n    Cmd --> Loader[internal/models/loader.go]\n    Config -- Current Lang --> Loader\n    Loader -- Path based on Lang --> Data[(commands.json)]\n    Cmd --> Formatter[internal/formatter/formatter.go]\n    Cmd -- Lang Specific Headers --> Formatter\n```\n\n## コンポーネントとインターフェース (Components and Interfaces)\n\n### Explain Command (cmd/explain.go)\n- 言語フラグおよび設定ファイルから現在の言語を決定し、`Loader` に渡す。\n\n### Formatter (internal/formatter/formatter.go)\n- `FormatCommand(cmd models.Command, lang string) string`: 指定された言語に応じたヘッダー（Usage vs 使用法等）を使用して整形する。\n\n## エラーハンドリング (Error Handling)\n\n### メッセージのローカライズ\n- エラーメッセージを `internal/formatter` 等で定義された言語マップから取得します。\n\n## テスト戦略 (Testing Strategy)\n\n1. **Multi-language Output Test:** `en` 設定時に \"Usage:\"、`ja` 設定時に \"使用法:\" が表示されるかを確認。\n",
+  "fileStats": {
+    "size": 1358,
+    "lines": 35,
+    "lastModified": "2026-02-14T12:56:35.365Z"
+  },
+  "comments": []
+}

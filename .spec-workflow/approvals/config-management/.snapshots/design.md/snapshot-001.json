@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1771076433393_ibgmsowa0",
+  "approvalId": "approval_1771076433380_z63cmuzvl",
+  "approvalTitle": "Design (config-management): 設定の永続化実装詳細",
+  "version": 1,
+  "timestamp": "2026-02-14T13:40:33.393Z",
+  "trigger": "initial",
+  "status": "pending",
+  "content": "# 設計書 (Design Document) - config-management\n\n## 概要 (Overview)\nこの設計書は、ユーザー設定の永続化を担当する `internal/config` パッケージの実装詳細を定義します。\n\n## ステアリング文書との整合性 (Steering Document Alignment)\n\n### 技術標準 (tech.md)\n- `~/.config/lexi/config.json` への保存。\n- デフォルト言語 `en`。\n\n## アーキテクチャ (Architecture)\n\n```mermaid\ngraph TD\n    App[Main/Commands] --> ConfigPkg[internal/config]\n    ConfigPkg --> FileSystem[~/.config/lexi/config.json]\n    ConfigPkg --> Models[internal/models/config.go]\n```\n\n## コンポーネントとインターフェース (Components and Interfaces)\n\n### Config Manager (internal/config/manager.go)\n- **目的:** 設定のロード、保存、およびアクセス手段の提供。\n- **インターフェース:**\n    - `LoadConfig() (*models.Config, error)`\n    - `SaveConfig(cfg *models.Config) error`\n    - `GetConfigPath() string`: OSごとのパスを計算。\n\n### Config Command (cmd/config.go)\n- **目的:** ユーザー入力を受け取り、`Config Manager` を通じて設定を更新する。\n\n## データモデル (Data Models)\n\n`internal/models/config.go` で定義される `Config` 構造体を使用。\n\n## エラーハンドリング (Error Handling)\n\n1. **Permission Denied:** 設定ディレクトリが作成できない場合。\n   - **対処:** メモリ上でのみ設定を保持し、終了時に保存されない旨を通知。\n\n## テスト戦略 (Testing Strategy)\n\n1. **Path Calculation Test:** 各OSで期待通りのパスが生成されるか。\n2. **Persistence Test:** `SaveConfig` して `LoadConfig` した際に値が一致するか。\n",
+  "fileStats": {
+    "size": 1728,
+    "lines": 46,
+    "lastModified": "2026-02-14T12:55:55.493Z"
+  },
+  "comments": []
+}

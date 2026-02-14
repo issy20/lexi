@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1771077209599_dhr7isc5n",
+  "approvalId": "approval_1771076433458_n8xhteaeo",
+  "approvalTitle": "Design更新 (search-command): クロスランゲージ検索対応",
+  "version": 3,
+  "timestamp": "2026-02-14T13:53:29.599Z",
+  "trigger": "approved",
+  "status": "pending",
+  "content": "# 設計書 (Design Document) - search-command (Updated)\n\n## 概要 (Overview)\n多言語およびクロスランゲージ検索（英語キーワードでの日本語結果取得）に対応した検索エンジンの詳細を定義します。\n\n## アーキテクチャ (Architecture)\n\n```mermaid\ngraph TD\n    CLI[lexi search] --> Engine[internal/search/engine.go]\n    Engine --> Config[internal/config]\n    Config -- Current Lang --> Engine\n    Engine -- Load based on Lang --> Loader[internal/models/loader.go]\n```\n\n## クロスランゲージ検索の設計\n- **実装方針**: 日本語データ (`data/ja/commands.json`) の各コマンドの `Keywords` フィールドに、主要な英語キーワードをあらかじめ含める運用とします（例: `ls` のキーワードに \"list\", \"files\" を含める）。\n- 検索エンジン自体は、与えられたキーワードリストを現在のデータセットの `Keywords` フィールドに対して一律に検索します。これにより、コードの複雑さを抑えつつ要件を満たします。\n\n## 検索ロジックとスコアリング (Scoring Logic)\n（既存のロジックを維持しつつ、キーワードマッチの重要性を再認識）\n\n## テスト戦略 (Testing Strategy)\n\n1. **Cross-lang Test:** 言語設定が `ja` のときに、\"list\" というキーワードで `ls` (日本語版) がヒットするか確認。\n",
+  "fileStats": {
+    "size": 1421,
+    "lines": 26,
+    "lastModified": "2026-02-14T12:57:22.278Z"
+  },
+  "comments": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1771075350596_i1m8t4zqh",
+  "approvalId": "approval_1771074014933_y3ntrj8ra",
+  "approvalTitle": "Spec更新 (develop-environment): 多言語・設定管理対応",
+  "version": 4,
+  "timestamp": "2026-02-14T13:22:30.596Z",
+  "trigger": "approved",
+  "status": "pending",
+  "content": "# 要件定義書 (Requirements Document) - develop-environment (Updated)\n\n## 導入 (Introduction)\nこの仕様書は、`lexi` CLIアプリケーションの初期開発環境の構築に関する要件を定義します。これには、Goモジュールの初期化、プロジェクトディレクトリ構造の確立（多言語対応および設定管理を含む）、および基本的なCobraアプリケーションフレームワークの構成が含まれます。\n\n## プロダクトビジョンとの整合性 (Alignment with Product Vision)\nこの基盤は、多言語サポートと設定の永続化を考慮した構造を採用することで、グローバルな実用性と利便性を高めます。`structure.md` で定義された最新のアーキテクチャに従い、拡張性の高いコードベースを確立します。\n\n## 要件 (Requirements)\n\n### 要件 1: プロジェクト構造と初期化 (Project Structure and Initialization)\n**ユーザーストーリー:** 開発者として、論理的にコードを整理し、多言語データや設定管理をサポートするために、最新のGoプロジェクト構造が必要です。\n\n#### 受け入れ条件 (Acceptance Criteria)\n1. 環境がセットアップされたとき、モジュール名 `github.com/issy20/lexi`（または適切な名前）を持つ `go.mod` ファイルが存在すること。\n2. 以下のディレクトリ構造が存在すること：\n   - `cmd/` (Cobraコマンド用)\n   - `internal/` (プライベートなアプリケーションロジック用)\n   - `internal/models/`\n   - `internal/search/`\n   - `internal/formatter/`\n   - `internal/pager/`\n   - `internal/config/` (設定管理用) [New]\n   - `data/ja/` (日本語データ用) [New]\n   - `data/en/` (英語データ用) [New]\n   - `pkg/` (オプション、共有コード用)\n3. エントリーポイントとして `main.go` ファイルが存在すること。\n\n### 要件 2: Cobraフレームワークのセットアップ (Cobra Framework Setup)\n**ユーザーストーリー:** 開発者として、設定管理サブコマンドなどを含め、CLIコマンドを容易に管理するために、Cobraフレームワークを統合したいです。\n\n#### 受け入れ条件 (Acceptance Criteria)\n1. `go run main.go` を実行したとき、ルートコマンドのヘルプメッセージが表示されること。\n2. `cmd/root.go` および将来的なサブコマンド（`explain`, `search`, `config`）の雛形が準備されていること。\n3. アプリケーションがエラーなくコンパイルできること。\n\n### 要件 3: データファイルの初期化 (Data File Initialization)\n**ユーザーストーリー:** 開発者として、言語ごとにコマンド情報を保存する場所が欲しいです。\n\n#### 受け入れ条件 (Acceptance Criteria)\n1. `data/ja/commands.json` および `data/en/commands.json` ファイルが存在すること。\n2. 各ファイルが、有効なJSON構造を含んでいること。デフォルトでは英語（en）が優先される設定となっていること。\n\n## 非機能要件 (Non-Functional Requirements)\n\n### コードアーキテクチャとモジュール性\n- **標準レイアウト**: `structure.md` の階層化されたレイアウトに従う。\n- **設定の分離**: 設定管理ロジックを `internal/config` に完全に分離する。\n\n### ユーザビリティ\n- **初期状態**: 初回起動時にデフォルト設定（English）が適用される準備ができていること。\n",
+  "fileStats": {
+    "size": 3585,
+    "lines": 52,
+    "lastModified": "2026-02-14T12:54:19.801Z"
+  },
+  "comments": []
+}

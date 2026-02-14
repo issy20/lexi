@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1771076365444_oynyzsyuz",
+  "approvalId": "approval_1771074015224_z3uv1r3n3",
+  "approvalTitle": "Spec更新 (command-enrichment): 多言語データ拡充方針",
+  "version": 3,
+  "timestamp": "2026-02-14T13:39:25.444Z",
+  "trigger": "approved",
+  "status": "pending",
+  "content": "# 要件定義書 (Requirements Document) - command-enrichment (Updated)\n\n## 導入 (Introduction)\nこの仕様書は、多言語（日本語・英語）に対応したコマンドデータベースの拡充に関する要件を定義します。\n\n## 要件 (Requirements)\n\n### 要件 1: 多言語データの提供\n**ユーザーストーリー:** ユーザーとして、日本語と英語の両方の言語でコマンド情報を参照したい。\n\n#### 受け入れ条件 (Acceptance Criteria)\n1. `data/ja/commands.json` および `data/en/commands.json` の両方に、主要なコマンド群が追加されていること。\n2. 両者の項目数および対象コマンドが一致していることが望ましいが、段階的な拡充を許容する。\n\n### 要件 2: 各言語におけるデータ品質\n1. `data/ja/` では自然な日本語による解説を提供すること。\n2. `data/en/` では自然な英語による解説を提供すること。\n\n### 要件 3: 日本語データへの英語キーワード付与\n1. **重要**: 日本語データの `Keywords` フィールドには、必ず主要な英語キーワードを含めること。これにより、クロスランゲージ検索を可能にする。\n\n## 非機能要件 (Non-Functional Requirements)\n\n### 保守性\n- 両言語のデータ構造が同一であることを検証するテストを維持すること。\n",
+  "fileStats": {
+    "size": 1404,
+    "lines": 26,
+    "lastModified": "2026-02-14T12:58:40.214Z"
+  },
+  "comments": []
+}

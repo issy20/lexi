@@ -1,6 +1,6 @@
 {
   "filePath": ".spec-workflow/specs/fuzzy-search/requirements.md",
-  "currentVersion": 2,
+  "currentVersion": 3,
   "snapshots": [
     {
       "version": 1,
@@ -17,6 +17,14 @@
       "trigger": "approved",
       "approvalId": "approval_1770961458184_6dqkl271a",
       "approvalTitle": "曖昧検索機能(fuzzy-search)の要件 (Requirements for Fuzzy Search)"
+    },
+    {
+      "version": 3,
+      "filename": "snapshot-003.json",
+      "timestamp": "2026-02-14T13:38:59.759Z",
+      "trigger": "approved",
+      "approvalId": "approval_1771074015184_qf28vhmba",
+      "approvalTitle": "Spec更新 (fuzzy-search): 提案メッセージ多言語化対応"
     }
   ]
 }
