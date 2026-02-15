@@ -1,0 +1,22 @@
+{
+  "filePath": ".spec-workflow/specs/embed-data/tasks.md",
+  "currentVersion": 2,
+  "snapshots": [
+    {
+      "version": 1,
+      "filename": "snapshot-001.json",
+      "timestamp": "2026-02-15T10:50:52.595Z",
+      "trigger": "initial",
+      "approvalId": "approval_1771152652573_gvlphoe0n",
+      "approvalTitle": "embed-data: タスク一覧"
+    },
+    {
+      "version": 2,
+      "filename": "snapshot-002.json",
+      "timestamp": "2026-02-15T11:10:13.606Z",
+      "trigger": "approved",
+      "approvalId": "approval_1771152652573_gvlphoe0n",
+      "approvalTitle": "embed-data: タスク一覧"
+    }
+  ]
+}
