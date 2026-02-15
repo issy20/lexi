@@ -3,7 +3,6 @@ package cmd
 import (
 	"fmt"
 	"os"
-	"path/filepath"
 	"strings"
 
 	"github.com/issy20/lexi/internal/formatter"
@@ -12,23 +11,6 @@ import (
 	"github.com/issy20/lexi/internal/search"
 	"github.com/spf13/cobra"
 )
-
-// getBaseDir returns the base directory for data files.
-// It first tries relative to the executable, then falls back to current directory.
-func getBaseDir() string {
-	// Try to find data directory relative to executable
-	execPath, err := os.Executable()
-	if err == nil {
-		execDir := filepath.Dir(execPath)
-		dataDir := filepath.Join(execDir, "data")
-		if _, err := os.Stat(dataDir); err == nil {
-			return execDir
-		}
-	}
-
-	// Fallback to current directory
-	return "."
-}
 
 // findCommand searches for a command by name in the given slice.
 // Returns the command and true if found, or an empty command and false if not.
@@ -97,7 +79,7 @@ Example:
 		lang := GetLanguage()
 
 		// Load commands for the current language (with fallback to English)
-		commands, err := models.LoadCommandsForLang(lang, getBaseDir())
+		commands, err := models.LoadCommandsFromFS(lang, DataFS)
 		if err != nil {
 			return fmt.Errorf("failed to load command database: %w", err)
 		}

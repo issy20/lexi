@@ -1,6 +1,7 @@
 package models
 
 import (
+	"io/fs"
 	"os"
 	"path/filepath"
 	"sort"
@@ -649,5 +650,103 @@ func TestValidateCommand_MultipleErrors(t *testing.T) {
 	errors := ValidateCommand(cmd)
 	if len(errors) != 5 {
 		t.Errorf("Expected 5 errors for completely empty command, got %d: %v", len(errors), errors)
+	}
+}
+
+// --- LoadCommandsFromFS Integration Tests using real data files ---
+
+// getProjectRootFS returns an fs.FS rooted at the project root directory.
+func getProjectRootFS(t *testing.T) fs.FS {
+	// From internal/models/, project root is ../../
+	potentialRoots := []string{
+		"../..",
+		".",
+		"..",
+		"../../..",
+	}
+
+	for _, root := range potentialRoots {
+		dataDir := filepath.Join(root, "data", "en", "commands.json")
+		if _, err := os.Stat(dataDir); err == nil {
+			absRoot, _ := filepath.Abs(root)
+			return os.DirFS(absRoot)
+		}
+	}
+
+	t.Fatal("Could not find project root with data/ directory")
+	return os.DirFS(".")
+}
+
+// TestLoadCommandsFromFS_IntegrationEnglish tests loading real English data via fs.FS
+func TestLoadCommandsFromFS_IntegrationEnglish(t *testing.T) {
+	fsys := getProjectRootFS(t)
+
+	commands, err := LoadCommandsFromFS("en", fsys)
+	if err != nil {
+		t.Fatalf("LoadCommandsFromFS returned unexpected error: %v", err)
+	}
+
+	if len(commands) == 0 {
+		t.Error("Expected at least one command from English data")
+	}
+
+	// Verify a well-known command exists
+	found := false
+	for _, cmd := range commands {
+		if cmd.Name == "ls" {
+			found = true
+			break
+		}
+	}
+	if !found {
+		t.Error("Expected to find 'ls' command in English data")
+	}
+}
+
+// TestLoadCommandsFromFS_IntegrationJapanese tests loading real Japanese data via fs.FS
+func TestLoadCommandsFromFS_IntegrationJapanese(t *testing.T) {
+	fsys := getProjectRootFS(t)
+
+	commands, err := LoadCommandsFromFS("ja", fsys)
+	if err != nil {
+		t.Fatalf("LoadCommandsFromFS returned unexpected error: %v", err)
+	}
+
+	if len(commands) == 0 {
+		t.Error("Expected at least one command from Japanese data")
+	}
+
+	// Verify a well-known command exists with Japanese description
+	for _, cmd := range commands {
+		if cmd.Name == "ls" {
+			// Japanese description should contain non-ASCII characters
+			hasJapanese := false
+			for _, r := range cmd.Description {
+				if r > 127 {
+					hasJapanese = true
+					break
+				}
+			}
+			if !hasJapanese {
+				t.Errorf("Expected Japanese description for 'ls', got '%s'", cmd.Description)
+			}
+			return
+		}
+	}
+	t.Error("Expected to find 'ls' command in Japanese data")
+}
+
+// TestLoadCommandsFromFS_IntegrationFallback tests fallback with real data via fs.FS
+func TestLoadCommandsFromFS_IntegrationFallback(t *testing.T) {
+	fsys := getProjectRootFS(t)
+
+	// Request a language that doesn't exist → should fallback to English
+	commands, err := LoadCommandsFromFS("fr", fsys)
+	if err != nil {
+		t.Fatalf("LoadCommandsFromFS returned unexpected error: %v", err)
+	}
+
+	if len(commands) == 0 {
+		t.Error("Expected English fallback data for unsupported language")
 	}
 }

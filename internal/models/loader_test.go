@@ -4,6 +4,7 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+	"testing/fstest"
 )
 
 func TestLoadCommands_ValidJSON(t *testing.T) {
@@ -228,5 +229,96 @@ func TestLoadCommandsForLang_LoadsEnglishDirectly(t *testing.T) {
 
 	if commands[0].Name != "pwd" {
 		t.Errorf("Expected 'pwd', got '%s'", commands[0].Name)
+	}
+}
+
+// --- LoadCommandsFromFS Tests ---
+
+func TestLoadCommandsFromFS_LoadsCorrectLanguage(t *testing.T) {
+	fsys := fstest.MapFS{
+		"data/ja/commands.json": &fstest.MapFile{
+			Data: []byte(`[{"name": "ls", "description": "ディレクトリの内容を表示", "usage": "ls", "options": [], "examples": [], "keywords": []}]`),
+		},
+		"data/en/commands.json": &fstest.MapFile{
+			Data: []byte(`[{"name": "ls", "description": "List directory contents", "usage": "ls", "options": [], "examples": [], "keywords": []}]`),
+		},
+	}
+
+	commands, err := LoadCommandsFromFS("ja", fsys)
+	if err != nil {
+		t.Fatalf("LoadCommandsFromFS returned unexpected error: %v", err)
+	}
+
+	if len(commands) != 1 {
+		t.Fatalf("Expected 1 command, got %d", len(commands))
+	}
+
+	if commands[0].Description != "ディレクトリの内容を表示" {
+		t.Errorf("Expected Japanese description, got '%s'", commands[0].Description)
+	}
+}
+
+func TestLoadCommandsFromFS_FallbackToEnglish(t *testing.T) {
+	fsys := fstest.MapFS{
+		"data/en/commands.json": &fstest.MapFile{
+			Data: []byte(`[{"name": "ls", "description": "List directory contents", "usage": "ls", "options": [], "examples": [], "keywords": []}]`),
+		},
+	}
+
+	// Request Japanese, but only English exists → should fallback
+	commands, err := LoadCommandsFromFS("ja", fsys)
+	if err != nil {
+		t.Fatalf("LoadCommandsFromFS returned unexpected error: %v", err)
+	}
+
+	if len(commands) != 1 {
+		t.Fatalf("Expected 1 command, got %d", len(commands))
+	}
+
+	if commands[0].Description != "List directory contents" {
+		t.Errorf("Expected English description (fallback), got '%s'", commands[0].Description)
+	}
+}
+
+func TestLoadCommandsFromFS_ErrorWhenBothMissing(t *testing.T) {
+	fsys := fstest.MapFS{}
+
+	_, err := LoadCommandsFromFS("ja", fsys)
+	if err == nil {
+		t.Error("Expected error when both language and fallback files are missing, got nil")
+	}
+}
+
+func TestLoadCommandsFromFS_LoadsEnglishDirectly(t *testing.T) {
+	fsys := fstest.MapFS{
+		"data/en/commands.json": &fstest.MapFile{
+			Data: []byte(`[{"name": "pwd", "description": "Print working directory", "usage": "pwd", "options": [], "examples": [], "keywords": []}]`),
+		},
+	}
+
+	commands, err := LoadCommandsFromFS("en", fsys)
+	if err != nil {
+		t.Fatalf("LoadCommandsFromFS returned unexpected error: %v", err)
+	}
+
+	if len(commands) != 1 {
+		t.Fatalf("Expected 1 command, got %d", len(commands))
+	}
+
+	if commands[0].Name != "pwd" {
+		t.Errorf("Expected 'pwd', got '%s'", commands[0].Name)
+	}
+}
+
+func TestLoadCommandsFromFS_InvalidJSON(t *testing.T) {
+	fsys := fstest.MapFS{
+		"data/en/commands.json": &fstest.MapFile{
+			Data: []byte(`[{"name": "ls", "description": }]`),
+		},
+	}
+
+	_, err := LoadCommandsFromFS("en", fsys)
+	if err == nil {
+		t.Error("Expected error for invalid JSON, got nil")
 	}
 }

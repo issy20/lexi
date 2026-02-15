@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"fmt"
+	"io/fs"
 	"os"
 
 	"github.com/issy20/lexi/internal/config"
@@ -9,6 +10,8 @@ import (
 )
 
 var (
+	// DataFS holds the embedded data filesystem, set by main before Execute.
+	DataFS fs.FS
 	// globalLang holds the language setting from --lang flag or config
 	globalLang string
 	// globalLangFlag is the raw flag value (empty if not set)

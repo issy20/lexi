@@ -25,7 +25,7 @@ Example:
 		lang := GetLanguage()
 
 		// Load commands for the current language (with fallback to English)
-		commands, err := models.LoadCommandsForLang(lang, getBaseDir())
+		commands, err := models.LoadCommandsFromFS(lang, DataFS)
 		if err != nil {
 			return fmt.Errorf("failed to load command database: %w", err)
 		}
