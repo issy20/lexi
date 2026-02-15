@@ -1,10 +1,12 @@
 # lexi
 
+> **lexi** (from *lexicon*: a dictionary or vocabulary) - Your Linux command dictionary
+
 A CLI tool for explaining Linux commands
 
 ## Overview
 
-lexi is a command-line tool that displays detailed explanations, options, and usage examples for Linux commands. It supports both English and Japanese, and includes fuzzy search to suggest corrections for typos.
+lexi is a command-line tool that serves as your personal Linux command lexicon. It displays detailed explanations, options, and usage examples for Linux commands. It supports both English and Japanese, and includes fuzzy search to suggest corrections for typos.
 
 ## Installation
 
