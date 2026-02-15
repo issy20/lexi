@@ -185,3 +185,113 @@ func TestPrintDescription(t *testing.T) {
 		t.Errorf("PrintDescription should contain the description, got: %s", output)
 	}
 }
+
+// TestPrintSuggestionL_English tests PrintSuggestionL with English language
+func TestPrintSuggestionL_English(t *testing.T) {
+	output := captureOutput(func() {
+		PrintSuggestionL("grep", "en")
+	})
+
+	// Should contain English "Did you mean:" message
+	if !strings.Contains(output, "Did you mean:") {
+		t.Errorf("PrintSuggestionL with 'en' should contain 'Did you mean:', got: %s", output)
+	}
+
+	if !strings.Contains(output, "grep") {
+		t.Errorf("PrintSuggestionL should contain the suggestion 'grep', got: %s", output)
+	}
+}
+
+// TestPrintSuggestionL_Japanese tests PrintSuggestionL with Japanese language
+func TestPrintSuggestionL_Japanese(t *testing.T) {
+	output := captureOutput(func() {
+		PrintSuggestionL("ls", "ja")
+	})
+
+	// Should contain Japanese "もしかして:" message
+	if !strings.Contains(output, "もしかして:") {
+		t.Errorf("PrintSuggestionL with 'ja' should contain 'もしかして:', got: %s", output)
+	}
+
+	if !strings.Contains(output, "ls") {
+		t.Errorf("PrintSuggestionL should contain the suggestion 'ls', got: %s", output)
+	}
+}
+
+// TestPrintSuggestionsL_English tests PrintSuggestionsL with English language
+func TestPrintSuggestionsL_English(t *testing.T) {
+	output := captureOutput(func() {
+		PrintSuggestionsL([]string{"grep", "awk", "sed"}, "en")
+	})
+
+	// Should contain English "Did you mean:" message
+	if !strings.Contains(output, "Did you mean:") {
+		t.Errorf("PrintSuggestionsL with 'en' should contain 'Did you mean:', got: %s", output)
+	}
+
+	// Should contain all suggestions
+	for _, suggestion := range []string{"grep", "awk", "sed"} {
+		if !strings.Contains(output, suggestion) {
+			t.Errorf("PrintSuggestionsL should contain suggestion '%s', got: %s", suggestion, output)
+		}
+	}
+}
+
+// TestPrintSuggestionsL_Japanese tests PrintSuggestionsL with Japanese language
+func TestPrintSuggestionsL_Japanese(t *testing.T) {
+	output := captureOutput(func() {
+		PrintSuggestionsL([]string{"ls", "cd", "pwd"}, "ja")
+	})
+
+	// Should contain Japanese "もしかして:" message
+	if !strings.Contains(output, "もしかして:") {
+		t.Errorf("PrintSuggestionsL with 'ja' should contain 'もしかして:', got: %s", output)
+	}
+
+	// Should contain all suggestions
+	for _, suggestion := range []string{"ls", "cd", "pwd"} {
+		if !strings.Contains(output, suggestion) {
+			t.Errorf("PrintSuggestionsL should contain suggestion '%s', got: %s", suggestion, output)
+		}
+	}
+}
+
+// TestPrintSuggestionsL_EmptySlice tests PrintSuggestionsL with empty suggestions
+func TestPrintSuggestionsL_EmptySlice(t *testing.T) {
+	output := captureOutput(func() {
+		PrintSuggestionsL([]string{}, "en")
+	})
+
+	// Should produce no output for empty suggestions
+	if output != "" {
+		t.Errorf("PrintSuggestionsL with empty slice should produce no output, got: %s", output)
+	}
+}
+
+// TestPrintSuggestionsL_LanguageSwitch tests that the message changes based on language
+func TestPrintSuggestionsL_LanguageSwitch(t *testing.T) {
+	tests := []struct {
+		lang     string
+		expected string
+		notExpected string
+	}{
+		{"en", "Did you mean:", "もしかして:"},
+		{"ja", "もしかして:", "Did you mean:"},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.lang, func(t *testing.T) {
+			output := captureOutput(func() {
+				PrintSuggestionsL([]string{"test"}, tt.lang)
+			})
+
+			if !strings.Contains(output, tt.expected) {
+				t.Errorf("PrintSuggestionsL with '%s' should contain '%s', got: %s", tt.lang, tt.expected, output)
+			}
+
+			if strings.Contains(output, tt.notExpected) {
+				t.Errorf("PrintSuggestionsL with '%s' should NOT contain '%s', got: %s", tt.lang, tt.notExpected, output)
+			}
+		})
+	}
+}

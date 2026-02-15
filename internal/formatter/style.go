@@ -94,16 +94,28 @@ func PrintDescription(desc string) {
 }
 
 // PrintSuggestion displays a "Did you mean" suggestion message.
+// Deprecated: Use PrintSuggestionL for language-aware output.
 func PrintSuggestion(suggestion string) {
-	pterm.Printf("%s %s\n", InfoStyle.Sprint("もしかして:"), HighlightStyle.Sprint("`"+suggestion+"`"))
+	PrintSuggestionL(suggestion, "ja")
+}
+
+// PrintSuggestionL displays a "Did you mean" suggestion message in the specified language.
+func PrintSuggestionL(suggestion, lang string) {
+	pterm.Printf("%s %s\n", InfoStyle.Sprint(T("ui.did_you_mean", lang)), HighlightStyle.Sprint("`"+suggestion+"`"))
 }
 
 // PrintSuggestions displays multiple "Did you mean" suggestions.
+// Deprecated: Use PrintSuggestionsL for language-aware output.
 func PrintSuggestions(suggestions []string) {
+	PrintSuggestionsL(suggestions, "ja")
+}
+
+// PrintSuggestionsL displays multiple "Did you mean" suggestions in the specified language.
+func PrintSuggestionsL(suggestions []string, lang string) {
 	if len(suggestions) == 0 {
 		return
 	}
-	pterm.Print(InfoStyle.Sprint("もしかして: "))
+	pterm.Print(InfoStyle.Sprint(T("ui.did_you_mean", lang) + " "))
 	for i, s := range suggestions {
 		if i > 0 {
 			pterm.Print(", ")

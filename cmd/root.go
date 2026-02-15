@@ -4,7 +4,15 @@ import (
 	"fmt"
 	"os"
 
+	"github.com/issy20/lexi/internal/config"
 	"github.com/spf13/cobra"
+)
+
+var (
+	// globalLang holds the language setting from --lang flag or config
+	globalLang string
+	// globalLangFlag is the raw flag value (empty if not set)
+	globalLangFlag string
 )
 
 // rootCmd represents the base command when called without any subcommands
@@ -15,9 +23,35 @@ var rootCmd = &cobra.Command{
 
 It provides detailed explanations of commands, their options, and usage examples.
 Search for commands and learn how to use them effectively.`,
-	// Uncomment the following line if your bare application
-	// has an action associated with it:
-	// Run: func(cmd *cobra.Command, args []string) { },
+	PersistentPreRunE: func(cmd *cobra.Command, args []string) error {
+		// Load config
+		cfg, err := config.LoadConfig()
+		if err != nil {
+			return fmt.Errorf("failed to load config: %w", err)
+		}
+
+		// Use flag value if provided, otherwise use config value
+		if globalLangFlag != "" {
+			// Validate language
+			if globalLangFlag != "en" && globalLangFlag != "ja" {
+				return fmt.Errorf("invalid language '%s'. Supported languages: en, ja", globalLangFlag)
+			}
+			globalLang = globalLangFlag
+		} else {
+			globalLang = cfg.Language
+		}
+
+		return nil
+	},
+}
+
+// GetLanguage returns the current language setting.
+// It returns the flag value if set, otherwise the config value.
+func GetLanguage() string {
+	if globalLang == "" {
+		return "en" // default
+	}
+	return globalLang
 }
 
 // Execute adds all child commands to the root command and sets flags appropriately.
@@ -30,13 +64,6 @@ func Execute() {
 }
 
 func init() {
-	// Here you will define your flags and configuration settings.
-	// Cobra supports persistent flags, which, if defined here,
-	// will be global for your application.
-
-	// rootCmd.PersistentFlags().StringVar(&cfgFile, "config", "", "config file (default is $HOME/.lexi.yaml)")
-
-	// Cobra also supports local flags, which will only run
-	// when this action is called directly.
-	// rootCmd.Flags().BoolP("toggle", "t", false, "Help message for toggle")
+	// Define persistent flag for language
+	rootCmd.PersistentFlags().StringVar(&globalLangFlag, "lang", "", "Set language for this execution (en, ja)")
 }

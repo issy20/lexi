@@ -3,18 +3,22 @@ package models
 import (
 	"os"
 	"path/filepath"
+	"sort"
 	"testing"
 )
 
-// getDataFilePath returns the path to the commands.json data file.
+// supportedLanguages lists all supported language codes
+var supportedLanguages = []string{"en", "ja"}
+
+// getDataFilePath returns the path to the commands.json data file for a given language.
 // It searches from the test location up to the project root.
-func getDataFilePath(t *testing.T) string {
-	// Try multiple potential paths to find data/commands.json
+func getDataFilePath(t *testing.T, lang string) string {
+	// Try multiple potential paths to find data/{lang}/commands.json
 	potentialPaths := []string{
-		"../../data/commands.json",      // from internal/models/
-		"data/commands.json",            // from project root
-		"../data/commands.json",         // one level up
-		"../../../data/commands.json",   // deeper nesting
+		"../../data/" + lang + "/commands.json",    // from internal/models/
+		"data/" + lang + "/commands.json",          // from project root
+		"../" + "data/" + lang + "/commands.json",  // one level up
+		"../../../data/" + lang + "/commands.json", // deeper nesting
 	}
 
 	for _, path := range potentialPaths {
@@ -24,13 +28,24 @@ func getDataFilePath(t *testing.T) string {
 		}
 	}
 
-	t.Fatal("Could not find data/commands.json. Make sure the test is run from the project directory.")
+	t.Fatalf("Could not find data/%s/commands.json. Make sure the test is run from the project directory.", lang)
 	return ""
 }
 
+// getAllDataFilePaths returns paths to all language data files
+func getAllDataFilePaths(t *testing.T) map[string]string {
+	paths := make(map[string]string)
+	for _, lang := range supportedLanguages {
+		paths[lang] = getDataFilePath(t, lang)
+	}
+	return paths
+}
+
+// --- Tests for English data file (backward compatibility) ---
+
 // TestDataFile_ValidJSON tests that commands.json is valid JSON
 func TestDataFile_ValidJSON(t *testing.T) {
-	dataPath := getDataFilePath(t)
+	dataPath := getDataFilePath(t, "en")
 
 	commands, err := LoadCommands(dataPath)
 	if err != nil {
@@ -44,7 +59,7 @@ func TestDataFile_ValidJSON(t *testing.T) {
 
 // TestDataFile_RequiredFields tests that all commands have required fields
 func TestDataFile_RequiredFields(t *testing.T) {
-	dataPath := getDataFilePath(t)
+	dataPath := getDataFilePath(t, "en")
 
 	commands, err := LoadCommands(dataPath)
 	if err != nil {
@@ -81,7 +96,7 @@ func TestDataFile_RequiredFields(t *testing.T) {
 
 // TestDataFile_ExamplesContent tests that examples have required content
 func TestDataFile_ExamplesContent(t *testing.T) {
-	dataPath := getDataFilePath(t)
+	dataPath := getDataFilePath(t, "en")
 
 	commands, err := LoadCommands(dataPath)
 	if err != nil {
@@ -102,7 +117,7 @@ func TestDataFile_ExamplesContent(t *testing.T) {
 
 // TestDataFile_OptionsContent tests that options have required content (if present)
 func TestDataFile_OptionsContent(t *testing.T) {
-	dataPath := getDataFilePath(t)
+	dataPath := getDataFilePath(t, "en")
 
 	commands, err := LoadCommands(dataPath)
 	if err != nil {
@@ -123,7 +138,7 @@ func TestDataFile_OptionsContent(t *testing.T) {
 
 // TestDataFile_KeywordsContent tests that keywords are not empty strings
 func TestDataFile_KeywordsContent(t *testing.T) {
-	dataPath := getDataFilePath(t)
+	dataPath := getDataFilePath(t, "en")
 
 	commands, err := LoadCommands(dataPath)
 	if err != nil {
@@ -141,7 +156,7 @@ func TestDataFile_KeywordsContent(t *testing.T) {
 
 // TestDataFile_NoDuplicateNames tests that there are no duplicate command names
 func TestDataFile_NoDuplicateNames(t *testing.T) {
-	dataPath := getDataFilePath(t)
+	dataPath := getDataFilePath(t, "en")
 
 	commands, err := LoadCommands(dataPath)
 	if err != nil {
@@ -159,7 +174,7 @@ func TestDataFile_NoDuplicateNames(t *testing.T) {
 
 // TestDataFile_Summary provides a summary of the data file contents
 func TestDataFile_Summary(t *testing.T) {
-	dataPath := getDataFilePath(t)
+	dataPath := getDataFilePath(t, "en")
 
 	commands, err := LoadCommands(dataPath)
 	if err != nil {
@@ -181,6 +196,322 @@ func TestDataFile_Summary(t *testing.T) {
 	t.Logf("  Total options: %d (avg: %.1f per command)", totalOptions, float64(totalOptions)/float64(len(commands)))
 	t.Logf("  Total examples: %d (avg: %.1f per command)", totalExamples, float64(totalExamples)/float64(len(commands)))
 	t.Logf("  Total keywords: %d (avg: %.1f per command)", totalKeywords, float64(totalKeywords)/float64(len(commands)))
+}
+
+// --- Multi-language Data File Tests ---
+
+// TestMultiLang_AllFilesExist tests that all language data files exist
+func TestMultiLang_AllFilesExist(t *testing.T) {
+	for _, lang := range supportedLanguages {
+		t.Run(lang, func(t *testing.T) {
+			path := getDataFilePath(t, lang)
+			if _, err := os.Stat(path); os.IsNotExist(err) {
+				t.Errorf("Data file for language '%s' does not exist at: %s", lang, path)
+			}
+		})
+	}
+}
+
+// TestMultiLang_ValidJSON tests that all language files contain valid JSON
+func TestMultiLang_ValidJSON(t *testing.T) {
+	paths := getAllDataFilePaths(t)
+
+	for lang, path := range paths {
+		t.Run(lang, func(t *testing.T) {
+			commands, err := LoadCommands(path)
+			if err != nil {
+				t.Fatalf("commands.json for '%s' is not valid JSON: %v", lang, err)
+			}
+
+			if len(commands) == 0 {
+				t.Errorf("commands.json for '%s' should contain at least one command", lang)
+			}
+		})
+	}
+}
+
+// TestMultiLang_RequiredFields tests that all commands in all languages have required fields
+func TestMultiLang_RequiredFields(t *testing.T) {
+	paths := getAllDataFilePaths(t)
+
+	for lang, path := range paths {
+		t.Run(lang, func(t *testing.T) {
+			commands, err := LoadCommands(path)
+			if err != nil {
+				t.Fatalf("Failed to load commands.json for '%s': %v", lang, err)
+			}
+
+			for i, cmd := range commands {
+				if cmd.Name == "" {
+					t.Errorf("[%s] Command at index %d: 'name' field is empty", lang, i)
+				}
+				if cmd.Description == "" {
+					t.Errorf("[%s] Command '%s': 'description' field is empty", lang, cmd.Name)
+				}
+				if cmd.Usage == "" {
+					t.Errorf("[%s] Command '%s': 'usage' field is empty", lang, cmd.Name)
+				}
+				if len(cmd.Examples) == 0 {
+					t.Errorf("[%s] Command '%s': 'examples' field is empty", lang, cmd.Name)
+				}
+				if len(cmd.Keywords) == 0 {
+					t.Errorf("[%s] Command '%s': 'keywords' field is empty", lang, cmd.Name)
+				}
+			}
+		})
+	}
+}
+
+// TestMultiLang_ConsistentCommandNames tests that all language files have the same command names
+func TestMultiLang_ConsistentCommandNames(t *testing.T) {
+	paths := getAllDataFilePaths(t)
+
+	// Load commands from all languages
+	commandsByLang := make(map[string]map[string]bool)
+	for lang, path := range paths {
+		commands, err := LoadCommands(path)
+		if err != nil {
+			t.Fatalf("Failed to load commands.json for '%s': %v", lang, err)
+		}
+
+		commandsByLang[lang] = make(map[string]bool)
+		for _, cmd := range commands {
+			commandsByLang[lang][cmd.Name] = true
+		}
+	}
+
+	// Use English as the reference
+	enCommands := commandsByLang["en"]
+
+	for lang, commands := range commandsByLang {
+		if lang == "en" {
+			continue
+		}
+
+		t.Run("en_vs_"+lang, func(t *testing.T) {
+			// Check for commands in English but not in other language
+			var missingInLang []string
+			for cmd := range enCommands {
+				if !commands[cmd] {
+					missingInLang = append(missingInLang, cmd)
+				}
+			}
+			if len(missingInLang) > 0 {
+				sort.Strings(missingInLang)
+				t.Errorf("Commands in 'en' but missing in '%s': %v", lang, missingInLang)
+			}
+
+			// Check for commands in other language but not in English
+			var extraInLang []string
+			for cmd := range commands {
+				if !enCommands[cmd] {
+					extraInLang = append(extraInLang, cmd)
+				}
+			}
+			if len(extraInLang) > 0 {
+				sort.Strings(extraInLang)
+				t.Errorf("Commands in '%s' but missing in 'en': %v", lang, extraInLang)
+			}
+		})
+	}
+}
+
+// TestMultiLang_ConsistentCommandCount tests that all language files have the same number of commands
+func TestMultiLang_ConsistentCommandCount(t *testing.T) {
+	paths := getAllDataFilePaths(t)
+
+	counts := make(map[string]int)
+	for lang, path := range paths {
+		commands, err := LoadCommands(path)
+		if err != nil {
+			t.Fatalf("Failed to load commands.json for '%s': %v", lang, err)
+		}
+		counts[lang] = len(commands)
+	}
+
+	// All counts should be the same
+	var referenceCount int
+	var referenceLang string
+	for lang, count := range counts {
+		if referenceLang == "" {
+			referenceLang = lang
+			referenceCount = count
+			continue
+		}
+		if count != referenceCount {
+			t.Errorf("Command count mismatch: '%s' has %d commands, '%s' has %d commands",
+				referenceLang, referenceCount, lang, count)
+		}
+	}
+
+	t.Logf("All languages have %d commands", referenceCount)
+}
+
+// TestMultiLang_NoDuplicateNames tests that there are no duplicate command names in any language
+func TestMultiLang_NoDuplicateNames(t *testing.T) {
+	paths := getAllDataFilePaths(t)
+
+	for lang, path := range paths {
+		t.Run(lang, func(t *testing.T) {
+			commands, err := LoadCommands(path)
+			if err != nil {
+				t.Fatalf("Failed to load commands.json for '%s': %v", lang, err)
+			}
+
+			seen := make(map[string]bool)
+			for _, cmd := range commands {
+				if seen[cmd.Name] {
+					t.Errorf("[%s] Duplicate command name found: '%s'", lang, cmd.Name)
+				}
+				seen[cmd.Name] = true
+			}
+		})
+	}
+}
+
+// TestMultiLang_ExamplesContent tests that examples have required content in all languages
+func TestMultiLang_ExamplesContent(t *testing.T) {
+	paths := getAllDataFilePaths(t)
+
+	for lang, path := range paths {
+		t.Run(lang, func(t *testing.T) {
+			commands, err := LoadCommands(path)
+			if err != nil {
+				t.Fatalf("Failed to load commands.json for '%s': %v", lang, err)
+			}
+
+			for _, cmd := range commands {
+				for j, example := range cmd.Examples {
+					if example.Description == "" {
+						t.Errorf("[%s] Command '%s', example %d: 'description' is empty", lang, cmd.Name, j)
+					}
+					if example.Command == "" {
+						t.Errorf("[%s] Command '%s', example %d: 'command' is empty", lang, cmd.Name, j)
+					}
+				}
+			}
+		})
+	}
+}
+
+// TestMultiLang_OptionsContent tests that options have required content in all languages
+func TestMultiLang_OptionsContent(t *testing.T) {
+	paths := getAllDataFilePaths(t)
+
+	for lang, path := range paths {
+		t.Run(lang, func(t *testing.T) {
+			commands, err := LoadCommands(path)
+			if err != nil {
+				t.Fatalf("Failed to load commands.json for '%s': %v", lang, err)
+			}
+
+			for _, cmd := range commands {
+				for j, option := range cmd.Options {
+					if option.Flag == "" {
+						t.Errorf("[%s] Command '%s', option %d: 'flag' is empty", lang, cmd.Name, j)
+					}
+					if option.Description == "" {
+						t.Errorf("[%s] Command '%s', option %d: 'description' is empty", lang, cmd.Name, j)
+					}
+				}
+			}
+		})
+	}
+}
+
+// TestMultiLang_KeywordsContent tests that keywords are not empty in all languages
+func TestMultiLang_KeywordsContent(t *testing.T) {
+	paths := getAllDataFilePaths(t)
+
+	for lang, path := range paths {
+		t.Run(lang, func(t *testing.T) {
+			commands, err := LoadCommands(path)
+			if err != nil {
+				t.Fatalf("Failed to load commands.json for '%s': %v", lang, err)
+			}
+
+			for _, cmd := range commands {
+				for j, keyword := range cmd.Keywords {
+					if keyword == "" {
+						t.Errorf("[%s] Command '%s', keyword %d: keyword is empty", lang, cmd.Name, j)
+					}
+				}
+			}
+		})
+	}
+}
+
+// TestMultiLang_Summary provides a summary of all data files
+func TestMultiLang_Summary(t *testing.T) {
+	paths := getAllDataFilePaths(t)
+
+	t.Logf("Multi-language data summary:")
+	for lang, path := range paths {
+		commands, err := LoadCommands(path)
+		if err != nil {
+			t.Errorf("Failed to load commands.json for '%s': %v", lang, err)
+			continue
+		}
+
+		totalOptions := 0
+		totalExamples := 0
+		totalKeywords := 0
+
+		for _, cmd := range commands {
+			totalOptions += len(cmd.Options)
+			totalExamples += len(cmd.Examples)
+			totalKeywords += len(cmd.Keywords)
+		}
+
+		t.Logf("  [%s] Commands: %d, Options: %d, Examples: %d, Keywords: %d",
+			lang, len(commands), totalOptions, totalExamples, totalKeywords)
+	}
+}
+
+// TestJapaneseData_HasEnglishKeywords tests that Japanese data contains English keywords for cross-language search
+func TestJapaneseData_HasEnglishKeywords(t *testing.T) {
+	jaPath := getDataFilePath(t, "ja")
+	commands, err := LoadCommands(jaPath)
+	if err != nil {
+		t.Fatalf("Failed to load Japanese commands.json: %v", err)
+	}
+
+	// Check that at least some commands have both English and Japanese keywords
+	commandsWithBothKeywords := 0
+	for _, cmd := range commands {
+		hasEnglish := false
+		hasJapanese := false
+
+		for _, keyword := range cmd.Keywords {
+			// Check for ASCII (English) characters
+			isEnglish := true
+			for _, r := range keyword {
+				if r > 127 {
+					isEnglish = false
+					break
+				}
+			}
+			if isEnglish && len(keyword) > 0 {
+				hasEnglish = true
+			} else {
+				hasJapanese = true
+			}
+		}
+
+		if hasEnglish && hasJapanese {
+			commandsWithBothKeywords++
+		}
+	}
+
+	// At least 80% of commands should have both English and Japanese keywords
+	minExpected := int(float64(len(commands)) * 0.8)
+	if commandsWithBothKeywords < minExpected {
+		t.Errorf("Expected at least %d commands to have both English and Japanese keywords, got %d",
+			minExpected, commandsWithBothKeywords)
+	}
+
+	t.Logf("Commands with both English and Japanese keywords: %d/%d (%.1f%%)",
+		commandsWithBothKeywords, len(commands), float64(commandsWithBothKeywords)/float64(len(commands))*100)
 }
 
 // --- Validation Logic Tests (to verify the validation works correctly) ---

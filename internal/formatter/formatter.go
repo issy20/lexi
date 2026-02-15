@@ -21,7 +21,14 @@ const (
 
 // FormatCommand formats a Command struct for terminal output with pterm styling.
 // It applies bold headers, proper indentation, and highlights for examples.
+// Uses English labels by default. Use FormatCommandL for language-aware output.
 func FormatCommand(cmd models.Command) string {
+	return FormatCommandL(cmd, "en")
+}
+
+// FormatCommandL formats a Command struct for terminal output with pterm styling
+// in the specified language.
+func FormatCommandL(cmd models.Command, lang string) string {
 	var sb strings.Builder
 
 	// Command name (bold cyan)
@@ -29,16 +36,16 @@ func FormatCommand(cmd models.Command) string {
 	sb.WriteString(SecondaryStyle.Sprint(strings.Repeat("─", len(cmd.Name)+4)) + "\n\n")
 
 	// Description
-	sb.WriteString(HeaderStyle.Sprint("Description:") + "\n")
+	sb.WriteString(HeaderStyle.Sprint(T("header.description", lang)+":") + "\n")
 	sb.WriteString("  " + cmd.Description + "\n\n")
 
 	// Usage
-	sb.WriteString(HeaderStyle.Sprint("Usage:") + "\n")
+	sb.WriteString(HeaderStyle.Sprint(T("header.usage", lang)+":") + "\n")
 	sb.WriteString("  " + SuccessStyle.Sprint(cmd.Usage) + "\n\n")
 
 	// Options (if any)
 	if len(cmd.Options) > 0 {
-		sb.WriteString(HeaderStyle.Sprint("Options:") + "\n")
+		sb.WriteString(HeaderStyle.Sprint(T("header.options", lang)+":") + "\n")
 		for _, opt := range cmd.Options {
 			sb.WriteString("  " + InfoStyle.Sprint(opt.Flag) + "\n")
 			sb.WriteString("      " + opt.Description + "\n")
@@ -48,7 +55,7 @@ func FormatCommand(cmd models.Command) string {
 
 	// Examples (if any)
 	if len(cmd.Examples) > 0 {
-		sb.WriteString(HeaderStyle.Sprint("Examples:") + "\n")
+		sb.WriteString(HeaderStyle.Sprint(T("header.examples", lang)+":") + "\n")
 		for _, ex := range cmd.Examples {
 			sb.WriteString("  " + DimStyle.Sprint(ex.Description) + "\n")
 			sb.WriteString("    " + SuccessStyle.Sprint("$ "+ex.Command) + "\n\n")
@@ -100,18 +107,24 @@ func FormatCommandPterm(cmd models.Command) {
 }
 
 // FormatSearchResults formats search results as a pterm table.
+// Uses English labels by default. Use FormatSearchResultsL for language-aware output.
 func FormatSearchResults(results []SearchResult) {
+	FormatSearchResultsL(results, "en")
+}
+
+// FormatSearchResultsL formats search results as a pterm table in the specified language.
+func FormatSearchResultsL(results []SearchResult, lang string) {
 	if len(results) == 0 {
-		PrintError("No commands found")
+		PrintError(T("error.no_results", lang))
 		return
 	}
 
 	pterm.Println()
-	pterm.Printf("%s Found %d command(s)\n\n", SuccessStyle.Sprint("✓"), len(results))
+	pterm.Printf("%s "+T("result.found_count", lang)+"\n\n", SuccessStyle.Sprint("✓"), len(results))
 
 	// Build table data
 	tableData := pterm.TableData{
-		{"Command", "Description"},
+		{T("table.command", lang), T("table.description", lang)},
 	}
 
 	for _, r := range results {
@@ -134,7 +147,7 @@ func FormatSearchResults(results []SearchResult) {
 		Render()
 
 	pterm.Println()
-	pterm.Println(DimStyle.Sprint("Tip: Use 'lexi explain <command>' for detailed information"))
+	pterm.Println(DimStyle.Sprint(T("help.tip_explain", lang)))
 }
 
 // SearchResult represents a search result for formatting purposes.

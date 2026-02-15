@@ -22,8 +22,10 @@ Example:
   lexi search network`,
 	Args: cobra.MinimumNArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
-		// Load commands from data file
-		commands, err := models.LoadCommands(dataFilePath())
+		lang := GetLanguage()
+
+		// Load commands for the current language (with fallback to English)
+		commands, err := models.LoadCommandsForLang(lang, getBaseDir())
 		if err != nil {
 			return fmt.Errorf("failed to load command database: %w", err)
 		}
@@ -33,8 +35,8 @@ Example:
 
 		// Handle no results
 		if len(results) == 0 {
-			formatter.PrintError(fmt.Sprintf("No commands found matching: %v", args))
-			formatter.PrintInfo("Try different keywords or use 'lexi explain <command>' for specific commands.")
+			formatter.PrintError(fmt.Sprintf(formatter.T("error.no_results_for", lang), args))
+			formatter.PrintInfo(formatter.T("help.try_different_keywords", lang))
 			return nil
 		}
 
@@ -47,8 +49,8 @@ Example:
 			}
 		}
 
-		// Display results as a styled table
-		formatter.FormatSearchResults(formatterResults)
+		// Display results as a styled table with language-aware labels
+		formatter.FormatSearchResultsL(formatterResults, lang)
 
 		return nil
 	},

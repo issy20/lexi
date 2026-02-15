@@ -136,3 +136,97 @@ func TestLoadCommands_MultipleCommands(t *testing.T) {
 		}
 	}
 }
+
+// --- LoadCommandsForLang Tests ---
+
+// createTestDataDir creates a test data directory structure with commands.json
+func createTestDataDir(t *testing.T, baseDir, lang, content string) {
+	langDir := filepath.Join(baseDir, "data", lang)
+	if err := os.MkdirAll(langDir, 0755); err != nil {
+		t.Fatalf("Failed to create lang directory: %v", err)
+	}
+	filePath := filepath.Join(langDir, "commands.json")
+	if err := os.WriteFile(filePath, []byte(content), 0644); err != nil {
+		t.Fatalf("Failed to create test file: %v", err)
+	}
+}
+
+func TestLoadCommandsForLang_LoadsCorrectLanguage(t *testing.T) {
+	tmpDir := t.TempDir()
+
+	// Create Japanese commands file
+	jaJSON := `[{"name": "ls", "description": "ディレクトリの内容を表示", "usage": "ls", "options": [], "examples": [], "keywords": []}]`
+	createTestDataDir(t, tmpDir, "ja", jaJSON)
+
+	// Create English commands file
+	enJSON := `[{"name": "ls", "description": "List directory contents", "usage": "ls", "options": [], "examples": [], "keywords": []}]`
+	createTestDataDir(t, tmpDir, "en", enJSON)
+
+	// Test loading Japanese
+	commands, err := LoadCommandsForLang("ja", tmpDir)
+	if err != nil {
+		t.Fatalf("LoadCommandsForLang returned unexpected error: %v", err)
+	}
+
+	if len(commands) != 1 {
+		t.Fatalf("Expected 1 command, got %d", len(commands))
+	}
+
+	if commands[0].Description != "ディレクトリの内容を表示" {
+		t.Errorf("Expected Japanese description, got '%s'", commands[0].Description)
+	}
+}
+
+func TestLoadCommandsForLang_FallbackToEnglish(t *testing.T) {
+	tmpDir := t.TempDir()
+
+	// Only create English commands file (no Japanese)
+	enJSON := `[{"name": "ls", "description": "List directory contents", "usage": "ls", "options": [], "examples": [], "keywords": []}]`
+	createTestDataDir(t, tmpDir, "en", enJSON)
+
+	// Test loading Japanese (should fallback to English)
+	commands, err := LoadCommandsForLang("ja", tmpDir)
+	if err != nil {
+		t.Fatalf("LoadCommandsForLang returned unexpected error: %v", err)
+	}
+
+	if len(commands) != 1 {
+		t.Fatalf("Expected 1 command, got %d", len(commands))
+	}
+
+	if commands[0].Description != "List directory contents" {
+		t.Errorf("Expected English description (fallback), got '%s'", commands[0].Description)
+	}
+}
+
+func TestLoadCommandsForLang_ErrorWhenBothMissing(t *testing.T) {
+	tmpDir := t.TempDir()
+
+	// Don't create any files
+	_, err := LoadCommandsForLang("ja", tmpDir)
+	if err == nil {
+		t.Error("Expected error when both language and fallback files are missing, got nil")
+	}
+}
+
+func TestLoadCommandsForLang_LoadsEnglishDirectly(t *testing.T) {
+	tmpDir := t.TempDir()
+
+	// Create English commands file
+	enJSON := `[{"name": "pwd", "description": "Print working directory", "usage": "pwd", "options": [], "examples": [], "keywords": []}]`
+	createTestDataDir(t, tmpDir, "en", enJSON)
+
+	// Test loading English directly
+	commands, err := LoadCommandsForLang("en", tmpDir)
+	if err != nil {
+		t.Fatalf("LoadCommandsForLang returned unexpected error: %v", err)
+	}
+
+	if len(commands) != 1 {
+		t.Fatalf("Expected 1 command, got %d", len(commands))
+	}
+
+	if commands[0].Name != "pwd" {
+		t.Errorf("Expected 'pwd', got '%s'", commands[0].Name)
+	}
+}

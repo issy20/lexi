@@ -1,0 +1,827 @@
+[
+  {
+    "name": "ls",
+    "description": "List directory contents. A fundamental command for viewing files and subdirectories.",
+    "usage": "ls [OPTION]... [FILE]...",
+    "options": [
+      {"flag": "-l", "description": "Display detailed list format (permissions, owner, size, date)"},
+      {"flag": "-a", "description": "Show all files including hidden files (starting with .)"},
+      {"flag": "-h", "description": "Display file sizes in human-readable format (K, M, G)"},
+      {"flag": "-R", "description": "Recursively list subdirectories"},
+      {"flag": "-t", "description": "Sort by modification time, newest first"}
+    ],
+    "examples": [
+      {"description": "List current directory contents", "command": "ls"},
+      {"description": "Show all files including hidden in detailed format", "command": "ls -la"},
+      {"description": "Display with human-readable file sizes", "command": "ls -lh"}
+    ],
+    "keywords": ["list", "files", "directory", "content", "show", "display", "folder"]
+  },
+  {
+    "name": "cd",
+    "description": "Change the current working directory. A basic command for navigating between directories.",
+    "usage": "cd [DIRECTORY]",
+    "options": [
+      {"flag": "-", "description": "Return to the previous directory"},
+      {"flag": "~", "description": "Navigate to home directory"},
+      {"flag": "..", "description": "Move to parent directory"}
+    ],
+    "examples": [
+      {"description": "Navigate to home directory", "command": "cd ~"},
+      {"description": "Move to parent directory", "command": "cd .."},
+      {"description": "Return to previous directory", "command": "cd -"}
+    ],
+    "keywords": ["change", "directory", "navigate", "path", "move", "folder"]
+  },
+  {
+    "name": "pwd",
+    "description": "Print the current working directory's absolute path.",
+    "usage": "pwd [OPTION]...",
+    "options": [
+      {"flag": "-L", "description": "Display the path including symbolic links (default)"},
+      {"flag": "-P", "description": "Display the physical path resolving symbolic links"},
+      {"flag": "--help", "description": "Display help information"}
+    ],
+    "examples": [
+      {"description": "Show current directory", "command": "pwd"},
+      {"description": "Show physical path", "command": "pwd -P"}
+    ],
+    "keywords": ["print", "working", "directory", "current", "path", "show", "location"]
+  },
+  {
+    "name": "cp",
+    "description": "Copy files and directories. Used for creating backups and duplicating files.",
+    "usage": "cp [OPTION]... SOURCE DEST",
+    "options": [
+      {"flag": "-r", "description": "Copy directories recursively"},
+      {"flag": "-i", "description": "Prompt before overwriting"},
+      {"flag": "-v", "description": "Show progress of copying"},
+      {"flag": "-p", "description": "Preserve file attributes (timestamp, permissions)"},
+      {"flag": "-u", "description": "Copy only when source is newer than destination"}
+    ],
+    "examples": [
+      {"description": "Copy a file", "command": "cp file.txt backup.txt"},
+      {"description": "Recursively copy a directory", "command": "cp -r src/ dest/"},
+      {"description": "Copy with confirmation before overwriting", "command": "cp -i file.txt /backup/"}
+    ],
+    "keywords": ["copy", "duplicate", "backup", "file", "clone", "replicate"]
+  },
+  {
+    "name": "mv",
+    "description": "Move or rename files and directories.",
+    "usage": "mv [OPTION]... SOURCE DEST",
+    "options": [
+      {"flag": "-i", "description": "Prompt before overwriting"},
+      {"flag": "-f", "description": "Force overwrite without confirmation"},
+      {"flag": "-v", "description": "Show progress of moving"},
+      {"flag": "-n", "description": "Do not overwrite existing files"}
+    ],
+    "examples": [
+      {"description": "Rename a file", "command": "mv oldname.txt newname.txt"},
+      {"description": "Move file to another directory", "command": "mv file.txt /path/to/directory/"},
+      {"description": "Move multiple files", "command": "mv *.txt /backup/"}
+    ],
+    "keywords": ["move", "rename", "relocate", "file", "transfer"]
+  },
+  {
+    "name": "rm",
+    "description": "Remove files and directories. Caution: deleted files cannot be recovered.",
+    "usage": "rm [OPTION]... FILE...",
+    "options": [
+      {"flag": "-r", "description": "Remove directories and their contents recursively"},
+      {"flag": "-f", "description": "Force removal without confirmation"},
+      {"flag": "-i", "description": "Prompt before each removal"},
+      {"flag": "-v", "description": "Show files being removed"}
+    ],
+    "examples": [
+      {"description": "Remove a file", "command": "rm file.txt"},
+      {"description": "Recursively remove a directory", "command": "rm -r directory/"},
+      {"description": "Remove with confirmation", "command": "rm -i *.log"}
+    ],
+    "keywords": ["remove", "delete", "file", "directory", "erase", "unlink"]
+  },
+  {
+    "name": "mkdir",
+    "description": "Create new directories.",
+    "usage": "mkdir [OPTION]... DIRECTORY...",
+    "options": [
+      {"flag": "-p", "description": "Create parent directories as needed"},
+      {"flag": "-m", "description": "Set permissions when creating"},
+      {"flag": "-v", "description": "Show directories being created"}
+    ],
+    "examples": [
+      {"description": "Create a directory", "command": "mkdir newdir"},
+      {"description": "Create nested directories at once", "command": "mkdir -p path/to/newdir"},
+      {"description": "Create with specific permissions", "command": "mkdir -m 755 secure_dir"}
+    ],
+    "keywords": ["make", "directory", "create", "folder", "new"]
+  },
+  {
+    "name": "rmdir",
+    "description": "Remove empty directories. Cannot remove directories with files inside.",
+    "usage": "rmdir [OPTION]... DIRECTORY...",
+    "options": [
+      {"flag": "-p", "description": "Remove parent directories if empty"},
+      {"flag": "-v", "description": "Show directories being removed"},
+      {"flag": "--ignore-fail-on-non-empty", "description": "Ignore errors for non-empty directories"}
+    ],
+    "examples": [
+      {"description": "Remove an empty directory", "command": "rmdir emptydir"},
+      {"description": "Remove nested empty directories", "command": "rmdir -p path/to/emptydir"}
+    ],
+    "keywords": ["remove", "directory", "delete", "folder", "empty"]
+  },
+  {
+    "name": "touch",
+    "description": "Update file timestamps. Creates an empty file if it doesn't exist.",
+    "usage": "touch [OPTION]... FILE...",
+    "options": [
+      {"flag": "-a", "description": "Change only access time"},
+      {"flag": "-m", "description": "Change only modification time"},
+      {"flag": "-c", "description": "Do not create file if it doesn't exist"},
+      {"flag": "-t", "description": "Set specific timestamp"}
+    ],
+    "examples": [
+      {"description": "Create an empty file", "command": "touch newfile.txt"},
+      {"description": "Create multiple files", "command": "touch file1.txt file2.txt file3.txt"},
+      {"description": "Update timestamp", "command": "touch existing_file.txt"}
+    ],
+    "keywords": ["create", "file", "timestamp", "empty", "new", "modify"]
+  },
+  {
+    "name": "find",
+    "description": "Search for files in a directory tree. Can search by name, size, date and more.",
+    "usage": "find [PATH...] [EXPRESSION]",
+    "options": [
+      {"flag": "-name", "description": "Search by filename (wildcards allowed)"},
+      {"flag": "-type", "description": "Search by type (f:file, d:directory)"},
+      {"flag": "-size", "description": "Search by file size"},
+      {"flag": "-mtime", "description": "Search by modification time (days)"},
+      {"flag": "-exec", "description": "Execute command on found files"}
+    ],
+    "examples": [
+      {"description": "Find files by name", "command": "find . -name '*.txt'"},
+      {"description": "Find directories only", "command": "find /home -type d -name 'config'"},
+      {"description": "Find files modified within 7 days", "command": "find . -mtime -7"}
+    ],
+    "keywords": ["find", "search", "locate", "file", "directory", "look"]
+  },
+  {
+    "name": "ln",
+    "description": "Create links to files. Can create hard links or symbolic links.",
+    "usage": "ln [OPTION]... TARGET LINK_NAME",
+    "options": [
+      {"flag": "-s", "description": "Create symbolic link"},
+      {"flag": "-f", "description": "Force overwrite existing links"},
+      {"flag": "-v", "description": "Show links being created"},
+      {"flag": "-i", "description": "Prompt before overwriting"}
+    ],
+    "examples": [
+      {"description": "Create symbolic link", "command": "ln -s /path/to/file link_name"},
+      {"description": "Create hard link", "command": "ln file.txt hardlink.txt"},
+      {"description": "Overwrite existing link", "command": "ln -sf /new/path link_name"}
+    ],
+    "keywords": ["link", "symbolic", "symlink", "hard", "shortcut"]
+  },
+  {
+    "name": "cat",
+    "description": "Concatenate files and print to standard output. The most basic command for viewing file contents.",
+    "usage": "cat [OPTION]... [FILE]...",
+    "options": [
+      {"flag": "-n", "description": "Number all output lines"},
+      {"flag": "-b", "description": "Number non-empty output lines"},
+      {"flag": "-s", "description": "Squeeze multiple blank lines into one"},
+      {"flag": "-E", "description": "Display $ at end of each line"}
+    ],
+    "examples": [
+      {"description": "Display file contents", "command": "cat file.txt"},
+      {"description": "Display with line numbers", "command": "cat -n file.txt"},
+      {"description": "Concatenate multiple files", "command": "cat file1.txt file2.txt"}
+    ],
+    "keywords": ["concatenate", "display", "show", "content", "file", "print", "read"]
+  },
+  {
+    "name": "head",
+    "description": "Display the beginning of a file. Shows first 10 lines by default.",
+    "usage": "head [OPTION]... [FILE]...",
+    "options": [
+      {"flag": "-n", "description": "Specify number of lines to show"},
+      {"flag": "-c", "description": "Specify number of bytes to show"},
+      {"flag": "-q", "description": "Don't show filename headers"},
+      {"flag": "-v", "description": "Always show filename headers"}
+    ],
+    "examples": [
+      {"description": "Show first 10 lines", "command": "head file.txt"},
+      {"description": "Show first 20 lines", "command": "head -n 20 file.txt"},
+      {"description": "Show first 100 bytes", "command": "head -c 100 file.txt"}
+    ],
+    "keywords": ["head", "top", "beginning", "first", "lines", "start"]
+  },
+  {
+    "name": "tail",
+    "description": "Display the end of a file. Especially useful for monitoring log files.",
+    "usage": "tail [OPTION]... [FILE]...",
+    "options": [
+      {"flag": "-n", "description": "Specify number of lines to show"},
+      {"flag": "-f", "description": "Follow file changes in real-time"},
+      {"flag": "-c", "description": "Specify number of bytes to show"},
+      {"flag": "--pid", "description": "Exit when specified process terminates"}
+    ],
+    "examples": [
+      {"description": "Show last 10 lines", "command": "tail file.txt"},
+      {"description": "Monitor log in real-time", "command": "tail -f /var/log/syslog"},
+      {"description": "Show last 50 lines", "command": "tail -n 50 file.txt"}
+    ],
+    "keywords": ["tail", "end", "last", "bottom", "follow", "log", "monitor", "watch"]
+  },
+  {
+    "name": "grep",
+    "description": "Search for text patterns in files. Supports advanced searches with regular expressions.",
+    "usage": "grep [OPTION]... PATTERN [FILE]...",
+    "options": [
+      {"flag": "-i", "description": "Case-insensitive search"},
+      {"flag": "-r", "description": "Search directories recursively"},
+      {"flag": "-n", "description": "Show line numbers of matches"},
+      {"flag": "-v", "description": "Show lines that don't match"},
+      {"flag": "-c", "description": "Show count of matching lines"}
+    ],
+    "examples": [
+      {"description": "Search for pattern in file", "command": "grep 'error' log.txt"},
+      {"description": "Case-insensitive search", "command": "grep -i 'warning' log.txt"},
+      {"description": "Recursively search directory", "command": "grep -r 'TODO' src/"}
+    ],
+    "keywords": ["search", "pattern", "text", "find", "regex", "match", "filter"]
+  },
+  {
+    "name": "sed",
+    "description": "Stream editor. Performs text transformation, substitution, and deletion.",
+    "usage": "sed [OPTION]... {script} [FILE]...",
+    "options": [
+      {"flag": "-i", "description": "Edit file in place"},
+      {"flag": "-e", "description": "Add script command"},
+      {"flag": "-n", "description": "Suppress automatic output"},
+      {"flag": "-r", "description": "Use extended regular expressions"}
+    ],
+    "examples": [
+      {"description": "Substitute and display", "command": "sed 's/old/new/g' file.txt"},
+      {"description": "Edit file directly", "command": "sed -i 's/old/new/g' file.txt"},
+      {"description": "Delete specific line", "command": "sed '5d' file.txt"}
+    ],
+    "keywords": ["stream", "editor", "replace", "substitute", "text", "transform", "edit"]
+  },
+  {
+    "name": "awk",
+    "description": "Pattern processing language. Used for text extraction, transformation, and report generation.",
+    "usage": "awk [OPTION]... 'program' [FILE]...",
+    "options": [
+      {"flag": "-F", "description": "Specify field separator"},
+      {"flag": "-v", "description": "Define variable"},
+      {"flag": "-f", "description": "Specify program file"}
+    ],
+    "examples": [
+      {"description": "Extract specific columns", "command": "awk '{print $1, $3}' file.txt"},
+      {"description": "Extract CSV column", "command": "awk -F',' '{print $2}' data.csv"},
+      {"description": "Show lines matching condition", "command": "awk '$3 > 100' data.txt"}
+    ],
+    "keywords": ["awk", "pattern", "text", "processing", "column", "field", "extract"]
+  },
+  {
+    "name": "sort",
+    "description": "Sort lines of text files.",
+    "usage": "sort [OPTION]... [FILE]...",
+    "options": [
+      {"flag": "-n", "description": "Sort numerically"},
+      {"flag": "-r", "description": "Sort in reverse order"},
+      {"flag": "-k", "description": "Specify sort key (column)"},
+      {"flag": "-u", "description": "Remove duplicate lines"},
+      {"flag": "-t", "description": "Specify field separator"}
+    ],
+    "examples": [
+      {"description": "Sort alphabetically", "command": "sort file.txt"},
+      {"description": "Sort numerically", "command": "sort -n numbers.txt"},
+      {"description": "Sort by 3rd column", "command": "sort -k3 data.txt"}
+    ],
+    "keywords": ["sort", "order", "arrange", "alphabetical", "numerical", "rank"]
+  },
+  {
+    "name": "uniq",
+    "description": "Detect or remove duplicate lines. Usually used with sort.",
+    "usage": "uniq [OPTION]... [INPUT [OUTPUT]]",
+    "options": [
+      {"flag": "-c", "description": "Show count of each line occurrence"},
+      {"flag": "-d", "description": "Show only duplicate lines"},
+      {"flag": "-u", "description": "Show only unique lines"},
+      {"flag": "-i", "description": "Case-insensitive comparison"}
+    ],
+    "examples": [
+      {"description": "Remove duplicate lines", "command": "sort file.txt | uniq"},
+      {"description": "Count line occurrences", "command": "sort file.txt | uniq -c"},
+      {"description": "Show only duplicates", "command": "sort file.txt | uniq -d"}
+    ],
+    "keywords": ["unique", "duplicate", "remove", "count", "distinct"]
+  },
+  {
+    "name": "wc",
+    "description": "Count lines, words, and bytes in files.",
+    "usage": "wc [OPTION]... [FILE]...",
+    "options": [
+      {"flag": "-l", "description": "Show line count"},
+      {"flag": "-w", "description": "Show word count"},
+      {"flag": "-c", "description": "Show byte count"},
+      {"flag": "-m", "description": "Show character count"}
+    ],
+    "examples": [
+      {"description": "Show line, word, and byte count", "command": "wc file.txt"},
+      {"description": "Show only line count", "command": "wc -l file.txt"},
+      {"description": "Count across multiple files", "command": "wc -l *.txt"}
+    ],
+    "keywords": ["word", "count", "line", "byte", "character", "statistics"]
+  },
+  {
+    "name": "cut",
+    "description": "Extract specific parts from each line of a file.",
+    "usage": "cut [OPTION]... [FILE]...",
+    "options": [
+      {"flag": "-d", "description": "Specify field delimiter"},
+      {"flag": "-f", "description": "Specify field numbers to extract"},
+      {"flag": "-c", "description": "Specify character positions to extract"},
+      {"flag": "-b", "description": "Specify byte positions to extract"}
+    ],
+    "examples": [
+      {"description": "Extract 2nd column from CSV", "command": "cut -d',' -f2 data.csv"},
+      {"description": "Extract first 10 characters", "command": "cut -c1-10 file.txt"},
+      {"description": "Extract multiple fields", "command": "cut -d':' -f1,3 /etc/passwd"}
+    ],
+    "keywords": ["cut", "extract", "column", "field", "character", "slice"]
+  },
+  {
+    "name": "tr",
+    "description": "Translate or delete characters. Used for case conversion and more.",
+    "usage": "tr [OPTION]... SET1 [SET2]",
+    "options": [
+      {"flag": "-d", "description": "Delete characters in SET1"},
+      {"flag": "-s", "description": "Squeeze repeated characters to single"},
+      {"flag": "-c", "description": "Use complement of SET1"}
+    ],
+    "examples": [
+      {"description": "Convert lowercase to uppercase", "command": "echo 'hello' | tr 'a-z' 'A-Z'"},
+      {"description": "Delete specific characters", "command": "echo 'hello123' | tr -d '0-9'"},
+      {"description": "Squeeze multiple spaces to one", "command": "echo 'hello   world' | tr -s ' '"}
+    ],
+    "keywords": ["translate", "convert", "delete", "character", "transform", "case"]
+  },
+  {
+    "name": "ps",
+    "description": "Display snapshot of running processes. View programs running on the system.",
+    "usage": "ps [OPTION]...",
+    "options": [
+      {"flag": "-e", "description": "Show all processes"},
+      {"flag": "-f", "description": "Full format display"},
+      {"flag": "-u", "description": "User-oriented format"},
+      {"flag": "aux", "description": "Show all user processes in detail"}
+    ],
+    "examples": [
+      {"description": "Show all processes", "command": "ps aux"},
+      {"description": "Search for specific process", "command": "ps aux | grep nginx"},
+      {"description": "Show process tree", "command": "ps -ef --forest"}
+    ],
+    "keywords": ["process", "status", "running", "list", "task", "job"]
+  },
+  {
+    "name": "top",
+    "description": "Display system processes in real-time. Monitor CPU and memory usage.",
+    "usage": "top [OPTION]...",
+    "options": [
+      {"flag": "-d", "description": "Set update interval in seconds"},
+      {"flag": "-p", "description": "Monitor specific process IDs"},
+      {"flag": "-u", "description": "Show processes for specific user"},
+      {"flag": "-n", "description": "Exit after specified number of updates"}
+    ],
+    "examples": [
+      {"description": "Monitor processes in real-time", "command": "top"},
+      {"description": "Update every 5 seconds", "command": "top -d 5"},
+      {"description": "Show processes for specific user", "command": "top -u username"}
+    ],
+    "keywords": ["monitor", "process", "cpu", "memory", "realtime", "performance"]
+  },
+  {
+    "name": "kill",
+    "description": "Send signals to processes. Primarily used to terminate processes.",
+    "usage": "kill [OPTION]... PID...",
+    "options": [
+      {"flag": "-9", "description": "Send SIGKILL (force terminate)"},
+      {"flag": "-15", "description": "Send SIGTERM (default terminate)"},
+      {"flag": "-l", "description": "List signal names"},
+      {"flag": "-s", "description": "Specify signal to send"}
+    ],
+    "examples": [
+      {"description": "Terminate process", "command": "kill 1234"},
+      {"description": "Force terminate process", "command": "kill -9 1234"},
+      {"description": "List all signals", "command": "kill -l"}
+    ],
+    "keywords": ["kill", "process", "terminate", "signal", "stop", "end"]
+  },
+  {
+    "name": "chmod",
+    "description": "Change file and directory access permissions.",
+    "usage": "chmod [OPTION]... MODE FILE...",
+    "options": [
+      {"flag": "-R", "description": "Change directories recursively"},
+      {"flag": "-v", "description": "Show changes being made"},
+      {"flag": "-c", "description": "Show only when changes are made"},
+      {"flag": "--reference", "description": "Set permissions to match reference file"}
+    ],
+    "examples": [
+      {"description": "Add execute permission", "command": "chmod +x script.sh"},
+      {"description": "Set permissions numerically", "command": "chmod 755 script.sh"},
+      {"description": "Change directory recursively", "command": "chmod -R 644 /var/www/html/"}
+    ],
+    "keywords": ["chmod", "permission", "access", "mode", "rights", "security"]
+  },
+  {
+    "name": "chown",
+    "description": "Change file and directory owner.",
+    "usage": "chown [OPTION]... OWNER[:GROUP] FILE...",
+    "options": [
+      {"flag": "-R", "description": "Change directories recursively"},
+      {"flag": "-v", "description": "Show changes being made"},
+      {"flag": "-c", "description": "Show only when changes are made"},
+      {"flag": "--reference", "description": "Set owner to match reference file"}
+    ],
+    "examples": [
+      {"description": "Change owner", "command": "chown user file.txt"},
+      {"description": "Change owner and group", "command": "chown user:group file.txt"},
+      {"description": "Change directory recursively", "command": "chown -R www-data:www-data /var/www/"}
+    ],
+    "keywords": ["chown", "owner", "ownership", "user", "group", "change"]
+  },
+  {
+    "name": "sudo",
+    "description": "Execute commands as another user (usually root). Used for administrative tasks.",
+    "usage": "sudo [OPTION]... COMMAND",
+    "options": [
+      {"flag": "-u", "description": "Run as specified user"},
+      {"flag": "-i", "description": "Start login shell"},
+      {"flag": "-s", "description": "Start shell"},
+      {"flag": "-l", "description": "List allowed commands"}
+    ],
+    "examples": [
+      {"description": "Run command as root", "command": "sudo apt update"},
+      {"description": "Start root shell", "command": "sudo -i"},
+      {"description": "Run as different user", "command": "sudo -u www-data command"}
+    ],
+    "keywords": ["sudo", "superuser", "root", "admin", "privilege", "administrator"]
+  },
+  {
+    "name": "tar",
+    "description": "Archive files. Combine multiple files into one or compress/extract archives.",
+    "usage": "tar [OPTION]... [FILE]...",
+    "options": [
+      {"flag": "-c", "description": "Create new archive"},
+      {"flag": "-x", "description": "Extract archive"},
+      {"flag": "-v", "description": "Show files being processed"},
+      {"flag": "-f", "description": "Specify archive filename"},
+      {"flag": "-z", "description": "Use gzip compression"}
+    ],
+    "examples": [
+      {"description": "Create tar.gz archive", "command": "tar -czvf archive.tar.gz directory/"},
+      {"description": "Extract tar.gz archive", "command": "tar -xzvf archive.tar.gz"},
+      {"description": "List archive contents", "command": "tar -tzvf archive.tar.gz"}
+    ],
+    "keywords": ["tar", "archive", "compress", "extract", "backup", "pack", "bundle"]
+  },
+  {
+    "name": "gzip",
+    "description": "Compress files using gzip format. Widely used for its high compression ratio.",
+    "usage": "gzip [OPTION]... [FILE]...",
+    "options": [
+      {"flag": "-d", "description": "Decompress files"},
+      {"flag": "-k", "description": "Keep original files"},
+      {"flag": "-v", "description": "Show compression ratio"},
+      {"flag": "-9", "description": "Maximum compression"}
+    ],
+    "examples": [
+      {"description": "Compress file", "command": "gzip file.txt"},
+      {"description": "Compress keeping original", "command": "gzip -k file.txt"},
+      {"description": "Maximum compression", "command": "gzip -9 largefile.txt"}
+    ],
+    "keywords": ["gzip", "compress", "zip", "archive", "shrink"]
+  },
+  {
+    "name": "zip",
+    "description": "Compress files using zip format. Highly compatible with Windows.",
+    "usage": "zip [OPTION]... ARCHIVE FILE...",
+    "options": [
+      {"flag": "-r", "description": "Recursively compress directories"},
+      {"flag": "-e", "description": "Encrypt with password"},
+      {"flag": "-9", "description": "Maximum compression"},
+      {"flag": "-q", "description": "Quiet mode (suppress output)"}
+    ],
+    "examples": [
+      {"description": "Compress files", "command": "zip archive.zip file1.txt file2.txt"},
+      {"description": "Compress directory", "command": "zip -r archive.zip directory/"},
+      {"description": "Compress with password", "command": "zip -e secure.zip sensitive.txt"}
+    ],
+    "keywords": ["zip", "compress", "archive", "package", "bundle"]
+  },
+  {
+    "name": "unzip",
+    "description": "Extract zip archives.",
+    "usage": "unzip [OPTION]... FILE.zip",
+    "options": [
+      {"flag": "-d", "description": "Specify destination directory"},
+      {"flag": "-l", "description": "List archive contents"},
+      {"flag": "-o", "description": "Overwrite without prompting"},
+      {"flag": "-q", "description": "Quiet mode (suppress output)"}
+    ],
+    "examples": [
+      {"description": "Extract zip file", "command": "unzip archive.zip"},
+      {"description": "Extract to specific directory", "command": "unzip archive.zip -d /path/to/dir/"},
+      {"description": "List contents", "command": "unzip -l archive.zip"}
+    ],
+    "keywords": ["unzip", "extract", "decompress", "archive", "unpack"]
+  },
+  {
+    "name": "ssh",
+    "description": "Securely connect to remote hosts. Encrypted communication for remote operations.",
+    "usage": "ssh [OPTION]... [user@]hostname [command]",
+    "options": [
+      {"flag": "-p", "description": "Specify connection port"},
+      {"flag": "-i", "description": "Specify private key file"},
+      {"flag": "-L", "description": "Set up local port forwarding"},
+      {"flag": "-v", "description": "Verbose mode (for debugging)"}
+    ],
+    "examples": [
+      {"description": "Connect to remote host", "command": "ssh user@hostname"},
+      {"description": "Connect on specific port", "command": "ssh -p 2222 user@hostname"},
+      {"description": "Execute remote command", "command": "ssh user@hostname 'ls -la'"}
+    ],
+    "keywords": ["ssh", "remote", "connect", "secure", "shell", "login"]
+  },
+  {
+    "name": "scp",
+    "description": "Copy files between hosts using SSH.",
+    "usage": "scp [OPTION]... SOURCE... DESTINATION",
+    "options": [
+      {"flag": "-r", "description": "Recursively copy directories"},
+      {"flag": "-P", "description": "Specify connection port"},
+      {"flag": "-i", "description": "Specify private key file"},
+      {"flag": "-v", "description": "Verbose mode"}
+    ],
+    "examples": [
+      {"description": "Copy file to remote", "command": "scp file.txt user@hostname:/path/"},
+      {"description": "Copy file from remote", "command": "scp user@hostname:/path/file.txt ."},
+      {"description": "Recursively copy directory", "command": "scp -r dir/ user@hostname:/path/"}
+    ],
+    "keywords": ["scp", "copy", "remote", "secure", "transfer", "upload", "download"]
+  },
+  {
+    "name": "curl",
+    "description": "Transfer data from URLs. Used for API testing and file downloads.",
+    "usage": "curl [OPTION]... URL",
+    "options": [
+      {"flag": "-o", "description": "Save output to file"},
+      {"flag": "-O", "description": "Save with URL filename"},
+      {"flag": "-X", "description": "Specify HTTP method"},
+      {"flag": "-H", "description": "Add header"},
+      {"flag": "-d", "description": "Specify POST data"}
+    ],
+    "examples": [
+      {"description": "Fetch URL content", "command": "curl https://example.com"},
+      {"description": "Download file", "command": "curl -O https://example.com/file.zip"},
+      {"description": "Send POST request", "command": "curl -X POST -d 'data=value' https://api.example.com"}
+    ],
+    "keywords": ["curl", "http", "download", "api", "request", "transfer", "fetch"]
+  },
+  {
+    "name": "wget",
+    "description": "Download files from web. Supports recursive downloads and resume capability.",
+    "usage": "wget [OPTION]... URL...",
+    "options": [
+      {"flag": "-O", "description": "Specify output filename"},
+      {"flag": "-c", "description": "Resume interrupted download"},
+      {"flag": "-r", "description": "Download recursively"},
+      {"flag": "-q", "description": "Quiet mode (suppress output)"}
+    ],
+    "examples": [
+      {"description": "Download file", "command": "wget https://example.com/file.zip"},
+      {"description": "Resume download", "command": "wget -c https://example.com/largefile.iso"},
+      {"description": "Save with different name", "command": "wget -O myfile.zip https://example.com/file.zip"}
+    ],
+    "keywords": ["wget", "download", "web", "file", "retrieve", "fetch"]
+  },
+  {
+    "name": "ping",
+    "description": "Test network host reachability. Used for connection testing and latency measurement.",
+    "usage": "ping [OPTION]... DESTINATION",
+    "options": [
+      {"flag": "-c", "description": "Specify number of packets to send"},
+      {"flag": "-i", "description": "Set interval between packets in seconds"},
+      {"flag": "-t", "description": "Set TTL value"},
+      {"flag": "-W", "description": "Set response timeout in seconds"}
+    ],
+    "examples": [
+      {"description": "Check host connectivity", "command": "ping google.com"},
+      {"description": "Send only 5 pings", "command": "ping -c 5 192.168.1.1"},
+      {"description": "Ping every 2 seconds", "command": "ping -i 2 example.com"}
+    ],
+    "keywords": ["ping", "network", "connection", "test", "latency", "reachability"]
+  },
+  {
+    "name": "df",
+    "description": "Display filesystem disk space usage. Check free space on partitions.",
+    "usage": "df [OPTION]... [FILE]...",
+    "options": [
+      {"flag": "-h", "description": "Human-readable format"},
+      {"flag": "-T", "description": "Show filesystem type"},
+      {"flag": "-i", "description": "Show inode information"},
+      {"flag": "-a", "description": "Show all filesystems"}
+    ],
+    "examples": [
+      {"description": "Show disk usage", "command": "df -h"},
+      {"description": "Show with filesystem type", "command": "df -hT"},
+      {"description": "Show specific path info", "command": "df -h /home"}
+    ],
+    "keywords": ["disk", "space", "filesystem", "usage", "free", "storage"]
+  },
+  {
+    "name": "du",
+    "description": "Estimate file and directory disk usage.",
+    "usage": "du [OPTION]... [FILE]...",
+    "options": [
+      {"flag": "-h", "description": "Human-readable format"},
+      {"flag": "-s", "description": "Show only total"},
+      {"flag": "-d", "description": "Set depth level to display"},
+      {"flag": "-a", "description": "Include files"}
+    ],
+    "examples": [
+      {"description": "Show directory size", "command": "du -sh /home/user"},
+      {"description": "Show subdirectory sizes", "command": "du -h --max-depth=1"},
+      {"description": "Sort by size", "command": "du -h | sort -hr"}
+    ],
+    "keywords": ["disk", "usage", "size", "directory", "file", "space"]
+  },
+  {
+    "name": "free",
+    "description": "Display system memory and swap usage.",
+    "usage": "free [OPTION]...",
+    "options": [
+      {"flag": "-h", "description": "Human-readable format"},
+      {"flag": "-m", "description": "Show in megabytes"},
+      {"flag": "-g", "description": "Show in gigabytes"},
+      {"flag": "-s", "description": "Repeat at specified interval"}
+    ],
+    "examples": [
+      {"description": "Show memory usage", "command": "free -h"},
+      {"description": "Monitor every 5 seconds", "command": "free -h -s 5"},
+      {"description": "Show in megabytes", "command": "free -m"}
+    ],
+    "keywords": ["memory", "ram", "swap", "usage", "free", "available"]
+  },
+  {
+    "name": "man",
+    "description": "Display manual pages for commands. View detailed help information.",
+    "usage": "man [OPTION]... [SECTION] PAGE...",
+    "options": [
+      {"flag": "-k", "description": "Search manuals by keyword"},
+      {"flag": "-f", "description": "Show short description"},
+      {"flag": "-a", "description": "Show all matching pages"}
+    ],
+    "examples": [
+      {"description": "Show command manual", "command": "man ls"},
+      {"description": "Search manuals by keyword", "command": "man -k copy"},
+      {"description": "Show config file manual", "command": "man 5 passwd"}
+    ],
+    "keywords": ["man", "manual", "help", "documentation", "reference", "guide"]
+  },
+  {
+    "name": "echo",
+    "description": "Display text or variable values. Used for output in scripts.",
+    "usage": "echo [OPTION]... [STRING]...",
+    "options": [
+      {"flag": "-n", "description": "Do not output trailing newline"},
+      {"flag": "-e", "description": "Interpret escape sequences"},
+      {"flag": "-E", "description": "Do not interpret escape sequences"}
+    ],
+    "examples": [
+      {"description": "Display text", "command": "echo 'Hello, World!'"},
+      {"description": "Display variable value", "command": "echo $HOME"},
+      {"description": "Display without newline", "command": "echo -n 'No newline'"}
+    ],
+    "keywords": ["echo", "print", "display", "output", "text", "write"]
+  },
+  {
+    "name": "history",
+    "description": "Display command history. View and re-execute past commands.",
+    "usage": "history [OPTION]... [N]",
+    "options": [
+      {"flag": "-c", "description": "Clear history"},
+      {"flag": "-d", "description": "Delete specific history entry"},
+      {"flag": "-w", "description": "Write history to file"}
+    ],
+    "examples": [
+      {"description": "Show history", "command": "history"},
+      {"description": "Show last 10 commands", "command": "history 10"},
+      {"description": "Search history", "command": "history | grep ssh"}
+    ],
+    "keywords": ["history", "command", "past", "previous", "recent"]
+  },
+  {
+    "name": "less",
+    "description": "View file one screen at a time. Convenient for viewing large files.",
+    "usage": "less [OPTION]... [FILE]...",
+    "options": [
+      {"flag": "-N", "description": "Show line numbers"},
+      {"flag": "-S", "description": "Don't wrap long lines"},
+      {"flag": "-i", "description": "Case-insensitive search"},
+      {"flag": "+F", "description": "Follow file like tail -f"}
+    ],
+    "examples": [
+      {"description": "View file", "command": "less file.txt"},
+      {"description": "View with line numbers", "command": "less -N file.txt"},
+      {"description": "View from pipe", "command": "cat largefile.txt | less"}
+    ],
+    "keywords": ["less", "view", "pager", "scroll", "read", "browse"]
+  },
+  {
+    "name": "diff",
+    "description": "Compare files and show differences.",
+    "usage": "diff [OPTION]... FILE1 FILE2",
+    "options": [
+      {"flag": "-u", "description": "Unified format output"},
+      {"flag": "-r", "description": "Compare directories recursively"},
+      {"flag": "-q", "description": "Report only whether files differ"},
+      {"flag": "-i", "description": "Ignore case differences"}
+    ],
+    "examples": [
+      {"description": "Compare two files", "command": "diff file1.txt file2.txt"},
+      {"description": "Compare in unified format", "command": "diff -u original.txt modified.txt"},
+      {"description": "Compare directories", "command": "diff -r dir1/ dir2/"}
+    ],
+    "keywords": ["diff", "compare", "difference", "file", "changes"]
+  },
+  {
+    "name": "rsync",
+    "description": "Efficiently sync files and directories. Ideal for backups with differential transfer.",
+    "usage": "rsync [OPTION]... SOURCE... DEST",
+    "options": [
+      {"flag": "-a", "description": "Archive mode (preserve attributes)"},
+      {"flag": "-v", "description": "Verbose output"},
+      {"flag": "-z", "description": "Compress data during transfer"},
+      {"flag": "--delete", "description": "Delete files not in source"},
+      {"flag": "-n", "description": "Dry run (simulate only)"}
+    ],
+    "examples": [
+      {"description": "Sync directories", "command": "rsync -av src/ dest/"},
+      {"description": "Sync to remote", "command": "rsync -avz dir/ user@host:/path/"},
+      {"description": "Sync with deletion", "command": "rsync -av --delete src/ dest/"}
+    ],
+    "keywords": ["rsync", "sync", "backup", "copy", "mirror", "transfer"]
+  },
+  {
+    "name": "which",
+    "description": "Show full path of command executables.",
+    "usage": "which [OPTION]... COMMAND...",
+    "options": [
+      {"flag": "-a", "description": "Show all matches in PATH"}
+    ],
+    "examples": [
+      {"description": "Show command path", "command": "which python"},
+      {"description": "Show all paths", "command": "which -a python"},
+      {"description": "Show multiple command paths", "command": "which ls cat grep"}
+    ],
+    "keywords": ["which", "path", "location", "executable", "find", "where"]
+  },
+  {
+    "name": "xargs",
+    "description": "Build and execute commands from standard input. Use with pipes.",
+    "usage": "xargs [OPTION]... [COMMAND]",
+    "options": [
+      {"flag": "-I", "description": "Specify replacement string"},
+      {"flag": "-n", "description": "Specify max arguments per command"},
+      {"flag": "-P", "description": "Set parallel execution count"},
+      {"flag": "-0", "description": "Use NUL as separator"}
+    ],
+    "examples": [
+      {"description": "Delete files", "command": "find . -name '*.tmp' | xargs rm"},
+      {"description": "Execute on each file", "command": "ls *.txt | xargs -I {} cp {} {}.bak"},
+      {"description": "Parallel execution", "command": "cat urls.txt | xargs -P 4 wget"}
+    ],
+    "keywords": ["xargs", "pipe", "execute", "command", "build", "arguments"]
+  },
+  {
+    "name": "tee",
+    "description": "Send output to both standard output and files.",
+    "usage": "tee [OPTION]... [FILE]...",
+    "options": [
+      {"flag": "-a", "description": "Append to file"},
+      {"flag": "-i", "description": "Ignore interrupt signals"}
+    ],
+    "examples": [
+      {"description": "Save output to file too", "command": "ls -la | tee output.txt"},
+      {"description": "Append to file", "command": "echo 'new line' | tee -a log.txt"},
+      {"description": "Output to multiple files", "command": "command | tee file1.txt file2.txt"}
+    ],
+    "keywords": ["tee", "output", "file", "redirect", "pipe", "split"]
+  }
+]

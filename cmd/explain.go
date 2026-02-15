@@ -13,21 +13,21 @@ import (
 	"github.com/spf13/cobra"
 )
 
-// dataFilePath returns the path to the commands.json data file.
-// It looks for the file relative to the executable location.
-func dataFilePath() string {
-	// Try to find data file relative to executable
+// getBaseDir returns the base directory for data files.
+// It first tries relative to the executable, then falls back to current directory.
+func getBaseDir() string {
+	// Try to find data directory relative to executable
 	execPath, err := os.Executable()
 	if err == nil {
 		execDir := filepath.Dir(execPath)
-		dataPath := filepath.Join(execDir, "data", "commands.json")
-		if _, err := os.Stat(dataPath); err == nil {
-			return dataPath
+		dataDir := filepath.Join(execDir, "data")
+		if _, err := os.Stat(dataDir); err == nil {
+			return execDir
 		}
 	}
 
 	// Fallback to current directory
-	return "data/commands.json"
+	return "."
 }
 
 // findCommand searches for a command by name in the given slice.
@@ -94,9 +94,10 @@ Example:
 	Args: cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		commandName := args[0]
+		lang := GetLanguage()
 
-		// Load commands from data file
-		commands, err := models.LoadCommands(dataFilePath())
+		// Load commands for the current language (with fallback to English)
+		commands, err := models.LoadCommandsForLang(lang, getBaseDir())
 		if err != nil {
 			return fmt.Errorf("failed to load command database: %w", err)
 		}
@@ -104,21 +105,21 @@ Example:
 		// Find the requested command
 		command, found := findCommand(commands, commandName)
 		if !found {
-			formatter.PrintError(fmt.Sprintf("コマンド '%s' が見つかりませんでした。", commandName))
+			formatter.PrintError(fmt.Sprintf(formatter.T("error.not_found", lang)+": '%s'", commandName))
 
 			// Try fuzzy search to suggest similar commands
 			suggestions := findSimilarCommands(commands, commandName)
 			if len(suggestions) > 0 {
-				formatter.PrintSuggestions(suggestions)
-				formatter.PrintInfo(fmt.Sprintf("'lexi explain %s' を試してみてください。", suggestions[0]))
+				formatter.PrintSuggestionsL(suggestions, lang)
+				formatter.PrintInfo(fmt.Sprintf(formatter.T("help.try_explain", lang), suggestions[0]))
 			} else {
-				formatter.PrintInfo(fmt.Sprintf("'lexi search %s' で関連コマンドを検索してみてください。", commandName))
+				formatter.PrintInfo(fmt.Sprintf(formatter.T("help.try_search", lang), commandName))
 			}
 			os.Exit(1)
 		}
 
-		// Format the command information
-		output := formatter.FormatCommand(command)
+		// Format the command information with language-aware headers
+		output := formatter.FormatCommandL(command, lang)
 
 		// Display with pager if needed
 		return pager.Display(output)

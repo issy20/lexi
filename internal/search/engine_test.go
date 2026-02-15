@@ -446,3 +446,215 @@ func TestSearch_FuzzyMatch_CommonTypos(t *testing.T) {
 		}
 	}
 }
+
+// --- Cross-Language Search Tests ---
+// These tests verify that English keywords work correctly with Japanese command data
+
+// TestCrossLanguageSearch_EnglishKeywordInJapaneseData tests English keywords against Japanese command descriptions
+func TestCrossLanguageSearch_EnglishKeywordInJapaneseData(t *testing.T) {
+	// Simulates Japanese command data with English keywords mixed in
+	commands := []models.Command{
+		{
+			Name:        "ls",
+			Description: "ディレクトリの内容を一覧表示します",
+			Keywords:    []string{"list", "ファイル一覧", "directory", "ディレクトリ"},
+		},
+		{
+			Name:        "grep",
+			Description: "パターンを検索します",
+			Keywords:    []string{"search", "検索", "pattern", "パターン"},
+		},
+		{
+			Name:        "cat",
+			Description: "ファイルを連結して表示します",
+			Keywords:    []string{"concatenate", "連結", "display", "表示"},
+		},
+	}
+
+	// Test English keyword "list" finds ls command
+	results := Search(commands, []string{"list"})
+	if len(results) == 0 {
+		t.Fatal("Expected to find 'ls' with English keyword 'list'")
+	}
+	if results[0].Command.Name != "ls" {
+		t.Errorf("Expected 'ls', got '%s'", results[0].Command.Name)
+	}
+
+	// Test English keyword "search" finds grep command
+	results = Search(commands, []string{"search"})
+	if len(results) == 0 {
+		t.Fatal("Expected to find 'grep' with English keyword 'search'")
+	}
+	if results[0].Command.Name != "grep" {
+		t.Errorf("Expected 'grep', got '%s'", results[0].Command.Name)
+	}
+
+	// Test English keyword "display" finds cat command
+	results = Search(commands, []string{"display"})
+	if len(results) == 0 {
+		t.Fatal("Expected to find 'cat' with English keyword 'display'")
+	}
+	if results[0].Command.Name != "cat" {
+		t.Errorf("Expected 'cat', got '%s'", results[0].Command.Name)
+	}
+}
+
+// TestCrossLanguageSearch_JapaneseKeywordInJapaneseData tests Japanese keywords work correctly
+func TestCrossLanguageSearch_JapaneseKeywordInJapaneseData(t *testing.T) {
+	commands := []models.Command{
+		{
+			Name:        "ls",
+			Description: "ディレクトリの内容を一覧表示します",
+			Keywords:    []string{"list", "ファイル一覧", "directory", "ディレクトリ"},
+		},
+		{
+			Name:        "grep",
+			Description: "パターンを検索します",
+			Keywords:    []string{"search", "検索", "pattern", "パターン"},
+		},
+	}
+
+	// Test Japanese keyword "検索" finds grep command
+	results := Search(commands, []string{"検索"})
+	if len(results) == 0 {
+		t.Fatal("Expected to find 'grep' with Japanese keyword '検索'")
+	}
+	if results[0].Command.Name != "grep" {
+		t.Errorf("Expected 'grep', got '%s'", results[0].Command.Name)
+	}
+
+	// Test Japanese keyword "ディレクトリ" finds ls command
+	results = Search(commands, []string{"ディレクトリ"})
+	if len(results) == 0 {
+		t.Fatal("Expected to find 'ls' with Japanese keyword 'ディレクトリ'")
+	}
+	if results[0].Command.Name != "ls" {
+		t.Errorf("Expected 'ls', got '%s'", results[0].Command.Name)
+	}
+}
+
+// TestCrossLanguageSearch_MixedLanguageKeywords tests AND search with mixed language keywords
+func TestCrossLanguageSearch_MixedLanguageKeywords(t *testing.T) {
+	commands := []models.Command{
+		{
+			Name:        "ls",
+			Description: "ディレクトリの内容を一覧表示します",
+			Keywords:    []string{"list", "ファイル一覧", "directory", "ディレクトリ"},
+		},
+		{
+			Name:        "find",
+			Description: "ファイルを検索します",
+			Keywords:    []string{"search", "検索", "ファイル"},
+		},
+	}
+
+	// Test AND search with English "directory" and Japanese "一覧" - only ls should match
+	results := Search(commands, []string{"directory", "一覧"})
+	if len(results) != 1 {
+		t.Fatalf("Expected 1 result for mixed language AND search, got %d", len(results))
+	}
+	if results[0].Command.Name != "ls" {
+		t.Errorf("Expected 'ls', got '%s'", results[0].Command.Name)
+	}
+}
+
+// TestCrossLanguageSearch_EnglishCommandNameWithJapaneseKeywords tests command name search works
+func TestCrossLanguageSearch_EnglishCommandNameWithJapaneseKeywords(t *testing.T) {
+	commands := []models.Command{
+		{
+			Name:        "chmod",
+			Description: "ファイルのパーミッションを変更します",
+			Keywords:    []string{"permission", "パーミッション", "権限"},
+		},
+		{
+			Name:        "chown",
+			Description: "ファイルの所有者を変更します",
+			Keywords:    []string{"owner", "所有者"},
+		},
+	}
+
+	// Test exact command name match still works
+	results := Search(commands, []string{"chmod"})
+	if len(results) == 0 {
+		t.Fatal("Expected to find 'chmod' by exact name match")
+	}
+	if results[0].Command.Name != "chmod" {
+		t.Errorf("Expected 'chmod', got '%s'", results[0].Command.Name)
+	}
+
+	// Should have high score for exact name match
+	if results[0].Score < 100 {
+		t.Errorf("Expected score >= 100 for exact name match, got %d", results[0].Score)
+	}
+}
+
+// TestCrossLanguageSearch_PartialJapaneseKeyword tests partial matching works with Japanese
+func TestCrossLanguageSearch_PartialJapaneseKeyword(t *testing.T) {
+	commands := []models.Command{
+		{
+			Name:        "ls",
+			Description: "ディレクトリの内容を一覧表示します",
+			Keywords:    []string{"list", "ファイル一覧", "directory"},
+		},
+	}
+
+	// Test partial match on Japanese description "一覧表示"
+	results := Search(commands, []string{"一覧"})
+	if len(results) == 0 {
+		t.Fatal("Expected to find 'ls' with partial Japanese keyword '一覧'")
+	}
+	if results[0].Command.Name != "ls" {
+		t.Errorf("Expected 'ls', got '%s'", results[0].Command.Name)
+	}
+}
+
+// TestCrossLanguageSearch_BilingualKeywordDataset tests realistic bilingual command data
+func TestCrossLanguageSearch_BilingualKeywordDataset(t *testing.T) {
+	// Realistic data structure matching actual commands.json format
+	commands := []models.Command{
+		{
+			Name:        "grep",
+			Description: "ファイル内のパターンを検索します。正規表現をサポートしています。",
+			Usage:       "grep [OPTIONS] PATTERN [FILE...]",
+			Keywords:    []string{"search", "検索", "pattern", "パターン", "find", "探す", "filter", "フィルタ"},
+		},
+		{
+			Name:        "find",
+			Description: "ディレクトリ階層からファイルを検索します。",
+			Usage:       "find [PATH] [OPTIONS]",
+			Keywords:    []string{"search", "検索", "locate", "探す", "file", "ファイル"},
+		},
+		{
+			Name:        "sed",
+			Description: "ストリームエディタ。テキストの置換や編集を行います。",
+			Usage:       "sed [OPTIONS] SCRIPT [FILE...]",
+			Keywords:    []string{"replace", "置換", "edit", "編集", "text", "テキスト"},
+		},
+	}
+
+	testCases := []struct {
+		keyword  string
+		expected string
+		desc     string
+	}{
+		{"search", "grep", "English keyword 'search' should find grep (first due to exact keyword match)"},
+		{"検索", "grep", "Japanese keyword '検索' should find grep"},
+		{"pattern", "grep", "English keyword 'pattern' should find grep"},
+		{"パターン", "grep", "Japanese keyword 'パターン' should find grep"},
+		{"replace", "sed", "English keyword 'replace' should find sed"},
+		{"置換", "sed", "Japanese keyword '置換' should find sed"},
+		{"locate", "find", "English keyword 'locate' should find find"},
+	}
+
+	for _, tc := range testCases {
+		t.Run(tc.desc, func(t *testing.T) {
+			results := Search(commands, []string{tc.keyword})
+			if len(results) == 0 {
+				t.Fatalf("Expected to find '%s' with keyword '%s'", tc.expected, tc.keyword)
+			}
+			if results[0].Command.Name != tc.expected {
+				t.Errorf("Expected '%s', got '%s'", tc.expected, results[0].Command.Name)
+			}
+		})
+	}
+}
