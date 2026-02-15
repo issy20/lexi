@@ -1,6 +1,6 @@
 {
   "filePath": ".spec-workflow/specs/search-command/tasks.md",
-  "currentVersion": 2,
+  "currentVersion": 3,
   "snapshots": [
     {
       "version": 1,
@@ -17,6 +17,14 @@
       "trigger": "approved",
       "approvalId": "approval_1770901757980_zz5dcqnar",
       "approvalTitle": "逆引きコマンド(search)のタスク (Tasks for Search Command)"
+    },
+    {
+      "version": 3,
+      "filename": "snapshot-003.json",
+      "timestamp": "2026-02-14T14:22:12.961Z",
+      "trigger": "approved",
+      "approvalId": "approval_1771077721821_ib02qn2w6",
+      "approvalTitle": "Task更新 (search-command): クロスランゲージ検索対応"
     }
   ]
 }

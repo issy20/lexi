@@ -1,6 +1,6 @@
 {
   "filePath": ".spec-workflow/specs/command-enrichment/tasks.md",
-  "currentVersion": 2,
+  "currentVersion": 3,
   "snapshots": [
     {
       "version": 1,
@@ -17,6 +17,14 @@
       "trigger": "approved",
       "approvalId": "approval_1770972533134_noehx2dfi",
       "approvalTitle": "コマンドデータの拡充に関するタスク (Tasks for Command Enrichment)"
+    },
+    {
+      "version": 3,
+      "filename": "snapshot-003.json",
+      "timestamp": "2026-02-14T14:21:01.176Z",
+      "trigger": "approved",
+      "approvalId": "approval_1771077721943_hscxgse0n",
+      "approvalTitle": "Task更新 (command-enrichment): 多言語データ拡充手順"
     }
   ]
 }

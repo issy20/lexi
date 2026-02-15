@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1771078861176_ks5qjpbfp",
+  "approvalId": "approval_1771077721943_hscxgse0n",
+  "approvalTitle": "Task更新 (command-enrichment): 多言語データ拡充手順",
+  "version": 3,
+  "timestamp": "2026-02-14T14:21:01.176Z",
+  "trigger": "approved",
+  "status": "pending",
+  "content": "# タスク一覧 (Tasks Document) - command-enrichment (Updated)\n\n- [x] 1. データバリデーションテストの作成\n- [x] 2. ファイル・ディレクトリ操作およびテキスト処理コマンドの追加\n- [x] 3. システム管理、ネットワーク、およびその他の重要コマンドの追加\n- [x] 4. 最終バリデーションと検索性の検証\n\n- [ ] 5. データの多言語分離と拡充 [Refactor]\n  - File: `data/ja/commands.json`, `data/en/commands.json`\n  - 既存のデータを `en` と `ja` に適切に分離・翻訳し、それぞれのディレクトリに配置する\n  - 日本語データには英語キーワードを積極的に追加する\n  - 目的: 多言語サポートのための実データを準備する\n  - _Leverage: なし_\n  - _Requirements: 1, 2, 3_\n  - _Prompt: Implement the task for spec command-enrichment, first run spec-workflow-guide to get the workflow guide then implement the task: Role: Localization Expert | Task: Split and translate the existing command data into 'data/ja/commands.json' and 'data/en/commands.json'. Ensure 'ja' entries contain relevant English keywords | Success: Both language files are populated and valid._\n\n- [ ] 6. 多言語データ整合性テストの更新 [Refactor]\n  - File: `internal/models/data_test.go`\n  - 両方のディレクトリの JSON ファイルを検証するようにテストを更新する\n  - 目的: 複数ファイル運用時のデータ品質を維持する\n  - _Leverage: internal/models/data_test.go_\n  - _Requirements: 2_\n  - _Prompt: Implement the task for spec command-enrichment, first run spec-workflow-guide to get the workflow guide then implement the task: Role: QA Engineer | Task: Update the data validation tests to check both 'data/ja/commands.json' and 'data/en/commands.json'. Verify that they have consistent structures | Success: Validation tests cover all data files._\n",
+  "fileStats": {
+    "size": 1923,
+    "lines": 24,
+    "lastModified": "2026-02-14T12:59:09.493Z"
+  },
+  "comments": []
+}

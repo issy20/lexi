@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1771078836871_7n935d40s",
+  "approvalId": "approval_1771077737746_8jcue9yt8",
+  "approvalTitle": "Task更新 (core-models): 多言語データロード対応",
+  "version": 3,
+  "timestamp": "2026-02-14T14:20:36.871Z",
+  "trigger": "approved",
+  "status": "pending",
+  "content": "# タスク一覧 (Tasks Document) - core-models (Updated)\n\n- [x] 1. データ構造（構造体）の定義\n- [x] 2. データ読み込みロジックの実装\n- [x] 3. ユニットテストの実装\n\n- [ ] 4. 多言語対応のための読み込みロジック更新 [Refactor]\n  - File: `internal/models/loader.go`\n  - `LoadCommands` 関数を、言語コードを引数に取るように変更し、`data/<lang>/commands.json` を読み込むように更新する\n  - デフォルト言語（en）へのフォールバックを実装する\n  - 目的: 設定に応じたデータを動的に取得できるようにする\n  - _Leverage: internal/models/command.go_\n  - _Requirements: 2_\n  - _Prompt: Implement the task for spec core-models, first run spec-workflow-guide to get the workflow guide then implement the task: Role: Go Backend Developer | Task: Update 'LoadCommands' in 'internal/models/loader.go' to accept a language string and load data from `data/<lang>/commands.json`. Implement fallback to 'en' if the specified language file is missing | Restrictions: Maintain backward compatibility where possible | Success: Data is loaded from the correct directory based on language. Instructions: Set this task to in-progress [-] in tasks.md, log implementation with log-implementation tool after completion, then mark as complete [x] in tasks.md._\n\n- [ ] 5. 設定モデル (Config) の追加\n  - File: `internal/models/config.go`\n  - `language` フィールドを持つ `Config` 構造体を定義する\n  - 目的: ユーザー設定を表現する統一されたモデルを提供する\n  - _Leverage: なし_\n  - _Requirements: 3_\n  - _Prompt: Implement the task for spec core-models, first run spec-workflow-guide to get the workflow guide then implement the task: Role: Go Developer | Task: Create 'internal/models/config.go' and define the 'Config' struct with a 'Language' field | Restrictions: Include JSON tags | Success: Config struct is defined and ready for use. Instructions: Set this task to in-progress [-] in tasks.md, log implementation with log-implementation tool after completion, then mark as complete [x] in tasks.md._\n",
+  "fileStats": {
+    "size": 2154,
+    "lines": 23,
+    "lastModified": "2026-02-14T14:02:10.921Z"
+  },
+  "comments": []
+}

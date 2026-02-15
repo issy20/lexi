@@ -1,0 +1,12 @@
+{
+  "id": "approval_1771077721943_hscxgse0n",
+  "title": "Task更新 (command-enrichment): 多言語データ拡充手順",
+  "filePath": ".spec-workflow/specs/command-enrichment/tasks.md",
+  "type": "document",
+  "status": "approved",
+  "createdAt": "2026-02-14T14:02:01.943Z",
+  "category": "spec",
+  "categoryName": "command-enrichment",
+  "response": "ダッシュボードから承認",
+  "respondedAt": "2026-02-14T14:21:01.177Z"
+}

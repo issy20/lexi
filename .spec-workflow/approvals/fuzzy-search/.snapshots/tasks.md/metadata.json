@@ -1,6 +1,6 @@
 {
   "filePath": ".spec-workflow/specs/fuzzy-search/tasks.md",
-  "currentVersion": 2,
+  "currentVersion": 3,
   "snapshots": [
     {
       "version": 1,
@@ -17,6 +17,14 @@
       "trigger": "approved",
       "approvalId": "approval_1770963481381_zkkdfsidg",
       "approvalTitle": "曖昧検索機能(fuzzy-search)のタスク (Tasks for Fuzzy Search)"
+    },
+    {
+      "version": 3,
+      "filename": "snapshot-003.json",
+      "timestamp": "2026-02-14T14:21:18.310Z",
+      "trigger": "approved",
+      "approvalId": "approval_1771077721897_v5lf13t8m",
+      "approvalTitle": "Task更新 (fuzzy-search): 提案メッセージ多言語化対応"
     }
   ]
 }

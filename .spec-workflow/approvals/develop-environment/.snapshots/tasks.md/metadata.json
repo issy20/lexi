@@ -1,6 +1,6 @@
 {
   "filePath": ".spec-workflow/specs/develop-environment/tasks.md",
-  "currentVersion": 2,
+  "currentVersion": 3,
   "snapshots": [
     {
       "version": 1,
@@ -17,6 +17,14 @@
       "trigger": "approved",
       "approvalId": "approval_1770801409916_eak2ilwb1",
       "approvalTitle": "開発環境構築のタスク (Tasks for Develop Environment)"
+    },
+    {
+      "version": 3,
+      "filename": "snapshot-003.json",
+      "timestamp": "2026-02-14T14:25:47.660Z",
+      "trigger": "approved",
+      "approvalId": "approval_1771077721692_oe837ylta",
+      "approvalTitle": "Task更新 (develop-environment): 多言語・設定管理対応"
     }
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1771079147660_9jhlx3cbc",
+  "approvalId": "approval_1771077721692_oe837ylta",
+  "approvalTitle": "Task更新 (develop-environment): 多言語・設定管理対応",
+  "version": 3,
+  "timestamp": "2026-02-14T14:25:47.660Z",
+  "trigger": "approved",
+  "status": "pending",
+  "content": "# タスク一覧 (Tasks Document) - develop-environment (Updated)\n\n- [x] 1. Goモジュールの初期化と基本ディレクトリ構造の作成\n- [x] 2. Cobraフレームワークの導入とルートコマンドの作成\n- [x] 3. 初期データファイルの作成\n- [x] 4. ビルドと基本動作の検証\n\n- [ ] 5. 多言語対応のためのディレクトリ構造再編 [Refactor]\n  - File: `data/ja/`, `data/en/`, `internal/config/`\n  - 既存の `data/commands.json` を `data/en/commands.json` に移動し、`data/ja/` ディレクトリを作成する\n  - `internal/config/` ディレクトリを作成する\n  - 目的: 多言語データ管理と設定保存のための基盤を整える\n  - _Leverage: なし_\n  - _Requirements: 1_\n  - _Prompt: Implement the task for spec develop-environment, first run spec-workflow-guide to get the workflow guide then implement the task: Role: Go Developer | Task: Reorganize the project structure by moving 'data/commands.json' to 'data/en/commands.json', creating 'data/ja/' directory, and creating 'internal/config/' directory as defined in the updated design | Restrictions: Ensure no data is lost during move | Success: Directory structure matches the updated design document. Instructions: Set this task to in-progress [-] in tasks.md, log implementation with log-implementation tool after completion, then mark as complete [x] in tasks.md._\n\n- [ ] 6. 設定管理サブコマンドの追加\n  - File: `cmd/config.go`\n  - 言語設定を表示・変更するための `config` サブコマンドを追加する\n  - 目的: ユーザーが実行環境をカスタマイズできるようにする\n  - _Leverage: cmd/root.go_\n  - _Requirements: 2_\n  - _Prompt: Implement the task for spec develop-environment, first run spec-workflow-guide to get the workflow guide then implement the task: Role: Go CLI Developer | Task: Create 'cmd/config.go' and register the 'config' subcommand to Cobra root. Implement basic logic to handle '--lang' flag | Restrictions: Follow Cobra patterns | Success: 'lexi config --help' displays correct information. Instructions: Set this task to in-progress [-] in tasks.md, log implementation with log-implementation tool after completion, then mark as complete [x] in tasks.md._\n",
+  "fileStats": {
+    "size": 2273,
+    "lines": 24,
+    "lastModified": "2026-02-14T12:54:51.428Z"
+  },
+  "comments": []
+}

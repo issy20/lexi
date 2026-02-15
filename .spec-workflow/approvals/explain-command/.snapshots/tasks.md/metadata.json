@@ -1,6 +1,6 @@
 {
   "filePath": ".spec-workflow/specs/explain-command/tasks.md",
-  "currentVersion": 2,
+  "currentVersion": 3,
   "snapshots": [
     {
       "version": 1,
@@ -17,6 +17,14 @@
       "trigger": "approved",
       "approvalId": "approval_1770862714659_7wmwha144",
       "approvalTitle": "順引きコマンド(explain)のタスク (Tasks for Explain Command)"
+    },
+    {
+      "version": 3,
+      "filename": "snapshot-003.json",
+      "timestamp": "2026-02-14T14:23:21.446Z",
+      "trigger": "approved",
+      "approvalId": "approval_1771077721779_y5o3x3635",
+      "approvalTitle": "Task更新 (explain-command): 多言語出力対応"
     }
   ]
 }

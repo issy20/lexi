@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1771079024660_3q58kx055",
+  "approvalId": "approval_1771077721752_nswmazzlw",
+  "approvalTitle": "Task (config-management): 設定の永続化実装手順",
+  "version": 2,
+  "timestamp": "2026-02-14T14:23:44.660Z",
+  "trigger": "approved",
+  "status": "pending",
+  "content": "# タスク一覧 (Tasks Document) - config-management\n\n- [ ] 1. 設定マネージャーの実装\n  - File: `internal/config/manager.go`\n  - ユーザー設定の読み込み（`LoadConfig`）および保存（`SaveConfig`）ロジックを実装する\n  - OSごとの適切な設定ディレクトリ（`~/.config/lexi` など）を特定するロジックを含む\n  - 目的: 設定の永続化を可能にするコア機能を提供する\n  - _Leverage: internal/models/config.go_\n  - _Requirements: 1_\n  - _Prompt: Implement the task for spec config-management, first run spec-workflow-guide to get the workflow guide then implement the task: Role: Go Backend Developer | Task: Implement LoadConfig and SaveConfig in internal/config/manager.go. Handle path calculation for user config directory using os.UserConfigDir() | Restrictions: Use standard libraries only where possible | Success: Config can be saved to and loaded from a local JSON file._\n\n- [ ] 2. config コマンドの機能実装\n  - File: `cmd/config.go`\n  - `lexi config --lang` フラグにより設定を更新し保存するロジックを実装する\n  - 現在の設定を表示する `show` サブコマンドを実装する\n  - 目的: ユーザーがCLIから直接設定を操作できるようにする\n  - _Leverage: internal/config/manager.go_\n  - _Requirements: 2_\n  - _Prompt: Implement the task for spec config-management, first run spec-workflow-guide to get the workflow guide then implement the task: Role: Go CLI Developer | Task: Complete the implementation of 'cmd/config.go' to update the language setting using Config Manager and provide a way to show current config | Restrictions: Validate language input (ja/en) | Success: 'lexi config --lang ja' persists the change to the config file._\n\n- [ ] 3. グローバルフラグによる設定オーバーライドの統合\n  - File: `cmd/root.go`\n  - `--lang` 永続フラグを定義し、各実行時に最優先で適用されるように調整する\n  - 目的: 特定の実行時のみ言語を切り替えられるようにする\n  - _Leverage: cmd/root.go, internal/config/manager.go_\n  - _Requirements: 3_\n  - _Prompt: Implement the task for spec config-management, first run spec-workflow-guide to get the workflow guide then implement the task: Role: Go CLI Developer | Task: Add a persistent '--lang' flag to the root command. Update the initialization logic to prefer flag value over saved config | Success: '--lang en' works even if saved setting is 'ja'._\n",
+  "fileStats": {
+    "size": 2513,
+    "lines": 28,
+    "lastModified": "2026-02-14T12:56:05.696Z"
+  },
+  "comments": []
+}

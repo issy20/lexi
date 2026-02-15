@@ -1,0 +1,16 @@
+{
+  "id": "snapshot_1771078878310_cpdmyonsd",
+  "approvalId": "approval_1771077721897_v5lf13t8m",
+  "approvalTitle": "Task更新 (fuzzy-search): 提案メッセージ多言語化対応",
+  "version": 3,
+  "timestamp": "2026-02-14T14:21:18.310Z",
+  "trigger": "approved",
+  "status": "pending",
+  "content": "# タスク一覧 (Tasks Document) - fuzzy-search (Updated)\n\n- [x] 1. 曖昧検索アルゴリズム（レーベンシュタイン距離）の実装\n- [x] 2. 検索エンジンへの曖昧一致スコアリングの統合\n- [x] 3. explain コマンドへの「もしかして」機能の統合\n- [x] 4. 曖昧検索ロジックのユニットテスト実装\n\n- [ ] 5. 「もしかして」メッセージの多言語化 [Refactor]\n  - File: `cmd/explain.go`\n  - 提案メッセージを `internal/formatter/i18n.go` から取得するように更新する\n  - 目的: ユーザーの言語設定に合わせた親切なフィードバックを提供する\n  - _Leverage: internal/formatter/i18n.go_\n  - _Requirements: 2_\n  - _Prompt: Implement the task for spec fuzzy-search, first run spec-workflow-guide to get the workflow guide then implement the task: Role: Go CLI Developer | Task: Refactor the \"Did you mean\" suggestion in 'cmd/explain.go' to use localized messages from the i18n system | Success: Suggestion message changes based on language._\n",
+  "fileStats": {
+    "size": 1052,
+    "lines": 15,
+    "lastModified": "2026-02-14T13:00:02.651Z"
+  },
+  "comments": []
+}
